@@ -17,7 +17,7 @@
     "@kairos/core": "workspace:*",
     "firebase": "^12",
     "idb": "^8",
-    "katex": "^0.16",
+    "katex": "^0.18",
     "mermaid": "^12.3.0",
     "pdfjs-dist": "^6.5.438",
     "react": "^19",
