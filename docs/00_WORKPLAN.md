@@ -6,7 +6,7 @@ Each agent: read CLAUDE.md + docs it needs, do its task, run its tests, commit w
 ## Phase 0 — foundations
 
 ### Wave 1 (single agent, blocks everything)
-- [x] **W1 scaffold** — pnpm workspace (`app`, `core`, `firestore-tests`), `tsconfig.base.json` strict, eslint flat config + prettier, vitest workspace, root scripts (`dev test e2e build lint`). Install ALL deps for every package up front (so wave 2 agents never run concurrent installs). Empty compiling entry points.
+- [x] **W1 scaffold** — pnpm workspace (`app`, `core`, `firebase/rules-tests`), `tsconfig.base.json` strict, eslint flat config + prettier, vitest workspace, root scripts (`dev test e2e build lint`). Install ALL deps for every package up front (so wave 2 agents never run concurrent installs). Empty compiling entry points.
 
 ### Wave 2 (parallel, disjoint dirs)
 - [x] **W2a core domain** (`/core`) — `blueprint.ts` (zod + loader for `content/blueprints/*.json`), `question.ts` (zod from docs/03, all answer variants), `scoring.ts` (score responses vs blueprint, MSQ partial hook), `katex.ts` render-check util (`trust:false`), `cbt/palette.ts` pure reducer for the 5 palette states + all button semantics from docs/04 (palette click does NOT save). ≥90% coverage.
@@ -98,11 +98,11 @@ Mounted routes: / (landing), auth, settings, privacy/terms, practice, mocks/exam
 3. **Q2: authored NEET + IAT-biology questions** (`pipeline/neet_authored/**` → `pipeline/bank_src/authored_neet_iat.json`; biology only well-established NCERT facts, second-derivation verified).
 Neither Q agent publishes. **Orchestrator then publishes bank v4**: `python -m pipeline.publish --version 4 --src pipeline/fixtures/questions --src pipeline/bank_src` (default src; NTA files are outside bank_src; `gate_da_official.json` is needs_review so skipped), bump the version in `.github/workflows/ci.yml` determinism step to 4, update `app/public/bank/latest.json`.
 
-> **RESUME POINT: read `docs/NEXT_STEPS.md` first** (ordered checklist: Firebase console Google auth, run checks, preview deploy via `pnpm deploy:preview`, go live via `pnpm deploy:hosting`, owner inputs, more screenshots, backlog).
+> **RESUME POINT: read `docs/notes/NEXT_STEPS.md` first** (ordered checklist: Firebase console Google auth, run checks, preview deploy via `pnpm deploy:preview`, go live via `pnpm deploy:hosting`, owner inputs, more screenshots, backlog).
 > Latest decisions: age policy = open to all ages (no 18+ / no consent flow promised); Google sign-in fix (authDomain default, emulator flag ignored in production builds); deploy scripts added (`build:prod`, `deploy:rules`, `deploy:preview`, `deploy:hosting`).
 
 ### STATUS (end of session 3, later): ALL BUILD WORK DONE; at the pre-launch gate
-Done since the last handoff: bank v4 published (3,263 Qs incl. owner GATE DA workbook 1,203 + 3 GATE DA mocks; JEE authored 247; NEET/IAT authored 653); GATE DA app integration (calculator, MSQ/NAT, labels, admin, landing); static audits A1–A4 + cleanup C1 (see docs/audit/README.md); 404/error boundary/lazy routes/SEO/PWA icons/legal pages rewritten (placeholders); per-exam counter `sessions_GATE_DA` added to rules/telemetry/admin (rules compile-checked only); one build OK; one screenshot round OK (see docs/14_LAUNCH.md F).
+Done since the last handoff: bank v4 published (3,263 Qs incl. owner GATE DA workbook 1,203 + 3 GATE DA mocks; JEE authored 247; NEET/IAT authored 653); GATE DA app integration (calculator, MSQ/NAT, labels, admin, landing); static audits A1–A4 + cleanup C1 (see docs/notes/audit/README.md); 404/error boundary/lazy routes/SEO/PWA icons/legal pages rewritten (placeholders); per-exam counter `sessions_GATE_DA` added to rules/telemetry/admin (rules compile-checked only); one build OK; one screenshot round OK (see docs/14_LAUNCH.md F).
 ### TODO next, in order
 1. **Owner runs checks** and reports failures (agents fix): `pnpm test:rules` (Java on PATH), `pnpm --filter @kairos/app test`, `pnpm --filter @kairos/core test:coverage`, `pnpm lint`, `pnpm --filter @kairos/app exec tsc --noEmit`. Expect some failures: nothing was run for days and many tests were written unrun (exam-runner wording MCQ/NAT, practice/summary, analysis, landing PaletteDemo 20 cells, gate.test totals, admin rules ~120 tests, store/bank cache tests).
 2. More screenshots for the not-yet-viewed pages (list in docs/14_LAUNCH.md F), fix issues.

@@ -57,7 +57,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/firebase/emulators
-          key: firebase-emulators-${{ runner.os }}-${{ hashFiles('firebase.json', 'firestore.rules') }}
+          key: firebase-emulators-${{ runner.os }}-${{ hashFiles('firebase.json', 'firebase/firestore.rules') }}
           restore-keys: firebase-emulators-${{ runner.os }}-
       - run: pnpm test:rules
 

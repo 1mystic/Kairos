@@ -1,6 +1,6 @@
 # NEXT STEPS: resume here (written at the end of session 3, no credit left)
 
-All build work is done and pushed (`main`, tag `checkpoint-session3-end`+). The site is NOT deployed yet. Do these in order. Anything marked **(agent)** is work to hand to a Sonnet subagent in a new session (say: "read docs/NEXT_STEPS.md and docs/00_WORKPLAN.md and continue").
+All build work is done and pushed (`main`, tag `checkpoint-session3-end`+). The site is NOT deployed yet. Do these in order. Anything marked **(agent)** is work to hand to a Sonnet subagent in a new session (say: "read docs/notes/NEXT_STEPS.md and docs/00_WORKPLAN.md and continue").
 
 
 ## DONE in session 4 (2026-11-09)
@@ -15,7 +15,7 @@ All build work is done and pushed (`main`, tag `checkpoint-session3-end`+). The 
 - Still to do: enable Google sign-in in the console, test a real email sign-up + Google sign-in on the live site, create `admins/<uid>`, owner inputs in section 5, remaining screenshots, backlog.
 
 ## 0. Rules change to deploy: profiles/activeExam
-`firestore.rules` now allows the owner to update `profiles` (list, <= 7) and `activeExam` (string, <= 20) on `users/{uid}`. Run `pnpm test:rules` (new file `firestore-tests/src/profiles.rules.test.ts`), then `pnpm deploy:rules` BEFORE deploying the app: until the rules are live, a profile write with the new fields is rejected (switching exams and onboarding saves would fail for signed-in students).
+`firestore.rules` now allows the owner to update `profiles` (list, <= 7) and `activeExam` (string, <= 20) on `users/{uid}`. Run `pnpm test:rules` (new file `firebase/rules-tests/src/profiles.rules.test.ts`), then `pnpm deploy:rules` BEFORE deploying the app: until the rules are live, a profile write with the new fields is rejected (switching exams and onboarding saves would fail for signed-in students).
 
 ## 1. Firebase console (owner, ~10 min)
 1. **Authentication → Sign-in method → Google → Enable** (set the public-facing name "Kairos" and the support email). Email/Password is already enabled.

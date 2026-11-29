@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/readme/hero.svg" alt="Kairos: the right question, at the right time" width="100%"></p>
+<p align="center"><img src="docs/assets/readme/hero.svg" alt="Kairos: the right question, at the right time" width="100%"></p>
 
 <p align="center">
   <a href="https://kairos-76a0d.web.app/"><b>Live app</b></a> ·
@@ -20,7 +20,7 @@
 
 **Kairos** (Greek for *the right moment*) is a free practice platform for JEE Main, NEET UG, IAT and GATE DA, plus DSA and system-design interview prep. You give it your exam date and it works backwards, so it decides **what you solve today** instead of leaving you to guess. It re-sizes the plan every morning, so you never cram at the end.
 
-<p align="center"><img src="docs/readme/plan.svg" alt="Today's plan card" width="100%"></p>
+<p align="center"><img src="docs/assets/readme/plan.svg" alt="Today's plan card" width="100%"></p>
 
 ## Why it's different
 
@@ -35,7 +35,7 @@
 
 ## Planned backwards
 
-<p align="center"><img src="docs/readme/phases.svg" alt="Phases from build to taper" width="100%"></p>
+<p align="center"><img src="docs/assets/readme/phases.svg" alt="Phases from build to taper" width="100%"></p>
 
 Buffer days are built in, with one for every seven work days. The last 15 days run a daily full mock at real exam time, and the last two taper to light revision.
 
@@ -46,7 +46,7 @@ app/        React 19 PWA: CBT, practice, planner, analytics, upload, onboarding
 core/       pure TypeScript domain logic: scoring, Elo, FSRS, planner, paper generator, pace
 pipeline/   Python: acquire → extract → validate → dedupe → tag → calibrate → publish
 content/    blueprints (exam patterns as config), taxonomy, exam calendar
-firestore-tests/  security-rule tests
+firebase/   firestore rules + indexes, rules-tests/ (security-rule tests)
 docs/       product, algorithms, data model, roadmap
 ```
 

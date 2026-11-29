@@ -35,7 +35,7 @@ Shell: `pages/AppLayout.tsx` (`NAV` list controls sidebar and tab bar).
 Icons: `components/icons.tsx`, 24px, stroke 1.75, rounded.
 
 ## Page anatomy and symmetry
-Owner feedback (2026-11-08): spacing, visual equivalence and symmetry were lacking. These 9 rules are encoded in the primitives and (where mechanical) in `consistency.test.ts` ("layout rules"). Audit: `docs/layout-audit.md`.
+Owner feedback (2026-11-08): spacing, visual equivalence and symmetry were lacking. These 9 rules are encoded in the primitives and (where mechanical) in `consistency.test.ts` ("layout rules"). Audit: `docs/notes/layout-audit.md`.
 
 1. **One page anatomy.** `Page` (gutter, max width, 24/32px top) > `PageHeader` (h1 28px, subtitle, actions right; full-width stacked buttons on phones; 32px below) > blocks separated by `--gap-card` 32px. Pages never pass `className` to `Page` and never write their own `<h1>`, top padding or wrapper stack. Banners/notices go between header and first block.
 2. **Equal cards in a row.** Rows of cards are `CardGrid{cols:1|2|3|4|'auto', gap, dense}`: container-aware columns (2 from 576px, 3 from 832px, 4 from 1024px of the CONTAINER), `align-items: stretch`, equal widths, and an orphan card spans the rest of the last row (one CSS rule set, no JS). `Card` is a flex column; put the action in `footer={...}` so it pins to the bottom edge; clamp card titles with `card-title-clamp` when titles can wrap. Cards that choose their own width (dashboard) use `SpanGrid` + `spanClass(6|12)`. Never raw `grid-cols-*`, `col-span-*`, `flex-wrap` or hand-rolled `auto-fill` in page files.

@@ -42,11 +42,11 @@ Owner request (2026-11-09): prepare the site for public launch, sync to Firebase
 
 ## E. Rollback
 - Hosting: Firebase console → Hosting → Release history → Roll back to the previous release (instant).
-- Rules: redeploy the previous `firestore.rules` from git (`git show <old-commit>:firestore.rules > firestore.rules`) and deploy.
+- Rules: redeploy the previous `firestore.rules` from git (`git show <old-commit>:firebase/firestore.rules > firebase/firestore.rules`; commits before the move keep it at the repo root) and deploy.
 
 
 ## F. Status after the final static audit + screenshot round (2026-11-09)
-- Static audits A1–A4 + cleanup C1 done (docs/audit/). One production build succeeded; 28 pages rendered (public + guest, desktop dark 1440 + mobile light 390): no blank pages, no horizontal overflow, no failed requests; only console noise was Firestore trying the local emulator (see D3).
+- Static audits A1–A4 + cleanup C1 done (docs/notes/audit/). One production build succeeded; 28 pages rendered (public + guest, desktop dark 1440 + mobile light 390): no blank pages, no horizontal overflow, no failed requests; only console noise was Firestore trying the local emulator (see D3).
 - Visuals checked by screenshot: landing (all sections after scroll-reveal), sign-up, guest dashboard, practice picker, exam instructions (GATE DA mock A), upload, onboarding, plan empty state, settings (mobile). Not yet looked at: sign-in, forgot, privacy/terms, 404, analysis, roadmap, diagnostic, mocks/new, admin gate, light-mode desktop, tablet widths, an active exam/practice session, result/report pages (need data).
 - Precache trimmed to the shell (1.7 MB); lazy chunks are runtime-cached.
 - **Still open for the owner:** run the tests/type-check; supply legal placeholders; minors/DPDP decision; permissions for held official papers; IAT host decision; rights confirmation for the GATE DA workbook; biology facts spot-check; Google OAuth consent branding + authorised domains; `admins/<uid>` doc after rules deploy.

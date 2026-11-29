@@ -1,6 +1,6 @@
 # 12 · Admin console, shared config, telemetry
 
-Spark plan only. Code: `app/src/admin`, `app/src/config`, `app/src/roadmap`, `app/src/telemetry`. Rules: `firestore.rules` (commit 0ca07a1).
+Spark plan only. Code: `app/src/admin`, `app/src/config`, `app/src/roadmap`, `app/src/telemetry`. Rules: `firebase/firestore.rules` (commit 0ca07a1).
 
 ## Becoming an admin
 No credentials live in the repo. Sign in, open `/admin`: you see your UID and a Copy button. Then: Firebase console → Firestore Database → Start collection `admins` → Document ID = your UID → add any field (e.g. `role: owner`) → Save → reload `/admin`. A signed-in user may `get` only their own `admins/{uid}`; nobody can write it from the client or list admins.
