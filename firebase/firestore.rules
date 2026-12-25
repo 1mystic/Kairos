@@ -39,6 +39,27 @@ service cloud.firestore {
       return s is string && s.matches('^\\d{4}-\\d{2}-\\d{2}$');
     }
 
+    // YYYYMMDD (UTC) of a timestamp as an 8-digit string (cheap: stats rules sit near the
+    // 1000-expression limit). Fixed width, so string comparison is date order.
+    function dayNum(t) {
+      return string(t.year() * 10000 + t.month() * 100 + t.day());
+    }
+
+    // A stats day must be within 2 days of the server time (either side). Clients flush using their
+    // LOCAL date (up to +/-1 day from UTC) and offline pending counts can be a day or two old; the
+    // client drops anything older (app/src/telemetry/telemetry.ts) so a denied day is never retried.
+    function dayNearNow(day) {
+      return isDay(day)
+        && day[0:4] + day[5:7] + day[8:10] >= dayNum(request.time - duration.value(2, 'd'))
+        && day[0:4] + day[5:7] + day[8:10] <= dayNum(request.time + duration.value(2, 'd'));
+    }
+
+    // Safe document id: letters, digits, '_' and '-' (client ids: s_<base36>, today-YYYY-MM-DD-<..>,
+    // d_<base36>, m_<epoch ms>), at most 100 chars.
+    function safeId(id) {
+      return id.matches('^[A-Za-z0-9_-]{1,100}$');
+    }
+
     // ---------- users/{uid} ----------
     function validProfileCreate() {
       let d = incoming();
@@ -94,37 +115,55 @@ service cloud.firestore {
       allow delete: if false;
 
       // Per-user state: mastery/pace/roadmap docs only (~60KB mastery map fits well under 1MiB).
+      // Top-level key caps are generous (real docs have 7 to ~25 keys); mastery is one key per topic
+      // and is bounded by the ~60KB client cap, so its cap is large.
       match /state/{doc} {
         allow read: if isOwner(uid);
-        allow write: if isOwner(uid) && doc in ['mastery', 'pace', 'roadmap'];
+        allow create, update: if isOwner(uid) && doc in ['mastery', 'pace', 'roadmap']
+          && incoming().keys().size() <= 2000;
+        allow delete: if isOwner(uid) && doc in ['mastery', 'pace', 'roadmap'];
       }
 
+      // id = YYYY-MM-DD
       match /pace_log/{date} {
-        allow read, write: if isOwner(uid);
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid) && isDay(date) && incoming().keys().size() <= 30;
+        allow delete: if isOwner(uid);
       }
 
       match /sessions/{sid} {
         allow read: if isOwner(uid);
-        allow write: if isOwner(uid)
-          && (request.method == 'delete'
-              || !hasField('events')
+        allow create, update: if isOwner(uid) && safeId(sid)
+          && incoming().keys().size() <= 40
+          && (!hasField('events')
               || (incoming().events is list && incoming().events.size() <= 2000));
+        allow delete: if isOwner(uid);
       }
 
+      // id = YYYY-MM-DD (legacy) or <EXAM>~YYYY-MM-DD (app/src/plan/keys.ts)
       match /plans/{date} {
         allow read: if isOwner(uid);
-        allow write: if isOwner(uid)
-          && (request.method == 'delete'
-              || !hasField('tasks')
+        allow create, update: if isOwner(uid)
+          && date.matches('^([A-Za-z0-9_]{1,30}~)?\\d{4}-\\d{2}-\\d{2}$')
+          && incoming().keys().size() <= 40
+          && (!hasField('tasks')
               || (incoming().tasks is list && incoming().tasks.size() <= 200));
+        allow delete: if isOwner(uid);
       }
 
       // score/analysis become server-only once a grading function exists;
       // until then the client may write them but never claim server grading.
+      function validMockDoc(mid) {
+        return safeId(mid)
+          && incoming().keys().size() <= 30
+          && (!hasField('responses') || (incoming().responses is list && incoming().responses.size() <= 500))
+          && (!hasField('timeline') || (incoming().timeline is list && incoming().timeline.size() <= 10000));
+      }
+
       match /mocks/{mid} {
         allow read: if isOwner(uid);
-        allow create: if isOwner(uid) && notServerGraded();
-        allow update: if isOwner(uid) && notServerGraded()
+        allow create: if isOwner(uid) && notServerGraded() && validMockDoc(mid);
+        allow update: if isOwner(uid) && notServerGraded() && validMockDoc(mid)
           && (!('gradedBy' in resource.data) || resource.data.gradedBy != 'server');
         allow delete: if isOwner(uid);
       }
@@ -233,7 +272,7 @@ service cloud.firestore {
         && d.active is bool
         && d.title is string && d.title.size() <= 80
         && d.body is string && d.body.size() <= 400
-        && (d.link == null || (d.link is string && d.link.size() <= 300))
+        && (d.link == null || (d.link is string && d.link.size() <= 300 && d.link.matches('^https?://.*')))
         && d.tone in ['info', 'important']
         && (d.expiresAt == null || d.expiresAt is timestamp);
     }
@@ -290,7 +329,7 @@ service cloud.firestore {
     function statKeys() {
       return ['signups', 'sessions', 'questions', 'correct', 'mocks', 'diagnostics',
               'uploads', 'active', 'onboarded', 'sessions_JEE_MAIN', 'sessions_NEET_UG',
-              'sessions_IAT', 'sessions_GATE_DA', 'updatedAt'];
+              'sessions_IAT', 'sessions_GATE_DA', 'sessions_BHEL_IT', 'sessions_MPPSC_PRE', 'updatedAt'];
     }
 
     function markerPath(day) {
@@ -307,11 +346,11 @@ service cloud.firestore {
     }
 
     // Affected counter must grow by an int delta in [1, cap]; a removed key fails (error => deny).
-    function statIncOk(aff, o, k, cap) {
-      let prev = (k in o) ? o[k] : 0;
-      return !(k in aff)
-        || (incoming()[k] is int && prev is int
-            && incoming()[k] - prev >= 1 && incoming()[k] - prev <= cap);
+    // Takes d (incoming) and o (existing) as arguments and computes the delta once: the stats update
+    // rule is evaluated against a 1000-expression budget.
+    function statIncOk(d, aff, o, k, cap) {
+      let delta = d[k] - ((k in o) ? o[k] : 0);
+      return !(k in aff) || (d[k] is int && delta >= 1 && delta <= cap);
     }
 
     function statsCommon(d) {
@@ -335,6 +374,8 @@ service cloud.firestore {
         && statCreateOk(d, 'sessions_NEET_UG', 50)
         && statCreateOk(d, 'sessions_IAT', 50)
         && statCreateOk(d, 'sessions_GATE_DA', 50)
+        && statCreateOk(d, 'sessions_BHEL_IT', 50)
+        && statCreateOk(d, 'sessions_MPPSC_PRE', 50)
         && (!('active' in d) || d.active == 0 || (d.active == 1 && markerNew(day)));
     }
 
@@ -344,26 +385,28 @@ service cloud.firestore {
       let o = resource.data;
       return statsCommon(d)
         && aff.hasOnly(statKeys())
-        && statIncOk(aff, o, 'signups', 50)
-        && statIncOk(aff, o, 'sessions', 50)
-        && statIncOk(aff, o, 'questions', 500)
-        && statIncOk(aff, o, 'correct', 500)
-        && statIncOk(aff, o, 'mocks', 50)
-        && statIncOk(aff, o, 'diagnostics', 50)
-        && statIncOk(aff, o, 'uploads', 50)
-        && statIncOk(aff, o, 'onboarded', 50)
-        && statIncOk(aff, o, 'sessions_JEE_MAIN', 50)
-        && statIncOk(aff, o, 'sessions_NEET_UG', 50)
-        && statIncOk(aff, o, 'sessions_IAT', 50)
-        && statIncOk(aff, o, 'sessions_GATE_DA', 50)
-        && statIncOk(aff, o, 'active', 1)
+        && statIncOk(d, aff, o, 'signups', 50)
+        && statIncOk(d, aff, o, 'sessions', 50)
+        && statIncOk(d, aff, o, 'questions', 500)
+        && statIncOk(d, aff, o, 'correct', 500)
+        && statIncOk(d, aff, o, 'mocks', 50)
+        && statIncOk(d, aff, o, 'diagnostics', 50)
+        && statIncOk(d, aff, o, 'uploads', 50)
+        && statIncOk(d, aff, o, 'onboarded', 50)
+        && statIncOk(d, aff, o, 'sessions_JEE_MAIN', 50)
+        && statIncOk(d, aff, o, 'sessions_NEET_UG', 50)
+        && statIncOk(d, aff, o, 'sessions_IAT', 50)
+        && statIncOk(d, aff, o, 'sessions_GATE_DA', 50)
+        && statIncOk(d, aff, o, 'sessions_BHEL_IT', 50)
+        && statIncOk(d, aff, o, 'sessions_MPPSC_PRE', 50)
+        && statIncOk(d, aff, o, 'active', 1)
         && (!('active' in aff) || markerNew(day));
     }
 
     match /stats/{day} {
       allow read: if isAdmin();
-      allow create: if signedIn() && isDay(day) && validStatCreate(day);
-      allow update: if signedIn() && isDay(day) && validStatUpdate(day);
+      allow create: if signedIn() && dayNearNow(day) && validStatCreate(day);
+      allow update: if signedIn() && dayNearNow(day) && validStatUpdate(day);
       allow delete: if false;
 
       // One marker per uid per day: dedupes the `active` counter without storing it twice.
@@ -371,7 +414,7 @@ service cloud.firestore {
       match /seen/{mid} {
         allow read: if isAdmin();
         allow get: if isOwner(mid);
-        allow create: if signedIn() && isDay(day) && mid == request.auth.uid
+        allow create: if signedIn() && dayNearNow(day) && mid == request.auth.uid
           && incoming().keys().hasOnly(['at'])
           && incoming().keys().hasAll(['at'])
           && incoming().at == request.time;
@@ -397,15 +440,12 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // ---------- community uploads: create-only ----------
+    // ---------- community uploads ----------
+    // CLOSED: no app code writes uploads/{id}. Creation stays disabled until a moderated upload
+    // flow exists (otherwise any signed-in client could fill the database with arbitrary docs).
+    // Existing docs remain readable by their owner.
     match /uploads/{id} {
-      allow create: if signedIn()
-        && incoming().ownerUid == request.auth.uid
-        && incoming().status == 'pending'
-        && incoming().keys().size() <= 20
-        && (!hasField('payload')
-            || (incoming().payload is string && incoming().payload.size() <= 20000)
-            || (incoming().payload is map && incoming().payload.size() <= 50));
+      allow create: if false;
       allow read: if signedIn() && resource.data.ownerUid == request.auth.uid;
       allow update, delete: if false;
     }

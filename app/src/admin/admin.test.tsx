@@ -98,6 +98,20 @@ describe('insights', () => {
   });
 });
 
+describe('per-exam session counters', () => {
+  it('BHEL_IT and MPPSC_PRE are tracked, totalled and reported in insights', () => {
+    const day = (n: number, data: Record<string, number>) => ({ day: `2026-10-${String(n).padStart(2, '0')}`, data });
+    const prev = Array.from({ length: 7 }, (_, i) => day(i + 1, { sessions_BHEL_IT: 5, sessions_MPPSC_PRE: 5 }));
+    const cur = Array.from({ length: 7 }, (_, i) => day(i + 8, { sessions_BHEL_IT: 10, sessions_MPPSC_PRE: 2 }));
+    const rows = fillDays([...prev, ...cur], '2026-10-14', 14);
+    expect(totals(rows).sessions_BHEL_IT).toBe(105);
+    expect(totals(rows).sessions_MPPSC_PRE).toBe(49);
+    const out = buildInsights(rows);
+    expect(out.some((l) => /BHEL IT\/CS sessions grew 100%/.test(l))).toBe(true);
+    expect(out.some((l) => /MPPSC Prelims sessions fell 60%/.test(l))).toBe(true);
+  });
+});
+
 describe('exam calendar editing', () => {
   const e = (over: Partial<CalEntry> = {}): CalEntry => ({ id: 'JEE_MAIN_2027_S1', exam: 'JEE_MAIN', session: 1, date: '2027-01-22', window: null, status: 'official', source: null, last_checked: null, ...over });
   it('validates ranges, dates, windows, unique ids and the 40 cap', () => {

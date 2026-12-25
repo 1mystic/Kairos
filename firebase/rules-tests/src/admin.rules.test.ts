@@ -27,7 +27,9 @@ let env: RulesTestEnvironment;
 const ALICE = 'alice';
 const BOB = 'bob';
 const ADMIN = 'root';
-const DAY = '2026-11-08';
+// stats days must be near the server time, so the fixtures are relative to now (UTC, like request.time)
+const dayAt = (offsetDays: number) => new Date(Date.now() + offsetDays * 86_400_000).toISOString().slice(0, 10);
+const DAY = dayAt(0);
 
 beforeAll(async () => {
   env = await initializeTestEnvironment({
@@ -213,6 +215,9 @@ describe('config/announcement validation', () => {
     ['body oversize', { body: 'x'.repeat(401) }],
     ['link oversize', { link: 'x'.repeat(301) }],
     ['link wrong type', { link: 5 }],
+    ['link javascript scheme', { link: 'javascript:alert(1)' }],
+    ['link without scheme', { link: 'example.com' }],
+    ['link data scheme', { link: 'data:text/html,x' }],
     ['bad tone', { tone: 'loud' }],
     ['expiresAt wrong type', { expiresAt: '2027-01-01' }],
   ])('rejects %s', async (_n, over) => {
@@ -302,6 +307,22 @@ describe('stats create', () => {
     await assertFails(setDoc(statRef(alice(), 'today'), stat({ sessions: 1 })));
     await assertFails(setDoc(statRef(alice(), '2026-1-8'), stat({ sessions: 1 })));
   });
+  it('day must be within 2 days of now', async () => {
+    for (const off of [-2, -1, 0, 1, 2]) {
+      await assertSucceeds(setDoc(statRef(alice(), dayAt(off)), stat({ sessions: 1 })));
+    }
+    for (const off of [-3, 3, -400, 30]) {
+      await assertFails(setDoc(statRef(alice(), dayAt(off)), stat({ sessions: 1 })));
+    }
+    await assertFails(setDoc(statRef(alice(), '2026-11-08'), stat({ sessions: 1 })));
+  });
+  it('accepts the new per-exam counters', async () => {
+    await assertSucceeds(
+      setDoc(statRef(alice()), stat({ sessions: 1, sessions_BHEL_IT: 1, sessions_MPPSC_PRE: 50 })),
+    );
+    await assertFails(setDoc(statRef(alice(), dayAt(-1)), stat({ sessions_BHEL_IT: 51 })));
+    await assertFails(setDoc(statRef(alice(), dayAt(-1)), stat({ sessions_NOPE: 1 })));
+  });
 });
 
 describe('stats update', () => {
@@ -334,6 +355,26 @@ describe('stats update', () => {
     await assertFails(updateDoc(statRef(alice()), { sessions: 56, updatedAt: serverTimestamp() }));
     await assertFails(updateDoc(statRef(alice()), { questions: 601, updatedAt: serverTimestamp() }));
     await assertSucceeds(updateDoc(statRef(alice()), { sessions: 55, questions: 600, updatedAt: serverTimestamp() }));
+  });
+  it('a full update with every counter still passes (expression budget)', async () => {
+    await seedStats({});
+    const db = alice();
+    await assertSucceeds(
+      updateDoc(statRef(db), {
+        signups: 1, sessions: 1, questions: 10, correct: 5, mocks: 1, diagnostics: 1, uploads: 1, onboarded: 1,
+        sessions_JEE_MAIN: 1, sessions_NEET_UG: 1, sessions_IAT: 1, sessions_GATE_DA: 1,
+        sessions_BHEL_IT: 1, sessions_MPPSC_PRE: 1, updatedAt: serverTimestamp(),
+      }),
+    );
+    // active + marker in the same batch, on top of existing counters
+    const b = writeBatch(db);
+    b.update(statRef(db), { active: 1, sessions_BHEL_IT: 2, updatedAt: serverTimestamp() });
+    b.set(markerRef(db, ALICE), { at: serverTimestamp() });
+    await assertSucceeds(b.commit());
+  });
+  it('update on a stale or far-future day is denied', async () => {
+    await seedStats({ sessions: 1 }, dayAt(-5));
+    await assertFails(updateDoc(statRef(alice(), dayAt(-5)), { sessions: 2, updatedAt: serverTimestamp() }));
   });
   it('unknown field denied', async () => {
     await seedStats({ sessions: 5 });
@@ -398,9 +439,14 @@ describe('stats/{day}/seen dedupe', () => {
     await assertSucceeds(activeBatch(alice(), ALICE));
     const db = alice(); // one Firestore instance for the batch and every reference in it
     const b = writeBatch(db);
-    b.set(statRef(db, '2026-11-09'), stat({ active: increment(1) }), { merge: true });
-    b.set(markerRef(db, ALICE, '2026-11-09'), { at: serverTimestamp() });
+    b.set(statRef(db, dayAt(1)), stat({ active: increment(1) }), { merge: true });
+    b.set(markerRef(db, ALICE, dayAt(1)), { at: serverTimestamp() });
     await assertSucceeds(b.commit());
+  });
+  it('marker day must be within 2 days of now', async () => {
+    await assertSucceeds(setDoc(markerRef(alice(), ALICE, dayAt(-2)), { at: serverTimestamp() }));
+    await assertFails(setDoc(markerRef(alice(), ALICE, dayAt(-3)), { at: serverTimestamp() }));
+    await assertFails(setDoc(markerRef(alice(), ALICE, dayAt(3)), { at: serverTimestamp() }));
   });
   it('marker without increment is fine', async () => {
     await assertSucceeds(setDoc(markerRef(alice(), ALICE), { at: serverTimestamp() }));

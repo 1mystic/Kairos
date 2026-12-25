@@ -1,7 +1,7 @@
 /** Pure telemetry logic: accumulate, clamp to the firestore.rules caps, decide when to flush. No Firebase here. */
 export const COUNTERS = [
   'signups', 'sessions', 'questions', 'correct', 'mocks', 'diagnostics', 'uploads', 'onboarded',
-  'sessions_JEE_MAIN', 'sessions_NEET_UG', 'sessions_IAT', 'sessions_GATE_DA',
+  'sessions_JEE_MAIN', 'sessions_NEET_UG', 'sessions_IAT', 'sessions_GATE_DA', 'sessions_BHEL_IT', 'sessions_MPPSC_PRE',
 ] as const;
 export type Counter = (typeof COUNTERS)[number];
 export type Counts = Partial<Record<Counter, number>>;
@@ -9,7 +9,7 @@ export type Counts = Partial<Record<Counter, number>>;
 /** Largest increment one write may carry (rules). `active` is separate: exactly +1 together with the seen marker. */
 export const CAPS: Record<Counter, number> = {
   signups: 50, sessions: 50, questions: 500, correct: 500, mocks: 50, diagnostics: 50, uploads: 50, onboarded: 50,
-  sessions_JEE_MAIN: 50, sessions_NEET_UG: 50, sessions_IAT: 50, sessions_GATE_DA: 50,
+  sessions_JEE_MAIN: 50, sessions_NEET_UG: 50, sessions_IAT: 50, sessions_GATE_DA: 50, sessions_BHEL_IT: 50, sessions_MPPSC_PRE: 50,
 };
 
 const isCounter = (k: string): k is Counter => (COUNTERS as readonly string[]).includes(k);
@@ -18,6 +18,17 @@ const isCounter = (k: string): k is Counter => (COUNTERS as readonly string[]).i
 export function localDay(d: Date): string {
   const p = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+/**
+ * The rules accept a stats day only within 2 days of server (UTC) time, and the client's local date can be a
+ * day off UTC. A pending day older than local-today minus 1 (or in the future) could be rejected forever and
+ * would block every later flush, so it is dropped instead of retried.
+ */
+export function dayInWindow(day: string, today: string): boolean {
+  const n = (s: string) => Date.parse(`${s}T00:00:00Z`);
+  const diff = (n(today) - n(day)) / 86_400_000;
+  return Number.isFinite(diff) && diff >= 0 && diff <= 1;
 }
 
 /** Drop unknown keys, non-positive and non-finite values; whole numbers only; correct never exceeds questions. */
@@ -96,7 +107,7 @@ export function shouldFlush(i: FlushInput): boolean {
  * Exams with a per-exam counter in the rules contract: keep this list in sync with `statKeys()` in
  * firestore.rules (`sessions_<EXAM>`); an unknown field would make the whole stats write be rejected.
  */
-const KNOWN_EXAMS = ['JEE_MAIN', 'NEET_UG', 'IAT', 'GATE_DA'];
+const KNOWN_EXAMS = ['JEE_MAIN', 'NEET_UG', 'IAT', 'GATE_DA', 'BHEL_IT', 'MPPSC_PRE'];
 export function sessionCounts(s: { exam?: string | null; answered: number; correct: number }): Record<string, number> {
   const answered = Math.max(0, Math.floor(s.answered));
   const counts: Record<string, number> = { sessions: 1, questions: answered, correct: Math.min(Math.max(0, Math.floor(s.correct)), answered) };
