@@ -35,7 +35,7 @@ flowchart TB
 
 ## security
 - rules: `users/{uid}/**` owner only; `papers` read signed-in, write admin; `uploads` create validated, update admin; `leaderboards` function-only.
-- App Check (reCAPTCHA v3). callable functions verify auth + App Check.
+- App Check (reCAPTCHA v3) guards Firestore and Auth once enforced (`docs/15_SECURITY.md`).
 - leaderboard scores only from server re-grading of raw responses.
 
 ## pipeline (python)

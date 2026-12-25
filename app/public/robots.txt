@@ -3,5 +3,10 @@ Allow: /
 Disallow: /admin
 Disallow: /exam/
 Disallow: /settings
+Disallow: /bank/
+Disallow: /img/
+Disallow: /notes-data/
+Disallow: /dsa/catalog.json
+Disallow: /dryrun/js/data/
 
 Sitemap: https://kairos-76a0d.web.app/sitemap.xml

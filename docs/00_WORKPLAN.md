@@ -35,7 +35,7 @@ Every prompt must say: read CLAUDE.md + docs/07 + brand/BRAND.md; own only liste
 - [ ] OWNER: paste web config into `app/.env.local` (do NOT read that file, owner request)
 - [ ] then: `firebase deploy --only firestore:rules,firestore:indexes,auth --project kairos-76a0d` (auth block in firebase.json enables email/password + Google)
 - [ ] then: `pnpm build && firebase deploy --only hosting --project kairos-76a0d`; smoke test sign-up/sign-in on https://kairos-76a0d.web.app
-- [ ] later: App Check (reCAPTCHA v3): needs site key from owner
+- [ ] App Check (reCAPTCHA v3): code is in, off until the owner adds a site key (`docs/15_SECURITY.md`)
 
 - [x] **W3f landing page** (`app/src/landing/**`): animated, 3-colour, no fake stats/competitor names; exports `Landing({onStartGuest})`. Orchestrator mounts it at `/` for signed-out visitors via `app/src/pages/PublicEntry.tsx`.
 
