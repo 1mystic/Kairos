@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { QUESTION_TYPES } from '../question';
+import { UPLOAD_QUESTION_TYPES } from '../question';
 
 /** "1" | "(a)" | "a." | "B)" -> "A".."Z". Anything else is just trimmed + upper-cased. */
 export function normalizeOptionKey(raw: unknown): string {
@@ -76,7 +76,7 @@ export const figureSchema = z.object({
 });
 export type UploadFigure = z.infer<typeof figureSchema>;
 
-const typeEnum = z.enum(QUESTION_TYPES);
+const typeEnum = z.enum(UPLOAD_QUESTION_TYPES);
 
 export const uploadQuestionSchema = z.object({
   n: int,

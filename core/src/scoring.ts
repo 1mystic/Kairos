@@ -1,7 +1,7 @@
 import type { Blueprint, Marks } from './blueprint';
 import { flattenSlots } from './blueprint';
 import { isScored, type PaletteStatus } from './cbt/palette';
-import type { Question, Response } from './question';
+import { isSequenceType, type Question, type Response } from './question';
 
 export type Verdict = 'correct' | 'wrong' | 'partial' | 'blank';
 
@@ -42,6 +42,20 @@ function setEq(a: string[], b: string[]): boolean {
 
 const EPS = 1e-9;
 
+/** Letters, digits and marks only, case-folded: "Excess 3" = "excess-3". Falls back to the trimmed text when nothing is left ("&&"). */
+export function normalizeText(s: string): string {
+  const t = s.normalize('NFKC').toLowerCase();
+  return t.replace(/[^\p{L}\p{N}\p{M}]/gu, '') || t.trim();
+}
+
+/** Typed number: plain, exponent, thousands commas, typographic minus or a simple fraction "3/4". NaN when it is none of these. */
+export function parseNumeric(raw: string): number {
+  const s = raw.trim().replace(/[\u2212\u2012\u2013\u2014]/g, '-').replace(/,/g, '');
+  const f = /^([-+]?\d*\.?\d+)\s*\/\s*(\d*\.?\d+)$/.exec(s);
+  if (f) return Number(f[2]) === 0 ? NaN : Number(f[1]) / Number(f[2]);
+  return s === '' ? NaN : Number(s);
+}
+
 export function evaluateDetailed(
   q: Question,
   response: Response | null | undefined,
@@ -52,6 +66,19 @@ export function evaluateDetailed(
   const a = q.answer;
   if (!a) throw new Error(`question ${q.id} has no answer; cannot evaluate`);
   const out = (verdict: Verdict, partialMarks = 0): Evaluation => ({ verdict, partialMarks });
+
+  if ('texts' in a) {
+    if (!('value' in response)) return response.keys.length === 0 ? blank : out('wrong');
+    const given = String(response.value);
+    if (given.trim() === '') return blank;
+    return out(a.texts.some((t) => normalizeText(t) === normalizeText(given)) ? 'correct' : 'wrong');
+  }
+
+  if ('keys' in a && isSequenceType(q.type)) {
+    if (!('keys' in response)) return out('wrong');
+    if (response.keys.every((k) => k === '')) return blank;
+    return out(response.keys.length === a.keys.length && a.keys.every((k, i) => k === response.keys[i]) ? 'correct' : 'wrong');
+  }
 
   if ('keys' in a) {
     if (!('keys' in response) || response.keys.length === 0) {
@@ -68,7 +95,7 @@ export function evaluateDetailed(
   if (!('value' in response)) return response.keys.length === 0 ? blank : out('wrong');
   const raw = response.value;
   if (typeof raw === 'string' && raw.trim() === '') return blank;
-  const x = typeof raw === 'number' ? raw : Number(raw);
+  const x = typeof raw === 'number' ? raw : parseNumeric(raw);
   if (!Number.isFinite(x)) return out('wrong');
   if ('range' in a) {
     return out(x >= a.range[0] - EPS && x <= a.range[1] + EPS ? 'correct' : 'wrong');
