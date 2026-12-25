@@ -11,6 +11,7 @@ import { commitSession } from './finish';
 import { reportSession } from '../telemetry';
 import { buildQueue, RECENCY_DAYS, seenIds, thetaFor, type Band } from './queue';
 import { SessionRunner } from './SessionRunner';
+import { TopicCard } from '../notes/TopicCard';
 import { bankShardSource, mergeSources, type QuestionSource } from './sources';
 
 type Phase =
@@ -46,18 +47,30 @@ export function SessionScreen() {
   const my: 'only' | '1' | undefined = myParam === 'only' ? 'only' : myParam === '1' ? '1' : undefined;
   const selfCheck = sp.get('selfcheck') === '1';
   const bank = useContext(BankContext)?.store ?? null;
-  const mineKey = `${my ?? ''}${selfCheck ? 's' : ''}`;
+  const list = (k: string) => (sp.get(k) ?? '').split(',').filter(Boolean);
+  const topicsKey = sp.get('topic') ?? '';
+  const typesKey = sp.get('types') ?? '';
+  /** an exact list of questions (review, retry mistakes): asked as given, seen or not */
+  const idsKey = sp.get('ids') ?? '';
+  const mineKey = `${my ?? ''}${selfCheck ? 's' : ''}|${topicsKey}|${typesKey}|${idsKey}`;
 
   const mineMeta = { ...(my ? { my } : {}), ...(my && selfCheck ? { selfCheck } : {}) };
 
   const start = useCallback(
     async (pool: Question[]) => {
       const now = Date.now();
+      if (idsKey) {
+        const byId = new Map(pool.map((x) => [x.id, x]));
+        const picked = list('ids').map((id) => byId.get(id)).filter((x): x is Question => !!x);
+        if (picked.length === 0) return setPhase({ kind: 'empty' });
+        const base: RunBase = { id: newId(), startedAt: now, exam, chapter, chapters, mode, size: picked.length, seed: 0, ...mineMeta };
+        return setPhase({ kind: 'run', questions: picked, base, initial: null, repeats: 0 });
+      }
       // bounded reads: the cloud store bills one read per session doc
       const sessions = await store.listSessions(unseen ? { limit: 300 } : { since: now - RECENCY_DAYS * DAY, limit: 200 }).catch(() => []);
       const mastery = (await store.getState('mastery').catch(() => null)) as Record<string, { θ: number; n: number }> | null;
       const seed = Math.floor(Math.random() * 2 ** 32);
-      const q = buildQueue(pool, { size, seed, seen: seenIds(sessions), theta: thetaFor(pool, mastery), bands, selfCheck });
+      const q = buildQueue(pool, { size, seed, seen: seenIds(sessions), theta: thetaFor(pool, mastery), bands, selfCheck, types: new Set(list('types')), topics: new Set(list('topic')) });
       if (q.questions.length === 0) return setPhase({ kind: 'empty' });
       const base: RunBase = { id: newId(), startedAt: now, exam, chapter, chapters, mode, size, seed, ...mineMeta };
       setPhase({ kind: 'run', questions: q.questions, base, initial: null, repeats: q.repeats });
@@ -94,7 +107,8 @@ export function SessionScreen() {
       try {
         const pool = await source.load();
         const saved = await buffer.load().catch(() => null);
-        if (isResumable(saved, Date.now()) && saved.exam === exam && saved.chapters.join(',') === chapterKey && (saved.my ?? '') === (my ?? ''))
+        // a filtered or exact-list session starts what was asked for; resume is offered on the chapter itself
+        if (!idsKey && !topicsKey && !typesKey && isResumable(saved, Date.now()) && saved.exam === exam && saved.chapters.join(',') === chapterKey && (saved.my ?? '') === (my ?? ''))
           return setPhase({ kind: 'resume', saved, pool });
         await start(pool);
       } catch (e) {
@@ -198,6 +212,7 @@ export function SessionScreen() {
           {phase.repeats > 0 && (
             <Banner>Only a few new questions are left here, so {phase.repeats} repeat from the last three weeks.</Banner>
           )}
+          {topicsKey && <TopicCard chapter={chapter} topic={topicsKey} />}
           <SessionRunner
             key={phase.base.id}
             questions={phase.questions}

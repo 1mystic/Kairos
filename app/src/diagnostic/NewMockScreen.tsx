@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import type { Blueprint, Manifest, MasteryDoc, Question } from '@kairos/core';
 import { ArrowRightIcon } from '../components/icons';
 import { Banner, Button, Card, CardGrid, Chip, LinkButton, Page, PageHeader, ProgressBar, Columns, Section, Select, Stack, Tabs } from '../components/ui';
-import { EXAMS, loadTaxonomy, primaryExamId, type ExamId, type Taxonomy } from '../practice/taxonomy';
+import { EXAMS, GATE_SUBJECT_LABELS, loadTaxonomy, primaryExamId, type ExamId, type Taxonomy } from '../practice/taxonomy';
 import { useStore, type MockDoc, type SessionDoc, type UserStore } from '../store';
 import { blueprintsForExam, loadExamBank } from './examBank';
 import { fmtMarks, sectionTitle } from '../cbt/labels';
@@ -38,7 +38,7 @@ const defaultDeps = (): MockDeps => ({
   generated: getGeneratedStore(),
 });
 
-const SUBJECT_FALLBACK: Record<string, string> = { PHY: 'Physics', CHE: 'Chemistry', MAT: 'Mathematics', BIO: 'Biology', BOT: 'Botany', ZOO: 'Zoology', DA: 'Technical (DA)', GA: 'General Aptitude', PRS: 'Probability & Statistics', LA: 'Linear Algebra', CO: 'Calculus & Optimization', PDS: 'Programming', DBW: 'Database & Warehousing', ML: 'Machine Learning', AI: 'Artificial Intelligence' };
+const SUBJECT_FALLBACK: Record<string, string> = { ...GATE_SUBJECT_LABELS, PHY: 'Physics', CHE: 'Chemistry', MAT: 'Mathematics', BIO: 'Biology', BOT: 'Botany', ZOO: 'Zoology', DA: 'Technical (DA)', GA: 'General Aptitude' };
 
 /** `/mocks/new` */
 export function NewMockScreen() {

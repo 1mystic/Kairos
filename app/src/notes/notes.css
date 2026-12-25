@@ -1,0 +1,36 @@
+/* Study notes: a quiet reading column. Tokens only. */
+.nt-body { display: flex; flex-direction: column; gap: var(--space-7); min-width: 0; }
+.nt-sec { display: flex; flex-direction: column; gap: var(--space-4); scroll-margin-top: var(--sticky-top); }
+.nt-gist { font-size: var(--fs-h3); color: var(--slate); }
+.nt-level { display: grid; gap: var(--space-1) var(--space-4); }
+.nt-level-name { color: var(--primary); font-weight: 600; }
+@media (min-width: 640px) { .nt-level { grid-template-columns: 6.5rem minmax(0, 1fr); } }
+.nt-key { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); border-radius: var(--radius-card); background: var(--surface-2); }
+.nt-bullets { display: flex; flex-direction: column; gap: var(--space-2); }
+.nt-bullets > li::marker { color: var(--primary); }
+.nt-trap { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-btn); background: var(--bad-50); }
+.nt-trap > strong { color: var(--bad-ink); }
+.nt-trap > .kc { flex: 1 1 16rem; }
+.nt-fig-draw { overflow-x: auto; }
+.nt-fig-draw svg { display: block; width: 100%; min-width: 560px; height: auto; color: var(--ink); }
+.nt-table { overflow-x: auto; border-radius: var(--radius-btn); background: var(--surface-2); }
+.nt-table table { width: 100%; border-spacing: 0; font-size: var(--fs-small); }
+.nt-table th, .nt-table td { padding: var(--space-2) var(--space-3); text-align: left; vertical-align: top; min-width: 7rem; }
+.nt-table th { background: var(--surface-3); font-weight: 600; }
+.nt-sheet { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--card-pad); border-radius: var(--radius-card); background: var(--primary-50); scroll-margin-top: var(--sticky-top); }
+.nt-meta { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); }
+.nt-toc { display: flex; flex-direction: column; font-size: var(--fs-small); }
+.nt-toc a { display: block; padding: var(--space-1) 0; color: var(--slate); text-decoration: none; }
+.nt-toc-small .nt-toc a { padding: var(--space-2) 0; }
+@media (hover: hover) { .nt-toc a:hover { color: var(--primary); text-decoration: underline; } }
+.nt-list { display: flex; flex-direction: column; gap: var(--space-2); }
+.nt-hit { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); border-radius: var(--radius-btn); background: var(--surface-2); color: var(--ink); text-decoration: none; }
+@media (hover: hover) { .nt-hit:hover { background: var(--tint-hover); } }
+
+@media print {
+  .sidebar, .topbar, .tabbar, .toast, .nt-tools, .nt-toc-small, .cols-side { display: none; }
+  .shell-wide .shell-main, .shell-main { margin: 0; padding: 0; }
+  .cols-main-side { display: block; }
+  .nt-body { gap: var(--space-5); }
+  .nt-sec, .nt-trap, .nt-fig, .nt-table tr { break-inside: avoid; }
+}

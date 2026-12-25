@@ -1,7 +1,7 @@
 /* Ask AI split button: two joined parts in one pill, tinted with the brand colour so it stands out on cards in both themes.
    Flat: no borders or shadows; a 2px gap shows the card between the parts. Text is --primary on a light primary tint
    (light ~5.5:1, dark ~6:1). It stays quieter than the solid primary action (Check / Next) on the same card. */
-.ask-split { display: inline-flex; align-items: stretch; gap: 2px; border-radius: var(--radius-pill); }
+.ask-split { display: inline-flex; align-items: stretch; gap: var(--hair-gap); border-radius: var(--radius-pill); }
 .ask-split .ask-split-main, .ask-split .ask-split-more {
   color: var(--primary); font-weight: 600; border-radius: 0;
   background: color-mix(in srgb, var(--primary) 16%, var(--surface));

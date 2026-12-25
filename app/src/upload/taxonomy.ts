@@ -5,9 +5,16 @@ export const EXAMS = [
   { id: 'NEET_UG', label: 'NEET UG', blurb: 'Physics, Chemistry, Biology' },
   { id: 'IAT', label: 'IAT', blurb: 'IISER Aptitude Test' },
   { id: 'GATE_DA', label: 'GATE DA', blurb: 'Data Science & AI: maths, ML, programming, databases' },
+  { id: 'BHEL_IT', label: 'BHEL IT/CS', blurb: 'CS core, reasoning, English and GK' },
+  { id: 'MPPSC_PRE', label: 'MPPSC Prelims', blurb: 'General Studies and the aptitude test' },
+  { id: 'MPPSC_MAINS', label: 'MPPSC Mains', blurb: 'GS I to IV, Hindi, essay and drafting' },
   { id: 'DSA_INTERVIEW', label: 'DSA Interview', blurb: 'Data structures and algorithms for coding interviews' },
   { id: 'SYS_DESIGN', label: 'System Design', blurb: 'Designing scalable systems for interviews' },
   { id: 'ML_SYS_DESIGN', label: 'AI/ML System Design', blurb: 'Designing ML and AI systems for interviews' },
+  { id: 'STATS', label: 'Statistics', blurb: 'Probability, inference, regression and more' },
+  { id: 'MATH_CORE', label: 'Maths Foundations', blurb: 'Algebra, calculus, linear algebra, discrete maths' },
+  { id: 'QUANT', label: 'Quantitative Aptitude', blurb: 'Arithmetic and reasoning for placement and bank tests' },
+  { id: 'SQL', label: 'SQL', blurb: 'Queries, joins, windows and design' },
 ] as const;
 export type ExamId = (typeof EXAMS)[number]['id'];
 export const examLabel = (id: string) => EXAMS.find((e) => e.id === id)?.label ?? id;

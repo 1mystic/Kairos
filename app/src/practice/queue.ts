@@ -38,6 +38,10 @@ export interface QueueOptions {
   bands?: ReadonlySet<Band>;
   /** keep questions without an answer key (your own uploads, self-check only) */
   selfCheck?: boolean;
+  /** only these question types (written answers appear only when WRITE is asked for by name) */
+  types?: ReadonlySet<string>;
+  /** only questions of these topics */
+  topics?: ReadonlySet<string>;
 }
 
 export interface Queue {
@@ -55,7 +59,10 @@ export interface Queue {
 export function buildQueue(pool: readonly Question[], o: QueueOptions): Queue {
   const rng = mulberry32(o.seed);
   const usable = pool.filter(
-    (q) => (!!q.answer || !!o.selfCheck) && (!o.bands || o.bands.size === 0 || o.bands.has(bandOf(q))),
+    (q) => (!!q.answer || !!o.selfCheck || (q.type === 'WRITE' && !!o.types?.has('WRITE'))) &&
+      (!o.types || o.types.size === 0 || o.types.has(q.type)) &&
+      (!o.topics || o.topics.size === 0 || !!q.tax?.topics?.some((t) => o.topics!.has(t))) &&
+      (!o.bands || o.bands.size === 0 || o.bands.has(bandOf(q))),
   );
   const seen = o.seen ?? new Set<string>();
   const fresh = usable.filter((q) => !seen.has(q.id));

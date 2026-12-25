@@ -6,7 +6,7 @@ export const EXAM_LABELS: Record<string, string> = Object.fromEntries(EXAMS.map(
 export const examLabel = (id: string): string => EXAM_LABELS[id] ?? id;
 
 /** Total marks per paper (docs/01 table), for the marks-cost estimates. */
-export const PAPER_MARKS: Record<string, number> = { JEE_MAIN: 300, NEET_UG: 720, IAT: 240, GATE_DA: 100 };
+export const PAPER_MARKS: Record<string, number> = { JEE_MAIN: 300, NEET_UG: 720, IAT: 240, GATE_DA: 100, BHEL_IT: 240, MPPSC_PRE: 300, MPPSC_MAINS: 1500 };
 export const DEFAULT_ITEM_MIN = 3;
 /** Mastery assumed for a chapter with no practice yet: marked "done" in onboarding, or not started. */
 export const PRIOR_DONE = 0.5;

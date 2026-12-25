@@ -31,8 +31,8 @@ export const INTERVIEW_EXAMS = EXAMS.filter((e) => e.kind === 'interview');
  */
 export function ExamCards({ selected, onToggle, exclude = [] }: { selected: readonly string[]; onToggle(id: string): void; exclude?: readonly string[] }) {
   const groups = [
-    { key: 'entrance', title: 'Entrance exams', list: ENTRANCE_EXAMS },
-    { key: 'interview', title: 'Interview prep', list: INTERVIEW_EXAMS },
+    { key: 'entrance', title: 'Exams', list: ENTRANCE_EXAMS },
+    { key: 'interview', title: 'Interviews and skills', list: INTERVIEW_EXAMS },
   ];
   return (
     <div className="stack gap-section">
@@ -75,7 +75,7 @@ export function SittingBlock({ value, onChange, today, error }: { value: ExamDra
     return (
       <div className="stack gap-base" role="group" aria-label={`${label} target date`}>
         <fieldset className="stack gap-tight">
-          <legend className="mb-s2 text-small font-semibold">Target date (when is your interview?)</legend>
+          <legend className="mb-s2 text-small font-semibold">Target date (an interview or test, if you have one)</legend>
           <Choice name={`${value.exam}-date`} on={!!value.none} onSelect={() => onChange({ ...value, none: true })} title="No date yet">We plan steady daily practice from what you know so far.</Choice>
           <Choice name={`${value.exam}-date`} on={!value.none} onSelect={() => onChange({ ...value, none: false, sel: 0 })} title="I have a date">Kairos counts back from it, like for an exam.</Choice>
         </fieldset>

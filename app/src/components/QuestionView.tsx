@@ -1,9 +1,10 @@
 import { useId, useMemo } from 'react';
-import { escapeHtml, renderContentHtml, type ImageRef, type PublicQuestion, type Question } from '@kairos/core';
+import { escapeHtml, isSequenceType, renderContentHtml, type ImageRef, type PublicQuestion, type Question } from '@kairos/core';
 import 'katex/dist/katex.min.css';
 import './QuestionView.css';
 import { CheckIcon, CloseIcon } from './icons';
 import { IMG_BASE, imageUrl } from '../bank/config';
+import { SequenceAnswer } from './SequenceAnswer';
 import { renderWithBlocks } from './mdBlocks';
 import { isUserQuestion, useUserImageMap } from './useUserImages';
 
@@ -93,7 +94,14 @@ export interface QuestionViewProps {
   userImages?: Record<string, string>;
 }
 
-const NO_OPTIONS = new Set(['NVQ', 'INT']);
+const NO_OPTIONS = new Set(['NVQ', 'INT', 'FILL', 'WRITE']);
+
+/** The answer line above a solution, for types whose answer is not shown on the options. */
+function typedAnswer(a: NonNullable<Question['answer']>): string {
+  if ('texts' in a) return a.texts.join(' or ');
+  if ('value' in a) return `${a.value}${a.tol ? ` (±${a.tol})` : ''}`;
+  return 'range' in a ? `${a.range[0]} to ${a.range[1]}` : '';
+}
 
 export function QuestionView({
   question: q,
@@ -133,7 +141,15 @@ export function QuestionView({
       ) : null}
       <ContentHtml markdown={q.stem} images={q.images} {...img} className="text-body leading-relaxed" />
 
-      {options.length > 0 && (
+      {isSequenceType(q.type) && (
+        <SequenceAnswer
+          question={q}
+          value={selected}
+          onChange={interactive ? onSelect : undefined}
+          answer={showSolution && answer && 'keys' in answer ? answer.keys : undefined}
+        />
+      )}
+      {options.length > 0 && !isSequenceType(q.type) && (
         <div
           role={multi ? 'group' : 'radiogroup'}
           aria-label={multi ? 'Select all that apply' : 'Choose one answer'}
@@ -167,17 +183,19 @@ export function QuestionView({
         </div>
       )}
 
+      {showSolution && full.points && (
+        <section aria-label="Model points" className="card">
+          <h3 className="text-h3">Model points</h3>
+          <ul className="bullets stack-text">{full.points.map((p) => <li key={p}><ContentHtml as="span" markdown={p} /></li>)}</ul>
+        </section>
+      )}
       {showSolution && (full.solution || (answer && !('keys' in answer))) && (
         <section aria-label="Solution" className="card">
           <h3 className="text-h3">Solution</h3>
           {answer && !('keys' in answer) && (
             <p className="text-small">
               Answer:{' '}
-              <strong>
-                {'value' in answer
-                  ? `${answer.value}${answer.tol ? ` (±${answer.tol})` : ''}`
-                  : `${answer.range[0]} to ${answer.range[1]}`}
-              </strong>
+              <strong>{typedAnswer(answer)}</strong>
             </p>
           )}
           {full.solution && <ContentHtml markdown={full.solution} images={q.images} {...img} />}

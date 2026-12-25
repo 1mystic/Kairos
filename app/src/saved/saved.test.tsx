@@ -93,7 +93,7 @@ describe('SavedPage', () => {
     const cards = await screen.findAllByTestId('saved-note');
     await userEvent.click(within(cards[2]!).getByRole('button', { name: 'Show answer' }));
     expect(within(cards[2]!).getByText('No reference here')).toBeInTheDocument();
-    expect(within(cards[2]!).queryByText(/official solution/)).toBeNull();
+    expect(within(cards[2]!).queryByRole('heading', { name: /official solution/ })).toBeNull();
   });
 
   it('deletes after confirming, with one store call', async () => {

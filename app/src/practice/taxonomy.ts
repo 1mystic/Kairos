@@ -19,7 +19,7 @@ export interface Taxonomy {
 }
 
 /**
- * The exam registry. `kind: 'exam'` has an official sitting (calendar or own date); `kind: 'interview'` is an interview-prep track
+ * The exam registry. `kind: 'exam'` has an official sitting (calendar or own date); `kind: 'interview'` is an interview or skill track
  * with no official date (a target date is optional). Keep the order: entrance exams first, then interview tracks.
  */
 export const EXAMS = [
@@ -27,21 +27,37 @@ export const EXAMS = [
   { id: 'NEET_UG', label: 'NEET UG', kind: 'exam' },
   { id: 'IAT', label: 'IAT', kind: 'exam' },
   { id: 'GATE_DA', label: 'GATE DA', kind: 'exam' },
+  { id: 'BHEL_IT', label: 'BHEL IT/CS', kind: 'exam' },
+  { id: 'MPPSC_PRE', label: 'MPPSC Prelims', kind: 'exam' },
+  { id: 'MPPSC_MAINS', label: 'MPPSC Mains', kind: 'exam' },
   { id: 'DSA_INTERVIEW', label: 'DSA Interview', kind: 'interview' },
   { id: 'SYS_DESIGN', label: 'System Design', kind: 'interview' },
   { id: 'ML_SYS_DESIGN', label: 'AI/ML System Design', kind: 'interview' },
+  { id: 'STATS', label: 'Statistics', kind: 'interview' },
+  { id: 'MATH_CORE', label: 'Maths Foundations', kind: 'interview' },
+  { id: 'QUANT', label: 'Quantitative Aptitude', kind: 'interview' },
+  { id: 'SQL', label: 'SQL', kind: 'interview' },
 ] as const;
 
 /** Long names, for headings and the landing page. */
 export const EXAM_LONG_NAMES: Record<string, string> = {
   JEE_MAIN: 'JEE Main', NEET_UG: 'NEET UG', IAT: 'IISER Aptitude Test', GATE_DA: 'GATE Data Science & AI',
   DSA_INTERVIEW: 'Data Structures & Algorithms interviews', SYS_DESIGN: 'System Design interviews', ML_SYS_DESIGN: 'AI/ML System Design interviews',
+  BHEL_IT: 'BHEL Engineer Trainee, IT and Computer Science',
+  MPPSC_PRE: 'MPPSC State Service Prelims',
+  MPPSC_MAINS: 'MPPSC State Service Mains',
+  STATS: 'Statistics, basics to inference',
+  MATH_CORE: 'Maths Foundations',
+  QUANT: 'Quantitative Aptitude',
+  SQL: 'SQL, basics to window functions',
 };
 
-/** Subject names for the GATE DA taxonomy ids (the other subjects take their name from the taxonomy). */
+/** Subject names by taxonomy id, for places that have no taxonomy at hand (the others take their name from the taxonomy). */
 export const GATE_SUBJECT_LABELS: Record<string, string> = {
   GA: 'General Aptitude', PRS: 'Probability & Statistics', LA: 'Linear Algebra', CO: 'Calculus & Optimization',
   PDS: 'Programming', DBW: 'Database & Warehousing', ML: 'Machine Learning', AI: 'Artificial Intelligence',
+  BHT: 'Computer Science & IT', BHA: 'Reasoning, English & GK', MPG: 'General Studies (Paper I)', MGA: 'Aptitude Test (Paper II)', MPM: 'MPPSC Mains',
+  STA: 'Statistics', MTH: 'Maths Foundations', QNT: 'Quantitative Aptitude', SQL: 'SQL',
 };
 export type ExamId = (typeof EXAMS)[number]['id'];
 export const isExamId = (s: string | undefined): s is ExamId => EXAMS.some((e) => e.id === s);

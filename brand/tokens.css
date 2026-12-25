@@ -18,7 +18,7 @@
   --bad:#C73737; --bad-50:#FBE9E9; --bad-ink:#A12626; --on-bad:#FFFFFF;
 
   /* spacing scale: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 only */
-  --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem;
+  --hair-gap:2px; --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem;
   --space-5:1.5rem; --space-6:2rem; --space-7:3rem; --space-8:4rem;
   /* layout */
   --gutter:16px;                       /* page side padding: 16 mobile / 24 tablet / 32 desktop */

@@ -7,9 +7,11 @@ import {
   lazyDiagnosticRoutes,
   lazyDsaRoutes,
   lazyExamRoutes,
+  lazyNotesRoutes,
   lazyOnboardingRoutes,
   lazyPlanRoutes,
   lazyPracticeRoutes,
+  lazyReviewRoutes,
   lazyRoadmapRoutes,
   lazySavedRoutes,
 } from './lazyRoutes';
@@ -30,6 +32,8 @@ describe('lazy route table stays in sync with the real route modules', () => {
   it('onboarding', async () => expect(paths(lazyOnboardingRoutes)).toEqual(paths((await import('../onboarding/routes')).onboardingRoutes)));
   it('plan', async () => expect(paths(lazyPlanRoutes)).toEqual(paths((await import('../plan/routes')).planRoutes)));
   it('roadmap', async () => expect(paths(lazyRoadmapRoutes)).toEqual(paths((await import('../roadmap/routes')).roadmapRoutes)));
+  it('notes', async () => expect(paths(lazyNotesRoutes)).toEqual(paths((await import('../notes/routes')).notesRoutes)));
+  it('review', async () => expect(paths(lazyReviewRoutes)).toEqual(paths((await import('../review/routes')).reviewRoutes)));
   it('saved', async () => expect(paths(lazySavedRoutes)).toEqual(paths((await import('../saved/routes')).savedRoutes)));
   it('admin', async () => expect(paths(lazyAdminRoutes)).toEqual(paths((await import('../admin/routes')).adminRoutes)));
   it('cbt pages', async () => expect(paths(lazyCbtPageRoutes)).toEqual(paths((await import('../cbt/routes')).cbtPageRoutes)));

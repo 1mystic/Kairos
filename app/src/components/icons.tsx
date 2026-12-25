@@ -35,3 +35,6 @@ export const SparkIcon = (p: SVGProps<SVGSVGElement>) => <Icon {...p}><path d="M
 export const LogOutIcon = (p: SVGProps<SVGSVGElement>) => <Icon {...p}><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9" /></Icon>;
 export const LockIcon = (p: SVGProps<SVGSVGElement>) => <Icon {...p}><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></Icon>;
 export const BookmarkIcon = (p: SVGProps<SVGSVGElement>) => <Icon {...p}><path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-4.5L5.5 20V5.5a1 1 0 0 1 1-1z" /></Icon>;
+export const NotesIcon = (p: SVGProps<SVGSVGElement>) => <Icon {...p}><path d="M12 6.5C10 5 7 4.5 4 4.5v13c3 0 6 .5 8 2 2-1.5 5-2 8-2v-13c-3 0-6 .5-8 2zM12 6.5v13" /></Icon>;
+export const ReviewIcon = (p: SVGProps<SVGSVGElement>) => <Icon {...p}><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4M4.5 4.5v4h4M12 8v4.5l3 1.8" /></Icon>;
+export const PrintIcon = (p: SVGProps<SVGSVGElement>) => <Icon {...p}><path d="M7 9V4h10v5M7 17H4.5V9h15v8H17M7 14h10v6H7z" /></Icon>;

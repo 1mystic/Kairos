@@ -9,9 +9,10 @@ import { Button, Card, Chip, EmptyState, LinkButton, Page, PageHeader, PageSkele
 import { useStore, type SessionDoc } from '../store';
 import { toPracticeQuestion } from '../store/bank';
 import { BankContext } from '../store/bankHooks';
+import { retryLink } from '../review/links';
 import './summary.css';
 import { isMarked } from './recorder';
-import { LABEL_WORDS, buildReview, correctAnswerText, isMine, takeaway, type ReviewRow } from './finish';
+import { LABEL_WORDS, buildReview, correctAnswerText, givenText, isMine, takeaway, type ReviewRow } from './finish';
 
 const fmt = (ms: number) => {
   const s = Math.round(ms / 1000);
@@ -39,6 +40,9 @@ export interface SummaryViewProps {
   session: SessionDoc;
   questions: Question[];
 }
+
+/** Option keys the student chose ([] for typed answers). */
+const givenKeys = (r: ReviewRow): string[] => (r.given && r.q.answer && 'keys' in r.q.answer ? r.given.split(',') : []);
 
 type Filter = 'all' | 'wrong' | 'skipped' | 'flagged' | 'slow';
 
@@ -135,10 +139,10 @@ export function SummaryView({ session, questions }: SummaryViewProps) {
                   question={r.q}
                   variant="review"
                   showSolution
-                  selected={r.q.type === 'NVQ' || r.q.type === 'INT' ? [] : r.given ? r.given.split(',') : []}
+                  selected={givenKeys(r)}
                 />
                 <p className="text-small text-slate">
-                  Your answer: {r.given || 'none'}. Correct answer: {correctAnswerText(r.q)}.
+                  Your answer: {givenText(r.q, r.given) || 'none'}. Correct answer: {correctAnswerText(r.q)}.
                 </p>
                 <AiHelp question={r.q} given={r.given ?? ''} exam={String(session.exam ?? '') || undefined} />
               </div>
@@ -201,6 +205,7 @@ export function SummaryView({ session, questions }: SummaryViewProps) {
           {!scrolled && (
             <div className="sum-actions">
               {reviewBtn}
+              {wrong.length > 0 && <LinkButton to={retryLink(String(session.exam ?? ''), wrong.map((r) => r.q))} variant="secondary">Retry mistakes</LinkButton>}
               <LinkButton to={again} variant={wrong.length > 0 ? 'secondary' : 'primary'}>Practise this chapter again</LinkButton>
               <LinkButton to="/practice" variant="secondary">Back to chapters</LinkButton>
               <LinkButton to="/mocks" variant="ghost">Take a mock</LinkButton>
@@ -248,7 +253,7 @@ function RowItem({ r, n, flagged, exam }: { r: ReviewRow; n: number; flagged: bo
           <span>Question {n}: {verdict}</span>
         </span>
         <span className="slog-stem text-small">{snippet(r.q.stem)}</span>
-        <span className="slog-cell text-small"><span className="slog-cell-label">Your answer</span><span>{r.given || 'none'}</span></span>
+        <span className="slog-cell text-small"><span className="slog-cell-label">Your answer</span><span>{givenText(r.q, r.given) || 'none'}</span></span>
         <span className="slog-cell text-small"><span className="slog-cell-label">Correct answer</span><span>{correctAnswerText(r.q)}</span></span>
         <span className="slog-cell text-small tabular"><span className="slog-cell-label">Time</span><span>{fmt(r.attempt.timeMs)}</span></span>
         <span className="slog-chips">
@@ -260,7 +265,7 @@ function RowItem({ r, n, flagged, exam }: { r: ReviewRow; n: number; flagged: bo
       </button>
       {open && (
         <div className="slog-body">
-          <QuestionView question={r.q} variant="review" showSolution selected={r.q.type === 'NVQ' || r.q.type === 'INT' ? [] : r.given ? r.given.split(',') : []} />
+          <QuestionView question={r.q} variant="review" showSolution selected={givenKeys(r)} />
           <AiHelp question={r.q} given={r.given ?? ''} exam={exam} />
         </div>
       )}

@@ -1,4 +1,5 @@
 import {
+  isSequenceType,
   applySession,
   attemptsFromEvents,
   behaviourLabels,
@@ -16,6 +17,7 @@ import {
 } from '@kairos/core';
 import type { SessionDoc, UserStore } from '../store';
 import { isSelfCheck } from './queue';
+import { lastAnswer } from './recorder';
 
 // ---------------------------------------------------------------- reasons
 
@@ -55,9 +57,18 @@ export const LABEL_WORDS: Record<BehaviourLabel, string> = {
 
 // ---------------------------------------------------------------- answers
 
-/** The string stored in event `v`: option keys joined by commas, or the typed number. */
-export function responseToValue(r: Response): string {
-  return 'keys' in r ? [...r.keys].sort().join(',') : String(r.value).trim();
+/** Chosen option keys as stored in event `v`: joined by commas, sorted unless the order is the answer (ORDER, PAIRS). '' when nothing is placed. */
+export function keysToValue(type: string | undefined, keys: readonly string[]): string {
+  if (isSequenceType(type)) return keys.every((k) => k === '') ? '' : keys.join(',');
+  return [...keys].sort().join(',');
+}
+
+/** True when the student has filled every place the question needs, so it can be checked. */
+export function isComplete(q: Question, v: string): boolean {
+  if (v.trim() === '') return false;
+  if (!isSequenceType(q.type)) return true;
+  const keys = v.split(',');
+  return keys.length === (q.type === 'PAIRS' ? (q.lefts?.length ?? 0) : (q.options?.length ?? 0)) && keys.every((k) => k !== '');
 }
 
 export function valueToResponse(q: Question, v: string): Response {
@@ -71,10 +82,19 @@ export function checkAnswer(q: Question, r: Response | null): Check['verdict'] {
   return evaluateDetailed(q, r).verdict;
 }
 
+/** Keys as the student reads them: "A, C" for a choice, "C, A, B" for an order, "1-B, 2-A" for pairs. */
+export function keysText(q: Pick<Question, 'type'>, keys: readonly string[]): string {
+  return q.type === 'PAIRS' ? keys.map((k, i) => `${i + 1}-${k || '?'}`).join(', ') : keys.join(', ');
+}
+
+/** The student's stored answer in the same words as `correctAnswerText`. */
+export const givenText = (q: Question, v: string): string => (q.answer && 'keys' in q.answer && v ? keysText(q, v.split(',')) : v);
+
 export function correctAnswerText(q: Question): string {
   const a = q.answer;
   if (!a) return '';
-  if ('keys' in a) return a.keys.join(', ');
+  if ('texts' in a) return a.texts[0]!;
+  if ('keys' in a) return keysText(q, a.keys);
   if ('value' in a) return `${a.value}${a.tol ? ` (within ${a.tol})` : ''}`;
   return `${a.range[0]} to ${a.range[1]}`;
 }
@@ -142,6 +162,33 @@ export function finishSession(input: FinishInput): FinishResult {
 export const isMine = (q: Pick<Question, 'id'> & { source?: { kind?: string } }): boolean =>
   q.source?.kind === 'user' || q.id.startsWith('u_');
 
+/**
+ * What the review schedule and the format breakdown need, kept in the session doc itself so it costs no extra write:
+ * right / wrong question ids (self-graded ones included) and [right, answered] per question type.
+ */
+export interface SessionOutcome {
+  right: string[];
+  wrong: string[];
+  types: Record<string, [number, number]>;
+}
+export function outcomeOf(attempts: readonly Attempt[], data: { events: KairosEvent[]; questions: Question[] }): SessionOutcome {
+  const typeOf = new Map(data.questions.map((q) => [q.id, q.type]));
+  const out: SessionOutcome = { right: [], wrong: [], types: {} };
+  const put = (id: string, ok: boolean) => {
+    (ok ? out.right : out.wrong).push(id);
+    const t = (out.types[typeOf.get(id) ?? 'SCQ'] ??= [0, 0]);
+    if (ok) t[0]++;
+    t[1]++;
+  };
+  for (const a of attempts) if (!a.skipped) put(a.q, a.correct);
+  const { selfIds, selfEvents } = splitSelfCheck(data.events, data.questions);
+  for (const id of selfIds) {
+    const v = lastAnswer(selfEvents, id);
+    if (v === SELF_RIGHT || v === SELF_WRONG) put(id, v === SELF_RIGHT);
+  }
+  return out;
+}
+
 export interface SessionMeta {
   id: string;
   startedAt: number;
@@ -178,6 +225,7 @@ export async function commitSession(
     },
     events: data.events,
     qids: data.questions.map((q) => q.id),
+    outcome: outcomeOf(result.attempts, data),
     reasons: data.reasons,
   };
   await store.addSession(doc);

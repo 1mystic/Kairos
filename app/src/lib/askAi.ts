@@ -1,5 +1,6 @@
 import type { PublicQuestion, Question } from '@kairos/core';
 import { examLabel } from '../plan/syllabus';
+import { keysText } from '../practice/finish';
 import type { AiProvider } from '../store/types';
 
 /** Providers offered in the Ask AI menu. `prefill` = the site accepts the prompt in the URL; otherwise it goes via the clipboard. */
@@ -38,13 +39,19 @@ const FORMAT: Record<string, string> = {
   SCQ: 'Single correct: exactly one option is right. Give the option key.',
   MSQ: 'Multiple correct: one or more options can be right. List every correct option key.',
   NVQ: 'Numerical value: no options. Give a single number as the final answer.',
+  TF: 'True or false. Give the option key.',
+  FILL: 'Fill in the blank: give the missing word or phrase.',
+  ORDER: 'Arrange the options in the right order. Give the option keys in sequence.',
+  PAIRS: 'Match each numbered item to one option. Give pairs like 1-B, 2-A.',
+  WRITE: 'Written answer: write a model answer that covers the main points.',
   INT: 'Integer type: no options. Give a single integer as the final answer.',
 };
 
 function answerText(q: Q): string {
   const a = (q as Question).answer;
   if (!a) return '';
-  if ('keys' in a) return a.keys.join(', ');
+  if ('texts' in a) return a.texts.join(' or ');
+  if ('keys' in a) return keysText(q, a.keys);
   if ('value' in a) return `${a.value}${a.tol ? ` (within ${a.tol})` : ''}`;
   return `${a.range[0]} to ${a.range[1]}`;
 }
@@ -74,6 +81,7 @@ function body(q: Q, stem: string): string[] {
   if (q.passage) out.push('', 'Passage:', q.passage);
   out.push('', 'Question:', stem);
   const opts = q.type === 'NVQ' || q.type === 'INT' ? [] : (q.options ?? []);
+  if (q.lefts?.length) out.push('', 'Items to match:', ...q.lefts.map((x, i) => `${i + 1}. ${x}`));
   if (opts.length) out.push('', 'Options:', ...opts.map((x) => `(${x.key}) ${x.text}`));
   return out;
 }

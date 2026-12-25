@@ -12,6 +12,7 @@ const VERDICT: Record<string, string> = { correct: 'Correct', wrong: 'Wrong', bl
 function correctText(q: Question | PublicQuestion | undefined): string {
   const a = (q as Question | undefined)?.answer;
   if (!a) return 'Not available yet';
+  if ('texts' in a) return a.texts[0]!;
   if ('keys' in a) return a.keys.join(', ');
   if ('range' in a) return `${a.range[0]} to ${a.range[1]}`;
   return String(a.value);

@@ -1,7 +1,7 @@
 /** Readable labels for CBT subjects, sections and marks. Pure, no React. */
 import type { Blueprint } from '@kairos/core';
 
-const SUBJECT_TITLES: Record<string, string> = { GA: 'General Aptitude', DA: 'Technical' };
+const SUBJECT_TITLES: Record<string, string> = { GA: 'General Aptitude', DA: 'Technical', BHT: 'Computer Science & IT', BHA: 'Reasoning, English & GK', MPG: 'General Studies', STA: 'Statistics', MTH: 'Maths', QNT: 'Quant' };
 const TYPE_NAMES: Record<string, string> = { SCQ: 'MCQ', MSQ: 'MSQ', NVQ: 'NAT', INT: 'Integer' };
 
 /** Tab / palette heading for a blueprint subject code. Unknown codes (PHY, CHE, ...) stay as they are. */
