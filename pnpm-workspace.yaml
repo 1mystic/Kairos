@@ -7,3 +7,16 @@ allowBuilds:
   esbuild: true
   '@firebase/util': true
   protobufjs: true
+
+# Security floors for transitive packages (pnpm audit). Drop a line once the parent asks for the fixed version itself.
+overrides:
+  '@grpc/grpc-js': ^1.14.7
+  websocket-driver: ^0.8.3
+  dompurify: ^3.5.2
+  cross-spawn: ^7.1.2
+  ws: ^8.23.4
+  terser: ^5.51.4
+  parse5: ^8.1.1
+  minimatch@10: '>=11.0.8 <11.0.20'
+  glob@11: ^14.0.8
+  vite: ^7.3.8

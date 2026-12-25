@@ -26,6 +26,8 @@ jobs:
           cache: pnpm
       # allowBuilds in pnpm-workspace.yaml lets esbuild etc. run their build scripts
       - run: pnpm install --frozen-lockfile
+      # shipped packages only: a new advisory in a build tool should not block every PR
+      - run: pnpm audit --prod --audit-level high
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm --filter @kairos/core test:coverage
