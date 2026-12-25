@@ -3,7 +3,7 @@ import type { Question } from '@kairos/core';
 import { AiHelp } from '../components/AiNotePanel';
 import { QuestionView } from '../components/QuestionView';
 import { CheckIcon, CloseIcon, ClockIcon } from '../components/icons';
-import { Banner, Button, Card, Chip, Columns, Input, Modal, ProgressBar, TextareaField } from '../components/ui';
+import { Banner, Button, Card, Columns, Input, Modal, ProgressBar, TextareaField } from '../components/ui';
 import { saveQuietly, type BufferedSession, type SessionBuffer } from './buffer';
 import {
   REASON_CHIPS,
@@ -51,9 +51,9 @@ export function timeLimitMs(q: Question): number {
 }
 
 /** Formats that need a word of explanation up front. */
-const FORMAT_CHIP: Partial<Record<Question['type'], string>> = {
-  MSQ: 'Pick every right one', TF: 'True or false', FILL: 'Fill in the blank', ORDER: 'Put in order', PAIRS: 'Match the pairs', ASSERT_REASON: 'Assertion and reason', WRITE: 'Written answer',
-};
+/** One line under the question, only where the options alone do not say what to do. */
+const hintFor = (q: Question, mine: boolean, selfCheck: boolean) =>
+  [q.type === 'MSQ' && 'Pick every right one.', mine && (selfCheck ? 'Your question: check it yourself.' : 'Your question.')].filter(Boolean).join(' ') || undefined;
 
 /** Draft space for a written answer. Kept on this device for the browser session only: the words are never uploaded. */
 function WriteDraft({ qid, disabled }: { qid: string; disabled: boolean }) {
@@ -309,8 +309,8 @@ export function SessionRunner({ questions, base, initial, buffer, clock = Date.n
               <span
                 key={x.id}
                 aria-label={`Question ${i + 1}${checked.includes(x.id) ? ', checked' : i === index ? ', current' : ''}`}
-                className={`grid size-s6 place-items-center rounded-pill text-caption font-semibold tabular ${
-                  i === index ? 'bg-primary text-surface' : checked.includes(x.id) ? 'bg-primary-50 text-primary' : 'bg-surface-3 text-slate'
+                className={`grid size-s6 place-items-center rounded-tag text-caption font-medium tabular ${
+                  i === index ? 'bg-primary text-surface' : checked.includes(x.id) ? 'bg-primary-50 text-primary' : 'bg-soft text-slate'
                 }`}
               >
                 {i + 1}
@@ -344,11 +344,7 @@ export function SessionRunner({ questions, base, initial, buffer, clock = Date.n
         <div className="stack-card">
         <div className="row-between">
           <span className="row-inline">
-            <Chip tone="primary">
-              Question {index + 1} of {questions.length}
-            </Chip>
-            {!mine && FORMAT_CHIP[q.type] && <Chip>{FORMAT_CHIP[q.type]}</Chip>}
-            {mine && <Chip>{selfCheck ? 'Your question, self-check' : 'Your question'}</Chip>}
+            <span className="text-small tabular text-slate">Question {index + 1} of {questions.length}</span>
           </span>
           <span className="row-inline text-small text-slate lg:hidden">
             <ClockIcon width={16} height={16} />
@@ -373,10 +369,11 @@ export function SessionRunner({ questions, base, initial, buffer, clock = Date.n
             </div>
           </Card>
         ) : (
-          <Card>
+          <Card className="card-plain">
             <div className="stack-card">
               <QuestionView
                 question={q}
+                hint={hintFor(q, mine, selfCheck)}
                 selected={selected}
                 onSelect={isChecked || isTyped || selfCheck ? undefined : (keys) => setValue(keysToValue(q.type, keys))}
                 showSolution={isChecked || revealed}

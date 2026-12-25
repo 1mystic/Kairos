@@ -11,12 +11,14 @@ import { Banner, Button, CardGrid, LinkButton, LogoMark, TwoPane } from '../comp
 import { CalendarIcon, CheckIcon, ChevronDownIcon, LockIcon, SparkIcon, UserIcon } from '../components/icons';
 import './landing.css';
 
-// Patterns mirror content/blueprints/*.json (jee_main_2026_p1, neet_ug_2027, iat_2026, gate_da_2027).
+// Patterns mirror content/blueprints/*.json (jee_main_2026_p1, neet_ug_2027, iat_2026, gate_da_2027, bhel_it_2027, mppsc_pre_gs1_2027).
 const EXAMS = [
   { name: 'JEE Main', pattern: 'Physics, Chemistry, Maths. 20 MCQs + 5 numerical each. 180 minutes.' },
   { name: 'NEET UG', pattern: 'Physics, Chemistry, Botany, Zoology. 45 questions each. CBT from 2027. 180 minutes.' },
   { name: 'IAT', pattern: 'Biology, Chemistry, Maths, Physics. 15 questions each. 180 minutes.' },
-  { name: 'GATE DA', pattern: 'GATE DA 2027, organised by IIT Madras. 65 questions, 100 marks, 180 minutes: General Aptitude plus Data Science & AI, with MCQ, MSQ and numerical answers. Official dates as announced.' },
+  { name: 'GATE DA', pattern: 'General Aptitude plus Data Science & AI. 65 questions, 100 marks. 180 minutes.' },
+  { name: 'BHEL IT/CS', pattern: 'Computer science, then reasoning, English and GK. 240 questions. 150 minutes.' },
+  { name: 'MPPSC', pattern: 'Prelims General Studies: 100 questions, 120 minutes. Notes and written answers for Mains.' },
 ];
 
 const PROMISES = [
@@ -29,7 +31,7 @@ const FAQ = [
   { q: 'Is Kairos free?', a: 'Yes. Kairos is free to use today, including practice, mocks and your daily plan.' },
   { q: 'Do I need an account?', a: 'No. Use it as a guest and your progress is saved on your device only. When you sign in, we offer to add that progress to your account. We never force it.' },
   { q: 'What happens to my data, and is there an age limit?', a: 'Kairos is open to students of all ages. We ask for your date of birth at sign-up to look after younger students properly. Your attempts are used only to help you learn, never for ads, and you can export or clear your data from Settings. A parent or guardian can ask us to see or delete a child\'s data.' },
-  { q: 'Which exams are covered?', a: 'JEE Main, NEET UG, IAT and GATE DA (Data Science & AI). Papers follow each exam\'s published pattern: sections, question types and marking come from the pattern, not a one-size paper.' },
+  { q: 'Which exams are covered?', a: 'JEE Main, NEET UG, IAT, GATE DA (Data Science & AI), BHEL IT/CS and MPPSC. There are also practice sets for statistics, maths foundations, aptitude, SQL, DSA and system design interviews. Papers follow each exam\'s published pattern: sections, question types and marking come from the pattern, not a one-size paper.' },
   { q: 'Does it work offline?', a: 'Once loaded, practice works offline: questions are cached on your device and your progress is kept locally. Syncing to your account waits until you are back online.' },
   { q: 'How does the plan work?', a: 'You tell Kairos your exam date and how much time you have each day. It counts back from the date, sizes today from the work left against the days left, and shows you why. It never goes above your daily time without asking, and missed work is carried, spread or, only if you choose, shed.' },
 ];
@@ -190,7 +192,6 @@ export function Landing({ onStartGuest }: { onStartGuest: () => void }) {
         </div>
         <div className="ld-wrap ld-copy">
           <span>© Kairos</span>
-          <span>JEE Main · NEET UG · IAT · GATE DA</span>
         </div>
       </footer>
     </div>

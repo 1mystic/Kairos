@@ -2,7 +2,7 @@ export interface Bar { key: string; label: string; value: number | null; /** spo
 
 /**
  * Bar chart in SVG. Geometry uses percentages, so it scales with the container without distorting rounded tops.
- * One colour (primary) with a saffron bar for the selected one. Bars are real buttons laid over the SVG for
+ * One colour (primary) with a ochre bar for the selected one. Bars are real buttons laid over the SVG for
  * keyboard and touch; a visually hidden table carries the data for screen readers.
  */
 export function BarChart({ bars, selected, onSelect, summary, caption, height = 'h-40', every = 1 }: {

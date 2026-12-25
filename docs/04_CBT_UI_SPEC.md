@@ -1,6 +1,6 @@
 # 04 · CBT exam screen spec
 
-goal: zero interface surprise on exam day. copy NTA CBT **behaviour**, our own branding. JEE Main now; NEET reuses it (CBT from 2027 — VERIFY final NTA NEET UI when published).
+goal: zero interface surprise on exam day. copy NTA CBT **behaviour**, our own branding. JEE Main now; NEET reuses it (CBT from 2027, VERIFY final NTA NEET UI when published).
 
 ## layout
 header: candidate name + photo placeholder · exam name · countdown (top right)
@@ -17,7 +17,7 @@ bottom: action bar
 | answered | green | yes |
 | marked for review, no answer | purple circle | **no** |
 | answered + marked | purple + green dot | **yes** |
-CBT palette colours are a **separate token set** (`--cbt-*` in tokens.css) — never themed by brand.
+CBT palette colours are a **separate token set** (`--cbt-*` in tokens.css): never themed by brand.
 
 ## buttons + rules
 - Save & Next · Save & Mark for Review · Clear Response · Mark for Review & Next · Back · Next · Submit

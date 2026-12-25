@@ -228,7 +228,7 @@ export function NewMockView({ store, deps }: { store: UserStore; deps: MockDeps 
           <Card tone="primary">
             <div className="stack-card">
               <div className="stack-text">
-                <span className="text-caption font-semibold uppercase tracking-wide text-slate">Paper number</span>
+                <span className="text-small text-slate">Paper number</span>
                 <div className="row-between">
                   <span className="text-h1 tabular">#{code}</span>
                   <Button variant="ghost" size="sm" onClick={newSeed} disabled={gen.kind === 'working'}>New number</Button>
@@ -357,7 +357,7 @@ export function NewMockView({ store, deps }: { store: UserStore; deps: MockDeps 
               ) : (
                 <CardGrid cols="auto" gap="tight">
                   {summary.subjects.map((s) => (
-                    <div key={s.code} className="stack-label rounded-card bg-surface-3 p-s4">
+                    <div key={s.code} className="stack-label rounded-btn bg-soft p-s4">
                       <div className="row-between">
                         <h3 className="text-body font-semibold">{subjectName(s.code)}</h3>
                         <span className="text-small text-slate tabular">{s.count} questions</span>

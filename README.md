@@ -18,7 +18,7 @@
   <img alt="No sign-in needed" src="https://img.shields.io/badge/guest_mode-no_sign--in-137A52">
 </p>
 
-**Kairos** (Greek for *the right moment*) is a free practice platform for JEE Main, NEET UG, IAT and GATE DA, plus DSA and system-design interview prep. You give it your exam date and it works backwards, so it decides **what you solve today** instead of leaving you to guess. It re-sizes the plan every morning, so you never cram at the end.
+**Kairos** (Greek for *the right moment*) is a free practice platform for JEE Main, NEET UG, IAT, GATE DA, BHEL IT/CS and MPPSC, plus statistics, maths, aptitude, SQL, DSA and system-design interview prep. You give it your exam date and it works backwards, so it decides **what you solve today** instead of leaving you to guess. It re-sizes the plan every morning, so you never cram at the end.
 
 <p align="center"><img src="docs/assets/readme/plan.svg" alt="Today's plan card" width="100%"></p>
 

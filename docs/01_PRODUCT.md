@@ -1,7 +1,7 @@
 # 01 · Product
 
 ## one line
-a practice platform where **the app decides what you solve today** — from days left, weak topics, what you're forgetting, and what you skipped yesterday — on a real CBT-style exam screen with real-pattern papers.
+a practice platform where **the app decides what you solve today**: from days left, weak topics, what you're forgetting, and what you skipped yesterday, on a real CBT-style exam screen with real-pattern papers.
 
 ## headline feature: exam date in → comfortable plan out
 student enters **when is my exam** (picks exam + session from `exam_calendar`, or custom date). every day the app checks progress vs time left and re-sizes the plan. never cramming at the end, never an impossible backlog.
@@ -53,4 +53,4 @@ Predicted  168–196 (target 180)
 JEE Main + NEET together (NEET first-time-CBT students = wedge). JEE Adv + IAT later.
 
 ## differentiators vs Marks / NTA Abhyas / PW
-closed-loop planner · honest backlog (re-score, spread, shed — never pile) · exam-time daily mocks in final sprint · marks-lost waterfall analysis · bring-your-own-paper via any LLM.
+closed-loop planner · honest backlog (re-score, spread, shed, never pile) · exam-time daily mocks in final sprint · marks-lost waterfall analysis · bring-your-own-paper via any LLM.

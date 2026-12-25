@@ -21,7 +21,7 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
   return (
     <header className="page-head">
       <div className="page-head-text">
-        <h1 className="text-h1">{title}</h1>
+        <h1 className="page-title">{title}</h1>
         {subtitle && <p className="text-body text-slate">{subtitle}</p>}
       </div>
       {actions && <div className="page-head-actions">{actions}</div>}
@@ -187,7 +187,7 @@ export function Logo({ className = 'h-8' }: { className?: string }) {
 
 /** Mark + "Kairos" wordmark in live text (theme-aware ink: readable on every tint, unlike the raster/svg wordmark). */
 export function Brand({ className = '' }: { className?: string }) {
-  return <span className={`row-inline ${className}`.trim()}><LogoMark /><span className="text-h3 font-bold text-ink">Kairos</span></span>;
+  return <span className={`row-inline ${className}`.trim()}><LogoMark /><span className="text-h3 font-semibold text-ink">Kairos</span></span>;
 }
 
 export function LogoMark({ className = 'size-s6' }: { className?: string }) {
@@ -516,8 +516,17 @@ export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs:
     onChange(tabs[n]!.id);
     refs.current[n]?.focus();
   };
+  // a long strip scrolls sideways: keep the chosen tab in view without moving the page
+  const strip = useRef<HTMLDivElement>(null);
+  const at = tabs.findIndex((t) => t.id === value);
+  useEffect(() => {
+    const box = strip.current;
+    const tab = refs.current[at];
+    if (!box || !tab || box.scrollWidth <= box.clientWidth) return;
+    box.scrollLeft = tab.offsetLeft - box.offsetLeft - (box.clientWidth - tab.offsetWidth) / 2;
+  }, [at]);
   return (
-    <div role="tablist" aria-label={label} className="tabs">
+    <div ref={strip} role="tablist" aria-label={label} className="tabs">
       {tabs.map((t, i) => (
         <button
           key={t.id}
@@ -656,7 +665,7 @@ export function EmptyState({ icon: I = TargetIcon, title, children, action }: { 
 export function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
   return (
     <div className="stack-text">
-      <span className="text-caption font-semibold uppercase tracking-wide text-slate">{label}</span>
+      <span className="text-small text-slate">{label}</span>
       <span className="text-h1 tabular">{value}</span>
       {hint && <span className="text-small text-slate">{hint}</span>}
     </div>
@@ -690,13 +699,13 @@ export function AuthShell({ title, subtitle, children, footer }: { title: string
       <aside className="auth-brand">
         <div className="auth-col auth-brand-col">
           <Link to="/" tabIndex={-1}><Brand /></Link>
-          <p className="auth-headline text-display font-bold">The right question, at the right time.</p>
+          <p className="auth-headline text-display">The right question, at the right time.</p>
           <ul className="stack-card">
             {PITCH.map((p) => (
               <li key={p} className="row-inline text-body font-medium"><span className="tile-icon !mb-0 !bg-surface"><CheckIcon /></span>{p}</li>
             ))}
           </ul>
-          <p className="text-small text-slate">JEE Main · NEET UG · IAT · GATE DA</p>
+          <p className="text-small text-slate">JEE Main · NEET UG · IAT · GATE DA · BHEL IT/CS · MPPSC</p>
         </div>
         <AuthArt />
       </aside>

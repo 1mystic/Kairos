@@ -19,7 +19,7 @@ def mix(a, b, pct):  # color-mix(in srgb, a, b pct%)
 def pairs(t, dark):
     on_primary = t['paper'] if dark else t['surface']
     tint_hover = mix(t['surface-3'], t['ink'], 5); tint_active = mix(t['surface-3'], t['ink'], 8)
-    bgs = ['paper', 'surface', 'surface-2', 'surface-3', 'primary-50', 'accent-50', 'good-50', 'bad-50']
+    bgs = ['paper', 'surface', 'surface-2', 'surface-3', 'primary-50', 'accent-50', 'good-50', 'bad-50', 'soft', 'sage', 'bar', 'side']
     P = []
     for bg in bgs:
         P.append(('text', 'ink', bg, t['ink'], t[bg])); P.append(('text', 'slate', bg, t['slate'], t[bg]))

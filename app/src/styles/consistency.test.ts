@@ -3,7 +3,7 @@ import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /**
- * Design-system lint (see docs/10_DESIGN_SYSTEM.md). Fails on hex colours, borders, shadows, outlines,
+ * Design-system lint (see docs/10_DESIGN_SYSTEM.md). Fails on hex colours, borders or shadows that bypass the --hair / --shadow tokens, outlines,
  * arbitrary Tailwind values, off-scale spacing utilities and raw px/rem spacing or font sizes in CSS.
  * Exempt: tokens.css, src/cbt (NTA look), the landing CBT demo, tests.
  */
@@ -37,11 +37,11 @@ describe('design system consistency', () => {
 
   scan('no hex colours outside tokens.css', (_r, s) => all(/#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/g, s));
 
-  scan('no borders, shadows or gradients', (rel, s) => [
+  scan('borders and shadows only through the --hair* / --line* / --shadow-* tokens; no gradients', (rel, s) => [
     ...all(/(?<![\w-])(?:border|divide)(?:-[\w/[\]]+)*(?![\w-])(?=[^'"`]*['"`])/g, rel.endsWith('.css') ? '' : s),
     ...all(/(?<![\w-])(?:shadow|drop-shadow)(?:-[\w/[\]]+)*(?![\w-])(?=[^'"`]*['"`])/g, rel.endsWith('.css') ? '' : s),
-    ...all(/\bborder(?!-radius)[\w-]*\s*:(?!\s*(?:0|none)\b)/g, s),
-    ...all(/box-shadow\s*:/g, s),
+    ...all(/\bborder(?!-radius)[\w-]*\s*:(?!\s*(?:(?:0|none)\b|var\(--(?:hair[\w-]*|card-edge|line-2|primary)[),]|1px dashed var\(--line-2\)))/g, s),
+    ...all(/box-shadow\s*:(?!\s*var\(--shadow-(?:lift|pop)\))/g, s),
     ...all(/\b(?:linear|radial|conic)-gradient\(/g, s),
   ]);
 
@@ -149,4 +149,8 @@ describe('design system consistency', () => {
       }
     });
   });
+
+  scan('no em dashes in anything a student reads', (_r, s) => all(/.{0,30}\u2014.{0,30}/g, s));
+
+  scan('no eyebrow labels above headings', (_r, s) => all(/\b(?:[\w-]*eyebrow|kicker|overline)\b/g, s));
 });

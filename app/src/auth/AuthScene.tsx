@@ -165,14 +165,8 @@ export function AuthScene() {
           <div className="au-par">
             <div className={`au-pulsewrap${pulseCls}`}>
               <svg className="au-ringsvg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="au-ring-grad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" style={{ stopColor: 'var(--primary)' }} />
-                    <stop offset="1" style={{ stopColor: 'var(--accent)' }} />
-                  </linearGradient>
-                </defs>
                 <circle className="au-track" cx="100" cy="100" r="80" fill="none" strokeWidth="12" />
-                <circle className="au-arcline" cx="100" cy="100" r="80" fill="none" stroke="url(#au-ring-grad)" strokeWidth="12" strokeLinecap="round" pathLength="100" transform="rotate(-90 100 100)" />
+                <circle className="au-arcline" cx="100" cy="100" r="80" fill="none" stroke="var(--primary)" strokeWidth="12" strokeLinecap="round" pathLength="100" transform="rotate(-90 100 100)" />
                 <g className="au-orbit"><circle cx="100" cy="20" r="8" fill="var(--accent)" /></g>
               </svg>
             </div>

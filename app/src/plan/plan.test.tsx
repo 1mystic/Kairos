@@ -103,7 +103,7 @@ describe('plan page', () => {
     const store = await seed(db);
     const env = testEnv();
     const first = render(page(db, env));
-    expect(await screen.findByRole('heading', { name: 'Today' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /days? to / })).toBeInTheDocument();
     expect(screen.getByText('100')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: "Today's tasks" })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'This week' })).toBeInTheDocument();
@@ -118,7 +118,7 @@ describe('plan page', () => {
     const orig = store.db.put.bind(store.db);
     store.db.put = async (...a: Parameters<typeof orig>) => { puts++; return orig(...a); };
     render(page(db, env));
-    expect(await screen.findByRole('heading', { name: 'Today' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /days? to / })).toBeInTheDocument();
     await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
     expect(puts).toBe(0);
   });
@@ -156,7 +156,7 @@ describe('plan page', () => {
     const y = mkView(120).plan.tasks.filter((t) => t.items > 0).slice(0, 2).map((t) => ({ ...t, id: `2026-11-07#${t.id}` }));
     await store.putPlan('2026-11-07', { date: '2026-11-07', tasks: y } as never);
     render(page(db));
-    await screen.findByRole('heading', { name: 'Today' });
+    await screen.findByRole('heading', { name: /days? to / });
     expect(await screen.findByText(/carried to today|Dropped|spread over/)).toBeInTheDocument();
   });
 });
@@ -176,7 +176,7 @@ describe('roll-forward and re-anchor', () => {
     await userEvent.click(within(dlg).getByRole('button', { name: /Yes, aim for Session 2/ }));
     await waitFor(async () => expect(await store.getProfile()).toMatchObject({ exam: 'JEE_MAIN.2', examDate: '2027-04-04' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    expect(await screen.findByRole('heading', { name: 'Today' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /days? to / })).toBeInTheDocument();
   });
   it('"Not now" closes the modal without changing anything', async () => {
     const db = createMemoryLocalDb();
@@ -197,7 +197,7 @@ describe('roll-forward and re-anchor', () => {
     expect(((await store.getState('pace')) as { byExam: Record<string, { anchor?: unknown }> }).byExam.JEE_MAIN?.anchor).toMatchObject({ date: '2027-04-04' });
     a.unmount();
     render(page(db, env));
-    await screen.findByRole('heading', { name: 'Today' });
+    await screen.findByRole('heading', { name: /days? to / });
     expect(screen.queryByText(/re-anchored/)).toBeNull();
   });
 });

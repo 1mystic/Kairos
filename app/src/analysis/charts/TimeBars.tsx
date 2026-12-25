@@ -34,7 +34,7 @@ export function TimeBars({ tm }: { tm: TimeMap }) {
             </div>
           ))}
           <div className="stack gap-s1">
-            <p className="flex justify-between text-small"><span className="font-semibold">Net marks per block</span><span className="text-slate">indigo gained, saffron lost</span></p>
+            <p className="flex justify-between text-small"><span className="font-semibold">Net marks per block</span><span className="text-slate">green gained, ochre lost</span></p>
             <svg width={width} height={H + 8} aria-hidden="true" className="block">
               <rect x="0" y={(H + 8) / 2} width={width} height="1" className="fill-slate" />
               {tm.buckets.map((b, i) => {

@@ -7,7 +7,7 @@
 | 2 measure | 5–6 | practice mode, event log, elo + rd, heatmap, mock report v1 (waterfall, time map), BYO upload + validator | 20 testers; mastery correlates with mock scores |
 | 3 plan | 7–9 | onboarding w/ exam date, reverse schedule, pace ρ + today card, planner v1, backlog, FSRS, diagnostic, generator (greedy+anneal), daily FCM digest | testers follow daily plan 2 weeks unprompted |
 | 4 expand | 10–12 | IAT, server grading, all-India weekly mock + percentile, IRT job, parental consent | first public mock 200+ takers |
-| 5 polish | 13+ | JEE Adv skin + partial marking, Hindi, CP-SAT, predicted score sim, Socratic hint mode | — |
+| 5 polish | 13+ | JEE Adv skin + partial marking, Hindi, CP-SAT, predicted score sim, Socratic hint mode | n/a |
 
 ## first tasks for claude code (phase 0)
 - [ ] pnpm workspace: app, core, functions; vitest; eslint+prettier; tsconfig strict

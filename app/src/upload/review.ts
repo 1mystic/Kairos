@@ -38,7 +38,7 @@ export function summaryText(s: Summary): string {
 export interface ChipSpec {
   code: IssueCode;
   label: string;
-  /** error = saffron solid, warn = saffron tint, ok = indigo tint */
+  /** error = ochre solid, warn = ochre tint, ok = green tint */
   level: 'error' | 'warn' | 'ok';
   title: string;
 }

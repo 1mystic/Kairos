@@ -19,7 +19,7 @@ const fmt = (ms: number) => {
   return s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`;
 };
 
-/** Flat accuracy ring: green at or above the practice target, saffron in the middle, red when low (the % is always printed). */
+/** Flat accuracy ring: green at or above the practice target, ochre in the middle, red when low (the % is always printed). */
 export function AccuracyRing({ value }: { value: number }) {
   const r = 52;
   const c = 2 * Math.PI * r;

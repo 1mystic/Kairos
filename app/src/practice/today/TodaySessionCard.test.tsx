@@ -19,9 +19,8 @@ const readyModel = (over: Partial<CardModel> = {}): CardModel => ({
 });
 
 describe('TodaySessionCardView', () => {
-  it('plan ready: eyebrow, headline, reason, chips, CTA and plan link', () => {
+  it('plan ready: headline, reason, chips, CTA and plan link', () => {
     view(readyModel());
-    expect(screen.getByText("Today's session")).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: '46 questions · about 55 min' })).toBeInTheDocument();
     expect(screen.getByText(/2 weak topics, 1 review, 1 mixed set/)).toBeInTheDocument();
     expect(screen.getByText('Optics')).toHaveAttribute('title', 'Optics');

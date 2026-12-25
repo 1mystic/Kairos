@@ -70,9 +70,9 @@ export default defineConfig({
       manifest: {
         name: 'Kairos',
         short_name: 'Kairos',
-        description: 'A daily plan counted back from your exam date, with exam-style practice for JEE Main, NEET UG, IAT and GATE DA.',
-        theme_color: '#3A3FD9',
-        background_color: '#FAFAF7',
+        description: 'A daily plan counted back from your exam date, with exam-style practice for JEE Main, NEET UG, IAT, GATE DA, BHEL IT/CS and MPPSC.',
+        theme_color: '#EEEDE8',
+        background_color: '#F8F7F3',
         display: 'standalone',
         start_url: '/',
         scope: '/',

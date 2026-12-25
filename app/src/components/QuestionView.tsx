@@ -84,6 +84,8 @@ export function ContentHtml({ markdown, images, className = '', as: Tag = 'div',
 export interface QuestionViewProps {
   question: Question | PublicQuestion;
   showSolution?: boolean;
+  /** one line under the question saying how to answer */
+  hint?: string;
   /** selected option keys */
   selected?: readonly string[];
   /** called with the new full selection (SCQ: [key]; MSQ: toggled set) */
@@ -106,6 +108,7 @@ function typedAnswer(a: NonNullable<Question['answer']>): string {
 export function QuestionView({
   question: q,
   showSolution = false,
+  hint,
   selected = [],
   onSelect,
   variant = 'practice',
@@ -139,7 +142,8 @@ export function QuestionView({
           className="card text-slate"
         />
       ) : null}
-      <ContentHtml markdown={q.stem} images={q.images} {...img} className="text-body leading-relaxed" />
+      <ContentHtml markdown={q.stem} images={q.images} {...img} className="q-stem" />
+      {hint && <p className="text-small text-slate">{hint}</p>}
 
       {isSequenceType(q.type) && (
         <SequenceAnswer

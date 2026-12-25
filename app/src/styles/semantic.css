@@ -1,9 +1,9 @@
 /* Semantic status colours (owner decision: the 3-colour limit was for UI consistency; meaningful green/red are allowed).
    Use them ONLY to carry meaning, always together with an icon or words (never colour alone):
      good  (green) = correct, success, on track, saved, improved
-     warn  (saffron) = needs attention, slightly behind, expiring
+     warn  (ochre) = needs attention, slightly behind, expiring
      bad   (red)   = wrong, error, behind, destructive, failed
-   Brand/interactive colour stays indigo. Flat system: tints + solid fills, no borders, no shadows, no gradients. */
+   Brand/interactive colour is the library green, greyer than `good`, so status never rests on hue alone. */
 @layer semantic {
   /* chips */
   .chip-good { background: var(--good-50); color: var(--good-ink); }
@@ -15,8 +15,8 @@
   .banner-bad { background: var(--bad-50); color: var(--bad-ink); }
 
   /* cards that report a state (feedback panels, result tiles) */
-  .card-good { --card-bg: var(--good-50); }
-  .card-bad { --card-bg: var(--bad-50); }
+  .card-good { --card-bg: var(--good-50); --card-edge: var(--hair-clear); }
+  .card-bad { --card-bg: var(--bad-50); --card-edge: var(--hair-clear); }
 
   /* text */
   .text-status-good { color: var(--good-ink); }
@@ -29,10 +29,10 @@
   .btn-danger-ghost { background: transparent; color: var(--bad-ink); }
 
   /* option rows in review / instant feedback */
-  .opt-right { background: var(--good-50); }
-  .opt-wrong { background: var(--bad-50); }
-  .opt-right .opt-key { background: var(--good); color: var(--on-good); }
-  .opt-wrong .opt-key { background: var(--bad); color: var(--on-bad); }
+  .opt-right { background: var(--good-50); border: var(--hair-good); }
+  .opt-wrong { background: var(--bad-50); border: var(--hair-bad); }
+  .opt-right .opt-key { background: var(--good); border: var(--hair-good); color: var(--on-good); }
+  .opt-wrong .opt-key { background: var(--bad); border: var(--hair-bad); color: var(--on-bad); }
 
   /* progress / meters */
   .progress-good > span { background: var(--good); }

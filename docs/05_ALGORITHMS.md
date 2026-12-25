@@ -1,6 +1,6 @@
 # 05 · Algorithms (all in /core, pure TS)
 
-## 5.1 ability (user × topic) — elo / 1PL online
+## 5.1 ability (user × topic): elo / 1PL online
 P = 1 / (1 + e^-(θ − b))
 θ ← θ + K(r − P),  K = K0 / (1 + n/20)   (K0 ≈ 0.4)
 track rd (glicko-style): falls with n, grows with time since last seen. UI shows rd: wide = "not enough data", not "weak".
@@ -8,7 +8,7 @@ chapter/subject = weight-averaged topics, shrunk to chapter mean when n small.
 mastery m_T = P(correct) on a medium exam-level item.
 item b: prior (source label + LLM + solution length) → offline 2PL IRT once n≥~200.
 
-## 5.2 retention — FSRS per topic (`ts-fsrs`)
+## 5.2 retention: FSRS per topic (`ts-fsrs`)
 due when R < 0.85 (0.9 in last 60 days). same question never returns soon; a **twin** (same concept) does.
 
 ## 5.3 behaviour labels (from events + 1-tap reason)
@@ -25,7 +25,7 @@ due when R < 0.85 (0.9 in last 60 days). same question never returns soon; a **t
 ## 5.4 paper generator
 1 chapter quotas ~ Dirichlet(α≈50 × 5-yr weights), largest-remainder per subject×type
 2 difficulty target = real-paper p-value histogram, slot bands
-3 select: CP-SAT (fn/offline) — hard: type counts, quotas ±1, one per dedupe cluster, ≤1 per concept, exclude seen/over-exposed; objective min Σ|b−b_target| + λ exposure + μ recency. fallback: greedy + 500 annealing swaps (browser)
+3 select: CP-SAT (fn/offline): hard: type counts, quotas ±1, one per dedupe cluster, ≤1 per concept, exclude seen/over-exposed; objective min Σ|b−b_target| + λ exposure + μ recency. fallback: greedy + 500 annealing swaps (browser)
 4 validate test characteristic curve: expected avg within ±5% of real paper, else redraw
 5 order NTA-style; shuffle within section for shared mocks
 
@@ -41,7 +41,7 @@ phases by N days left (configurable):
 | Consolidate | 60–31 | 10/35/25/30 | 2/wk | exam |
 | Exam mode | 30–16 | 0/30/30/40 | alt days | exam |
 | Final sprint | 15–3 | 0/30/50/20 | daily @ exam time | exam |
-| Taper | 2–0 | own mistakes only | none | — |
+| Taper | 2–0 | own mistakes only | none | n/a |
 
 capacity: questions_d = C(d)·f_u / t̄_item ; f_u = EWMA14(done/planned)·1.1
 priority: π_T = α w_T(1−m_T) + β(1−R_T) + γ rd_T/rd_max + δ e_T + ε[fix-list] − ζ s_T  (phase sets weights)
@@ -60,7 +60,7 @@ plan_day(d):
   order: warm-up → hardest weak → mixed → light review
 ```
 
-## 5.6 backlog — carry, spread, shed, never pile
+## 5.6 backlog: carry, spread, shed, never pile
 1 re-score as topics (practised elsewhere → shrink/dissolve)
 2 carry ≤30% today
 3 spread rest over k=min(7,⌊N/10⌋) days ∝ spare capacity
