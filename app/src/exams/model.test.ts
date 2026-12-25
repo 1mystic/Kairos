@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   MAX_PROFILES, activeProfile, addProfile, canAddProfile, daysWords, emptyProfiles, normaliseProfile, packedFor, parseProfiles, profilesFromLegacy, profilesOf,
-  remainingExams, removeProfile, serialiseProfiles, toProfileFields, updateProfile, withActive, type ExamProfiles,
+  remainingExams, removeProfile, serialiseProfiles, sortProfiles, toProfileFields, updateProfile, withActive, type ExamProfiles,
 } from './model';
 
 const jee = { exam: 'JEE_MAIN', kind: 'calendar', session: 1, date: '2027-01-22' } as const;
@@ -128,6 +128,13 @@ describe('writing', () => {
     expect(f.activeExam.length).toBeLessThanOrEqual(20);
     expect(f.exam.length).toBeLessThanOrEqual(40);
     expect(toProfileFields(emptyProfiles())).toBeNull();
+  });
+  it('sortProfiles: active first, then soonest, then past and undated; the saved list is untouched', () => {
+    const neet = { exam: 'NEET_UG', kind: 'custom', date: '2027-05-02' } as const;
+    const past = { exam: 'GATE_DA', kind: 'custom', date: '2026-02-07' } as const;
+    const s: ExamProfiles = { profiles: [dsa, past, iat, neet, jee], active: 'IAT' };
+    expect(sortProfiles(s, '2027-01-01').map((p) => p.exam)).toEqual(['IAT', 'JEE_MAIN', 'NEET_UG', 'DSA_INTERVIEW', 'GATE_DA']);
+    expect(s.profiles[0]).toBe(dsa);
   });
   it('daysWords', () => {
     expect(daysWords(jee, '2027-01-12')).toBe('10 days to go');

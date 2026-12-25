@@ -34,7 +34,7 @@ Layout: `Page{width:'app'|'reading'|'form'}` (see **Page anatomy and symmetry** 
 Controls: `Select`/`SelectField` are a custom combobox + listbox (see Interaction). `Button{variant:primary|secondary|ghost,size:sm|md|lg,block,loading}` · `LinkButton` (same props + `to`) · `IconButton{label}` · `Input` `Select` `Textarea` (`invalid`) · `Field` `SelectField` `TextareaField` (`label,hint,error`).
 Surfaces: `Card{tone:default|primary}` · `Tile{title,body,icon,to|onClick|soon}` · `Chip{tone:neutral|primary|accent}` (`Pill`) · `Tabs{tabs,value,onChange,label}` (segmented, arrow keys) · `Stat{label,value,hint}` · `ProgressBar{value,max,label}` · `Skeleton` · `EmptyState{icon,title,action}` · `StatusLine{done}`.
 Overlays/feedback: `Modal` (alias `Sheet`; focus trap, Esc, scrim click, restores focus; bottom sheet on phones) · `Toast` (alias `Notice`) · `Banner{tone,icon,actions}` · `FormError` · `AuthShell` (centred form; two panes from lg with a primary-50 brand panel) · `Logo` `LogoMark` `Spinner`.
-Shell: `pages/AppLayout.tsx` (`NAV` list controls sidebar and tab bar).
+Shell: `pages/AppLayout.tsx` (`NAV` list controls sidebar and tab bar). Account and theme buttons use `.btn-quiet`: no border, a quiet fill on hover and while open, like the nav rows. The exam switcher menu is one line per exam (name, days left, check), pinned to the viewport so it can be wider than the rail; `/exams` shows the active exam as the filled panel and the rest as rows; `/exams/add` is a page (picker and dates left, sticky selection card right), not a modal (`exams/exams.css`). In the sidebar only the nav list scrolls; brand, switcher and account stay put.
 Icons: `components/icons.tsx`, 24px, stroke 1.75, rounded.
 
 ## Page anatomy and symmetry

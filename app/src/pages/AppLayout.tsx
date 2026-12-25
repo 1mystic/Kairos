@@ -72,7 +72,7 @@ function AccountMenu({ up }: { up?: boolean }) {
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<CSSProperties | undefined>(undefined);
   const box = useRef<HTMLDivElement>(null);
-  /** The sidebar scrolls, so an absolutely placed menu is clipped at its edge: in the sidebar, pin it to the viewport above the button. */
+  /** In the sidebar, pin the menu to the viewport above the button. */
   const toggle = () => {
     if (!open && up && box.current) {
       const r = box.current.getBoundingClientRect();
@@ -96,14 +96,14 @@ function AccountMenu({ up }: { up?: boolean }) {
   }, [open]);
   return (
     <div className="relative" ref={box}>
-      <button type="button" aria-label={up ? `Account: ${label}` : undefined} className="btn btn-secondary max-w-48" aria-haspopup="menu" aria-expanded={open} onClick={toggle}>
+      <button type="button" aria-label={up ? `Account: ${label}` : undefined} className="btn btn-quiet max-w-48" aria-haspopup="menu" aria-expanded={open} onClick={toggle}>
         <UserIcon width={20} height={20} className="shrink-0" />
         <span className={up ? 'side-only-wide truncate' : 'truncate'}>{label}</span>
       </button>
       {open && (
         <div role="menu" className={up ? 'menu' : 'menu right-0 mt-s2'} style={up ? pos : undefined}>
           <p className="menu-note truncate text-small text-slate">{isGuest ? 'Saved on this device only' : user?.email}</p>
-          {isGuest && <Link role="menuitem" to="/signin" className="menu-item text-primary" onClick={() => setOpen(false)}><UserIcon width={20} height={20} />Sign in to save progress</Link>}
+          {isGuest && <Link role="menuitem" to="/signin" className="menu-item text-primary" onClick={() => setOpen(false)}><UserIcon width={20} height={20} />Sign in</Link>}
           {up ? null : NAV.filter((n) => !n.tab).map(({ to, label, icon: I }) => (
             <Link key={to} role="menuitem" to={to} className="menu-item" onClick={() => setOpen(false)}><I width={20} height={20} />{label}</Link>
           ))}

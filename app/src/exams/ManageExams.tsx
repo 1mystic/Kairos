@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { AlertIcon } from '../components/icons';
-import { Banner, Button, Card, CardGrid, Chip, EmptyState, LinkButton, Modal, Page, PageHeader, PageSkeleton } from '../components/ui';
+import { useRef, useState } from 'react';
+import { AlertIcon, CalendarIcon, CheckIcon, TrashIcon } from '../components/icons';
+import { Banner, Button, Card, Chip, EmptyState, IconButton, LinkButton, Modal, Page, PageHeader, PageSkeleton, Section } from '../components/ui';
 import { entriesFor, prettyDate } from '../onboarding/calendarData';
 import { examErrors, emptyDraft, type ExamDraft } from '../onboarding/draft';
 import { SittingBlock } from '../onboarding/ExamChooser';
@@ -8,9 +8,9 @@ import { planDate } from '../onboarding/profileModel';
 import { useExamCalendar } from '../config';
 import { EXAM_LONG_NAMES, isInterviewExam } from '../practice/taxonomy';
 import { examLabel } from '../plan/syllabus';
-import { AddExamForm } from './AddExam';
-import { MAX_PROFILES, canAddProfile, daysWords, profileDaysLeft, removeProfile, updateProfile, type ExamProfile } from './model';
+import { MAX_PROFILES, canAddProfile, daysWords, profileDaysLeft, removeProfile, sortProfiles, updateProfile, type ExamProfile } from './model';
 import { useActiveExam } from './useActiveExam';
+import './exams.css';
 
 const draftOf = (p: ExamProfile): ExamDraft => (p.kind === 'none' ? { exam: p.exam, sel: 0, date: '', none: true } : { exam: p.exam, sel: p.kind === 'calendar' ? p.session ?? 1 : 0, date: p.date ?? '' });
 
@@ -85,74 +85,107 @@ function statusChip(p: ExamProfile, today: string) {
   return <Chip tone={n < 0 ? 'neutral' : 'primary'}>{daysWords(p, today)}</Chip>;
 }
 
-/** `/exams`: every exam profile as a card, with Make active / Change date / Remove, and Add an exam. */
+const SOURCE_SHORT: Record<ExamProfile['kind'], string> = { calendar: 'Official calendar', custom: 'Your own date', none: 'Steady daily practice' };
+const dateWords = (p: ExamProfile): string => (p.date && p.kind !== 'none' ? prettyDate(p.date, true) : 'No date yet');
+
+/** The big "43 days to go" of the active exam; plain words when there is no number to show. */
+function DaysCount({ profile, today }: { profile: ExamProfile; today: string }) {
+  const n = profileDaysLeft(profile, today);
+  if (n === null) return null;
+  if (n <= 0) return <Chip>{daysWords(profile, today)}</Chip>;
+  return <p className="exam-count tabular"><strong>{n}</strong> {n === 1 ? 'day' : 'days'} to go</p>;
+}
+
+/** `/exams`: the active exam as the filled panel, the others as rows (soonest first) with Make active / Change date / Remove, and Add an exam. */
 export function ManageExamsPage({ today: todayProp }: { today?: string } = {}) {
   const today = todayProp ?? planDate(new Date());
   const { calendar } = useExamCalendar();
   const { loading, state, profiles, setActive } = useActiveExam(today);
+  const heroTitle = useRef<HTMLHeadingElement>(null);
   const [edit, setEdit] = useState<string | null>(null);
   const [rm, setRm] = useState<string | null>(null);
-  const [adding, setAdding] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
-  if (loading) return <PageSkeleton cards={3} cols={2} />;
+  if (loading) return <PageSkeleton cards={3} cols={1} />;
+  const sorted = sortProfiles(state, today);
+  const current = sorted.find((p) => p.exam === state.active);
+  const others = sorted.filter((p) => p !== current);
+  const windowOnly = (p: ExamProfile) => p.kind === 'calendar' && !p.date && entriesFor(p.exam, calendar).some((e) => e.session === p.session && e.window);
   const editing = profiles.find((p) => p.exam === edit);
   const removing = profiles.find((p) => p.exam === rm);
   const activate = async (exam: string) => {
     setBusy(exam);
-    try { await setActive(exam); } finally { setBusy(null); }
+    // the pressed row moves up into the panel: take keyboard focus there with it
+    try { await setActive(exam); heroTitle.current?.focus(); } finally { setBusy(null); }
   };
   return (
     <Page>
       <PageHeader
         title="Your exams"
         subtitle="Prepare for several exams at once. One is active: Home, practice and your plan follow it."
-        actions={canAddProfile(state) ? <Button onClick={() => setAdding(true)}>Add an exam</Button> : undefined}
+        actions={canAddProfile(state) ? <LinkButton to="/exams/add">Add an exam</LinkButton> : undefined}
       />
       {profiles.length === 0 ? (
         <EmptyState title="No exams yet" action={<LinkButton to="/onboarding">Set up your exams</LinkButton>}>Choose the exams you are preparing for and Kairos plans your days.</EmptyState>
       ) : (
-        <CardGrid cols={2}>
-          {profiles.map((p) => {
-            const isActive = p.exam === state.active;
-            const hasWindow = p.kind === 'calendar' && !p.date && entriesFor(p.exam, calendar).some((e) => e.session === p.session && e.window);
-            return (
-              <Card
-                key={p.exam}
-                as="article"
-                aria-label={examLabel(p.exam)}
-                footer={
-                  <div className="row gap-tight">
-                    {!isActive && <Button size="sm" loading={busy === p.exam} onClick={() => void activate(p.exam)}>Make active</Button>}
-                    <Button size="sm" variant="secondary" onClick={() => setEdit(p.exam)}>Change date or sitting</Button>
-                    <Button size="sm" variant="danger-ghost" disabled={profiles.length <= 1} onClick={() => setRm(p.exam)} title={profiles.length <= 1 ? 'You need at least one exam' : undefined}>Remove</Button>
-                  </div>
-                }
-              >
-                <div className="stack gap-tight">
-                  <div className="row justify-between gap-s3">
-                    <h2 className="text-h3">{examLabel(p.exam)}</h2>
-                    {isActive && <Chip tone="primary">Active</Chip>}
-                  </div>
-                  <p className="text-small text-slate">{EXAM_LONG_NAMES[p.exam] ?? p.exam}</p>
-                  <div className="row gap-tight">{statusChip(p, today)}{hasWindow && <Chip tone="accent">Exam window</Chip>}</div>
-                  <p className="text-body tabular">{p.date && p.kind !== 'none' ? prettyDate(p.date, true) : 'No date yet'}</p>
-                  <p className="text-small text-slate">{sourceWords(p)}</p>
+        <>
+          {current && (
+            <Card
+              tone="primary"
+              as="article"
+              className="exam-hero"
+              aria-label={examLabel(current.exam)}
+              footer={
+                <div className="row gap-tight">
+                  <Button size="sm" variant="secondary" onClick={() => setEdit(current.exam)}>Change date or sitting</Button>
+                  <Button size="sm" variant="danger-ghost" disabled={profiles.length <= 1} onClick={() => setRm(current.exam)} title={profiles.length <= 1 ? 'You need at least one exam' : undefined}>Remove</Button>
                 </div>
-              </Card>
-            );
-          })}
-        </CardGrid>
-      )}
-      {profiles.length > 0 && (
-        <p className="text-small text-slate">You can track up to {MAX_PROFILES} exams. Your mastery is shared: practising a topic helps every exam that has it.</p>
+              }
+            >
+              <div className="row-between">
+                <div className="stack-text min-w-0">
+                  <div className="row gap-tight">
+                    <h2 ref={heroTitle} tabIndex={-1} className="text-h2">{examLabel(current.exam)}</h2>
+                    <Chip tone="primary" icon={<CheckIcon width={16} height={16} />}>Active</Chip>
+                  </div>
+                  <p className="text-small text-slate">{EXAM_LONG_NAMES[current.exam] ?? current.exam}</p>
+                </div>
+                <DaysCount profile={current} today={today} />
+              </div>
+              <div className="stack-text">
+                <p className="row gap-tight tabular">{dateWords(current)}{windowOnly(current) && <Chip tone="accent">Exam window</Chip>}</p>
+                <p className="text-small text-slate">{sourceWords(current)}</p>
+              </div>
+            </Card>
+          )}
+          {others.length > 0 && (
+            <Section title="Other exams" aside={<span className="text-small text-slate tabular">{profiles.length} of {MAX_PROFILES} exams used</span>}>
+              <div className="exam-list">
+                {others.map((p) => (
+                  <article key={p.exam} className="exam-row" aria-label={examLabel(p.exam)}>
+                    <div className="exam-row-name">
+                      <h3>{examLabel(p.exam)}</h3>
+                      <p className="text-small text-slate">{EXAM_LONG_NAMES[p.exam] ?? p.exam}</p>
+                    </div>
+                    <div className="exam-row-date">
+                      <p className="tabular">{dateWords(p)}</p>
+                      <p className="text-small text-slate">{SOURCE_SHORT[p.kind]}</p>
+                    </div>
+                    <div className="exam-row-days">{windowOnly(p) ? <Chip tone="accent">Exam window</Chip> : statusChip(p, today)}</div>
+                    <div className="exam-row-act">
+                      <Button size="sm" variant="secondary" loading={busy === p.exam} disabled={busy !== null} onClick={() => void activate(p.exam)}>Make active</Button>
+                      <IconButton variant="ghost" className="btn-quiet" label="Change date or sitting" title="Change date or sitting" onClick={() => setEdit(p.exam)}><CalendarIcon width={20} height={20} /></IconButton>
+                      <IconButton variant="ghost" className="btn-quiet" label="Remove" title="Remove" onClick={() => setRm(p.exam)}><TrashIcon width={20} height={20} /></IconButton>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </Section>
+          )}
+          <p className="text-small text-slate">You can track up to {MAX_PROFILES} exams. Your mastery is shared: practising a topic helps every exam that has it.</p>
+        </>
       )}
       {editing && <ChangeSitting profile={editing} today={today} onClose={() => setEdit(null)} />}
       {removing && <ConfirmRemove profile={removing} onClose={() => setRm(null)} />}
-      {adding && (
-        <Modal title="Add an exam" onClose={() => setAdding(false)}>
-          <AddExamForm today={today} onDone={() => setAdding(false)} onCancel={() => setAdding(false)} />
-        </Modal>
-      )}
     </Page>
   );
 }

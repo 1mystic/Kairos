@@ -1,14 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { CSSProperties, KeyboardEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
 import { SAMPLE_QUESTIONS } from './art/questions';
 
 const KEYS = ['A', 'B', 'C', 'D'];
-const PHASES = ['Build', 'Strengthen', 'Consolidate', 'Exam mode', 'Final sprint', 'Taper'];
-/** Phase widths (sum 100) and how much of each is done at "today" (about 58% through the plan). */
-const WEIGHTS = [22, 20, 18, 16, 14, 10];
-const FILLS = [1, 1, 0.89, 0, 0, 0];
-const PACE = 0.92;
-const TOTAL_Q = 25;
 
 const Check = () => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
@@ -21,12 +15,10 @@ const reduced = () => typeof window !== 'undefined' && !!window.matchMedia?.('(p
 
 export function AuthScene() {
   const root = useRef<HTMLDivElement>(null);
-  const pace = useRef<HTMLSpanElement>(null);
   const opts = useRef<(HTMLButtonElement | null)[]>([]);
   const [qi, setQi] = useState(0);
   const [pick, setPick] = useState<number | null>(null);
   const [focusIdx, setFocusIdx] = useState(0);
-  const [qNum, setQNum] = useState(6);
   const [pulse, setPulse] = useState(0);
   const [touched, setTouched] = useState(false);
   const q = SAMPLE_QUESTIONS[qi]!;
@@ -38,23 +30,6 @@ export function AuthScene() {
     const prev = aside.getAttribute('aria-hidden');
     aside.removeAttribute('aria-hidden');
     return () => { if (prev !== null) aside.setAttribute('aria-hidden', prev); };
-  }, []);
-
-  // Pace counts 0.00 -> 0.92 once (skipped for reduced motion).
-  useLayoutEffect(() => {
-    const el = pace.current;
-    if (!el || reduced()) return;
-    let raf = 0;
-    let start = 0;
-    el.textContent = '0.00';
-    const tick = (t: number) => {
-      start ||= t;
-      const p = Math.min(1, (t - start - 500) / 1400);
-      if (p >= 0) el.textContent = (PACE * (1 - (1 - p) ** 3)).toFixed(2);
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
   }, []);
 
   // Pointer parallax: ring + decorative arcs shift a few px toward the pointer (hover devices only, transform via CSS vars).
@@ -93,7 +68,6 @@ export function AuthScene() {
     setPick(i);
     setFocusIdx(i);
     setTouched(true);
-    setQNum((n) => Math.min(TOTAL_Q, n + 1));
     setPulse((p) => p + 1);
   };
   const next = () => {
@@ -172,22 +146,6 @@ export function AuthScene() {
             </div>
           </div>
           <p className="au-ringtext"><strong>97</strong><span>days to JEE Main</span></p>
-        </div>
-
-        <div className="au-cell au-timeline">
-          <div className="au-chips">
-            <span className="chip chip-good"><span className="au-dot" />Pace <span ref={pace}>{PACE.toFixed(2)}</span> · On track</span>
-            <span className={`chip chip-primary au-qchip${pulseCls}`}>Q{qNum} of {TOTAL_Q}</span>
-          </div>
-          <div className="au-bar" aria-hidden="true">
-            {WEIGHTS.map((w, i) => (
-              <span key={PHASES[i]} className="au-seg" style={{ flexGrow: w }}><i style={{ '--f': FILLS[i], '--k': i } as CSSProperties} /></span>
-            ))}
-            <span className="au-today"><b /></span>
-          </div>
-          <ul className="au-legend">
-            {PHASES.map((p) => <li key={p}>{p}</li>)}
-          </ul>
         </div>
       </div>
     </>

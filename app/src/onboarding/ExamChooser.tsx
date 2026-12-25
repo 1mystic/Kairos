@@ -4,14 +4,14 @@ import { CalendarIcon, CheckIcon } from '../components/icons';
 import { Card, Chip, Field } from '../components/ui';
 import { useExamCalendar } from '../config';
 import { EXAM_LABELS } from '../plan/syllabus';
-import { EXAMS, isInterviewExam } from '../practice/taxonomy';
+import { EXAMS, EXAM_LONG_NAMES, isInterviewExam } from '../practice/taxonomy';
 import { entriesFor, prettyDate } from './calendarData';
 import { defaultDateFor, newExamDraft, tomorrow, type ExamDraft } from './draft';
 
 /** One option card. `radio` for single choices, `checkbox` for multi-select (the native input carries the role and the keyboard). */
 export function Choice({ on, name, onSelect, title, children, chip, type = 'radio', disabled }: { on: boolean; name: string; onSelect(): void; title: string; children?: ReactNode; chip?: ReactNode; type?: 'radio' | 'checkbox'; disabled?: boolean }) {
   return (
-    <label className={`opt opt-live${on ? ' opt-on' : ''}`}>
+    <label className={`opt opt-live${on ? ' opt-on' : ''}${disabled ? ' opacity-50' : ''}`}>
       <input type={type} name={name} checked={on} onChange={onSelect} disabled={disabled} className="sr-only" />
       <span className="stack min-w-0 flex-1 gap-s1">
         <span className="row gap-tight"><span className="text-body font-semibold">{title}</span>{chip}</span>
@@ -27,12 +27,12 @@ export const INTERVIEW_EXAMS = EXAMS.filter((e) => e.kind === 'interview');
 
 /**
  * Multi-select exam cards in two groups. `selected` is in pick order (the first one is the primary / active exam).
- * `exclude` hides exams that are already taken (the "Add an exam" flow).
+ * `exclude` hides exams that are already taken; `adding` is the "Add an exam" page (no main exam there); `full` locks the cards that are not picked.
  */
-export function ExamCards({ selected, onToggle, exclude = [] }: { selected: readonly string[]; onToggle(id: string): void; exclude?: readonly string[] }) {
+export function ExamCards({ selected, onToggle, exclude = [], adding, full }: { selected: readonly string[]; onToggle(id: string): void; exclude?: readonly string[]; adding?: boolean; full?: boolean }) {
   const groups = [
-    { key: 'entrance', title: 'Exams', list: ENTRANCE_EXAMS },
-    { key: 'interview', title: 'Interviews and skills', list: INTERVIEW_EXAMS },
+    { key: 'entrance', title: 'Exams', note: undefined, list: ENTRANCE_EXAMS },
+    { key: 'interview', title: 'Interviews and skills', note: 'No official date. Add a target date if you have one.', list: INTERVIEW_EXAMS },
   ];
   return (
     <div className="stack gap-section">
@@ -42,12 +42,14 @@ export function ExamCards({ selected, onToggle, exclude = [] }: { selected: read
         return (
           <fieldset key={g.key} className="stack gap-tight">
             <legend className="mb-s2 text-small font-semibold">{g.title}</legend>
+            {g.note && <p className="text-small text-slate">{g.note}</p>}
             <div className="grid-auto">
               {list.map((e) => {
                 const idx = selected.indexOf(e.id);
+                const long = EXAM_LONG_NAMES[e.id];
                 return (
-                  <Choice key={e.id} type="checkbox" name={`exam-${g.key}`} on={idx >= 0} onSelect={() => onToggle(e.id)} title={e.label} chip={idx === 0 && selected.length > 1 ? <Chip tone="primary">Main</Chip> : undefined}>
-                    {g.key === 'interview' ? 'No official date. Add a target date if you have one.' : undefined}
+                  <Choice key={e.id} type="checkbox" name={`exam-${g.key}`} on={idx >= 0} onSelect={() => onToggle(e.id)} title={e.label} chip={!adding && idx === 0 && selected.length > 1 ? <Chip tone="primary">Main</Chip> : undefined} disabled={full && idx < 0}>
+                    {long && long !== e.label ? long : undefined}
                   </Choice>
                 );
               })}
@@ -55,7 +57,7 @@ export function ExamCards({ selected, onToggle, exclude = [] }: { selected: read
           </fieldset>
         );
       })}
-      <p className="text-small text-slate">Pick every exam you are preparing for. You can switch between them any time.</p>
+      {!adding && <p className="text-small text-slate">Pick every exam you are preparing for. You can switch between them any time.</p>}
     </div>
   );
 }
@@ -130,7 +132,7 @@ export function togglePick(picks: readonly ExamDraft[], exam: string, calendar?:
   return [...picks, newExamDraft(exam, calendar)];
 }
 
-/** Step 1 body (also the "Add an exam" body): cards, then one sitting block per picked exam. */
+/** Onboarding step 1 body: cards, then one sitting block per picked exam. */
 export function ExamSelector({ picks, onChange, today, errors, exclude, calendar }: { picks: readonly ExamDraft[]; onChange(next: ExamDraft[]): void; today: string; errors: Record<string, string>; exclude?: readonly string[]; calendar?: ExamCalendar }) {
   const cal = useExamCalendar().calendar;
   return (

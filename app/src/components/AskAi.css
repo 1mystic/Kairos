@@ -14,3 +14,10 @@
   .ask-split .ask-split-main:hover { background: color-mix(in srgb, var(--primary) 23%, var(--surface)); }
   .ask-split .ask-split-more:hover { background: color-mix(in srgb, var(--primary) 33%, var(--surface)); }
 }
+
+/* menu: every label starts on the same edge, marks and icons share the right-hand column */
+.ask-menu { width: 272px; max-width: calc(100vw - 2 * var(--gutter)); }
+.ask-menu .menu-item + .menu-item { margin-top: var(--hair-gap); }
+.ask-menu .menu-item[aria-checked='true'] { background: var(--primary-50); font-weight: 500; }
+.ask-menu .ask-menu-copy { padding-block: var(--space-2); }
+.ask-menu-rule { height: 1px; margin: var(--space-2) 0; background: var(--line); }

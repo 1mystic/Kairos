@@ -20,6 +20,8 @@ export function ThemeToggle() {
   const next: Theme = theme === 'dark' ? 'light' : 'dark';
   return (
     <IconButton
+      variant="ghost"
+      className="btn-quiet"
       label={`Switch to ${next} theme`}
       onClick={() => {
         localStorage.setItem(KEY, next);

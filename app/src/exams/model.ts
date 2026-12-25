@@ -193,5 +193,15 @@ export function daysWords(p: ExamProfile, today: string): string {
   return `${n} day${n === 1 ? '' : 's'} to go`;
 }
 
+/** Display order: the active exam, then the soonest date, then exams with no date or a past one. Ties keep the saved order. */
+export function sortProfiles(s: ExamProfiles, today: string): ExamProfile[] {
+  const rank = (p: ExamProfile) => {
+    if (p.exam === s.active) return -1;
+    const n = profileDaysLeft(p, today);
+    return n === null || n < 0 ? Number.MAX_SAFE_INTEGER : n;
+  };
+  return [...s.profiles].sort((a, b) => rank(a) - rank(b));
+}
+
 /** Exam ids not yet chosen, in registry order (for the "Add an exam" picker). */
 export const remainingExams = (s: ExamProfiles, all: readonly string[]): string[] => all.filter((id) => !s.profiles.some((p) => p.exam === id));

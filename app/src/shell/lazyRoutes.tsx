@@ -46,7 +46,7 @@ export const lazyDsaRoutes = lazyGroup(
 );
 export const lazyExamRoutes = lazyGroup(
   () => import('../exams/routes').then((m) => m.examRoutes),
-  ['/exams'],
+  ['/exams', '/exams/add'],
 );
 export const lazyAnalysisRoutes = lazyGroup(
   () => import('../analysis/routes').then((m) => m.analysisRoutes),

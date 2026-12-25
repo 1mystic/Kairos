@@ -1,0 +1,38 @@
+/* Exam switcher menu and the /exams page. Tokens only (docs/10_DESIGN_SYSTEM.md). */
+
+/* ---- switcher: one line per exam, days in one right-hand column, then the actions ---- */
+/* the switcher sits on its own light panel, so it reads as a control and not as one more nav row */
+.exam-trigger { min-height: 52px; background: var(--surface-2); }
+@media (hover: hover) { .exam-trigger:hover { background: var(--surface); } }
+.exam-trigger[aria-expanded='true'] { background: var(--tint-active); }
+.exam-menu { z-index: 40; overflow-y: auto; }
+.exam-item-days { flex: none; font-size: var(--fs-small); color: var(--slate); }
+.exam-item-check { flex: none; width: 20px; height: 20px; color: var(--primary); }
+.exam-item[aria-checked='true'] { background: var(--primary-50); font-weight: 500; }
+.exam-item + .exam-item { margin-top: var(--hair-gap); }
+.exam-menu-rule { height: 1px; margin: var(--space-2) 0; background: var(--line); }
+
+/* ---- active exam: the filled panel, days left on the right ---- */
+.exam-hero .chip { background: var(--surface-2); }
+.exam-count { display: flex; align-items: baseline; gap: var(--space-2); color: var(--slate); }
+.exam-count strong { font: 400 var(--fs-display)/1 var(--font-display); color: var(--ink); }
+
+/* ---- other exams: one card of rows; stacked on phones, aligned columns when there is room ---- */
+.exam-list { container-type: inline-size; border: var(--hair); border-radius: var(--radius-card); background: var(--surface-2); }
+.exam-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'name days' 'date date' 'act act'; align-items: center; gap: var(--space-3) var(--space-4); padding: var(--space-4) var(--card-pad); }
+.exam-row + .exam-row { border-top: var(--hair); }
+.exam-row-name { grid-area: name; min-width: 0; }
+.exam-row-name h3 { font: 600 var(--fs-body)/1.4 var(--font-ui); }
+.exam-row-date { grid-area: date; min-width: 0; }
+.exam-row-days { grid-area: days; }
+.exam-row-act { grid-area: act; display: flex; align-items: center; gap: var(--space-1); }
+.exam-row-act > .btn:first-child { margin-right: auto; }
+@container (min-width: 48rem) {
+  .exam-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 8rem auto; grid-template-areas: 'name date days act'; }
+  .exam-row-act > .btn:first-child { margin-right: var(--space-2); }
+}
+
+/* ---- add an exam: the picked exams in the side card ---- */
+.exam-picks { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; }
+.exam-picks > li { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) 0; }
+.exam-picks > li + li { border-top: var(--hair); }

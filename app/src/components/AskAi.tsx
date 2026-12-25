@@ -124,20 +124,20 @@ export function AskAiButton({ question, onAsk, ...opts }: AskAiProps) {
           </button>
         </div>
         {open && (
-          <div id={menuId} role="menu" aria-label="Ask an AI" className="menu left-0 top-full mt-s2">
+          <div id={menuId} role="menu" aria-label="Ask an AI" className="menu ask-menu left-0 top-full mt-s2">
             {LAUNCH_PROVIDERS.map((p) => (
               <button key={p.id} type="button" role="menuitemradio" aria-checked={p.id === provider} className="menu-item" onClick={() => ask(p.id)}>
                 <span className="min-w-0 flex-1 truncate">{p.label}</span>
                 {p.id === provider && <CheckIcon width={20} height={20} className="shrink-0 text-primary" />}
               </button>
             ))}
-            <hr />
-            <button type="button" role="menuitem" className="menu-item" onClick={copyPrompt}>
-              <CopyIcon width={20} height={20} className="shrink-0" aria-hidden />
+            <div role="separator" className="ask-menu-rule" />
+            <button type="button" role="menuitem" className="menu-item ask-menu-copy" onClick={copyPrompt}>
               <span className="min-w-0 flex-1">
-                <span className="block truncate">Copy prompt</span>
+                <span className="block">Copy prompt</span>
                 <span className="block text-caption text-slate">Paste it into Gemini or any AI</span>
               </span>
+              <CopyIcon width={20} height={20} className="shrink-0 text-slate" aria-hidden />
             </button>
           </div>
         )}

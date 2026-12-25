@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router';
+import { Navigate, useNavigate, useSearchParams } from 'react-router';
 import { daysLeft, type MasteryDoc } from '@kairos/core';
 import { AlertIcon, ClockIcon } from '../components/icons';
 import { Banner, Button, Card, Chip, Page, PageHeader, ProgressBar, SelectField, Skeleton, Stat, SkeletonRows, PageSkeleton, Tabs } from '../components/ui';
@@ -10,7 +10,6 @@ import '../plan/plan.css';
 import { EXAM_LABELS, chaptersForExam } from '../plan/syllabus';
 import { loadTaxonomy, type Taxonomy } from '../practice/taxonomy';
 import { useSignInNudge, useStore } from '../store';
-import { AddExamPage } from '../exams/AddExam';
 import { reportOnboarded } from '../telemetry';
 import { RoadmapChoice, type RoadmapMode } from '../roadmap/RoadmapChoice';
 import { customStart, useRoadmap } from '../roadmap/useRoadmap';
@@ -235,8 +234,8 @@ export function OnboardingPage(props: OnboardingProps = {}) {
   const { nudge } = useSignInNudge();
   const { loading, profile, onboarded } = useOnboardingProfile();
   if (loading) return <PageSkeleton width="form" cards={2} cols={1} />;
-  // "Add an exam" from the switcher / manage page: only the exam picker, for exams not chosen yet
-  if (sp.get('add') === '1' && onboarded) return <AddExamPage {...(props.today ? { today: props.today } : {})} onDone={() => (props.onDone ? props.onDone() : nav('/exams'))} />;
+  // old links to "Add an exam"; it is its own page now
+  if (sp.get('add') === '1' && onboarded) return <Navigate to="/exams/add" replace />;
   return <Wizard key={onboarded ? 'edit' : 'new'} {...props} profile={profile} edit={onboarded} store={store} nudge={nudge} go={() => (props.onDone ? props.onDone() : nav('/plan'))} />;
 }
 
