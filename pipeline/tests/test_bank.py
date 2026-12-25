@@ -5,6 +5,7 @@ from collections import Counter
 
 import pytest
 
+from pipeline.promptuarium.source import SUBJECTS
 from pipeline.ingest import jeebench as jb
 from pipeline.paths import DEFAULT_PAPERS, DEFAULT_SRCS, ROOT
 from pipeline.publish import build
@@ -37,7 +38,8 @@ def test_no_duplicate_questions(qs):
     """Normalised stem+options; generic stems ('Choose the correct statement(s)') recur with different options."""
     def key(q):
         return jb.norm_stem(q.stem + "".join(o.text for o in q.options or []))
-    dup = [k for k, n in Counter(key(q) for q in qs).items() if n > 1]
+    # norm_stem keeps only a-z0-9, so Hindi and SQL stems collapse; that import has its own duplicate test
+    dup = [k for k, n in Counter(key(q) for q in qs if q.tax.subject not in SUBJECTS).items() if n > 1]
     assert not dup
 
 

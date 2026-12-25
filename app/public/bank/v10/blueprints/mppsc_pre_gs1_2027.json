@@ -1,0 +1,28 @@
+{
+ "id": "mppsc_pre_gs1_2027",
+ "exam": "MPPSC_PRE",
+ "mode": "CBT",
+ "duration_min": 120,
+ "ui_skin": "nta_cbt_v1",
+ "_verify": "VERIFY against the MPPSC State Service 2027 notice (mppsc.mp.gov.in): Paper I General Studies, 100 Q x 3 = 300 marks, 2 h, -1 per wrong answer. Paper II (GAT) is qualifying and has no blueprint.",
+ "subjects": [
+  {
+   "code": "MPG",
+   "sections": [
+    {
+     "id": "A",
+     "type": "SCQ",
+     "count": 100,
+     "marks": {
+      "correct": 3,
+      "wrong": -1,
+      "blank": 0
+     }
+    }
+   ]
+  }
+ ],
+ "time_slots": [
+  "10:00"
+ ]
+}

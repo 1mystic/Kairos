@@ -1,0 +1,43 @@
+{
+ "id": "bhel_it_practice_60",
+ "exam": "BHEL_IT",
+ "mode": "CBT",
+ "duration_min": 38,
+ "ui_skin": "nta_cbt_v1",
+ "_verify": "Practice length (not an official paper): same marking and seconds per question as bhel_it_2027.",
+ "subjects": [
+  {
+   "code": "BHT",
+   "sections": [
+    {
+     "id": "A",
+     "type": "SCQ",
+     "count": 30,
+     "marks": {
+      "correct": 1,
+      "wrong": -0.25,
+      "blank": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "BHA",
+   "sections": [
+    {
+     "id": "A",
+     "type": "SCQ",
+     "count": 30,
+     "marks": {
+      "correct": 1,
+      "wrong": -0.25,
+      "blank": 0
+     }
+    }
+   ]
+  }
+ ],
+ "time_slots": [
+  "10:00"
+ ]
+}

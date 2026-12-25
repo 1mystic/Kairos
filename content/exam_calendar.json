@@ -2,4 +2,7 @@
  {"id": "JEE_MAIN_2027_S2", "exam": "JEE_MAIN", "session": 2, "date": null, "status": "expected", "source": null},
  {"id": "NEET_UG_2027", "exam": "NEET_UG", "session": 1, "date": null, "status": "expected", "source": null},
  {"id": "IAT_2027", "exam": "IAT", "session": 1, "date": null, "status": "expected", "source": null},
- {"id": "GATE_DA_2027", "exam": "GATE_DA", "session": 1, "date": null, "window": {"start": "2027-02-06", "end": "2027-02-21"}, "status": "expected", "source": null, "_note": "GATE 2027 (IIT Madras) runs Feb 6,7,13,14,20,21 2027 per official brochure; the DA paper date is not announced yet. VERIFY"}]
+ {"id": "GATE_DA_2027", "exam": "GATE_DA", "session": 1, "date": null, "window": {"start": "2027-02-06", "end": "2027-02-21"}, "status": "expected", "source": null, "_note": "GATE 2027 (IIT Madras) runs Feb 6,7,13,14,20,21 2027 per official brochure; the DA paper date is not announced yet. VERIFY"},
+ {"id": "BHEL_IT_2027", "exam": "BHEL_IT", "session": 1, "date": "2027-01-27", "status": "expected", "source": null, "_note": "Tentative CBT date (Advt. 02/2026); applications close 2026-12-28. VERIFY on careers.bhel.in"},
+ {"id": "MPPSC_PRE_2027_S1", "exam": "MPPSC_PRE", "session": 1, "date": "2027-01-24", "status": "expected", "source": null, "_note": "Tentative, MPPSC 2027 calendar. VERIFY on mppsc.mp.gov.in"},
+ {"id": "MPPSC_PRE_2027_S2", "exam": "MPPSC_PRE", "session": 2, "date": "2027-05-02", "status": "expected", "source": null, "_note": "Tentative special prelims, MPPSC 2027 calendar. VERIFY on mppsc.mp.gov.in"}]

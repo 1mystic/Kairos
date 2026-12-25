@@ -1,0 +1,34 @@
+"""Promptuarium inline marks -> Kairos markdown.
+
+The source knows only **bold**, `code` and *italic*; everything else is literal. Kairos markdown also gives meaning to
+`$` (math) and is looser about `*`, and its validator rejects anything shaped like an HTML tag, so those are neutralised.
+"""
+from __future__ import annotations
+
+import re
+
+_CODE = re.compile(r"`([^`]+)`")
+_BOLD = re.compile(r"\*\*(.+?)\*\*")
+_ITAL = re.compile(r"(^|\s)\*([A-Za-z][^*]*?[A-Za-z.])\*(?=[\s).,;:]|$)")
+_TAG = re.compile(r"<(?=\s*/?\s*[A-Za-z!][^>]*>)")
+STAR = "\u2217"  # ∗, a literal asterisk outside code
+_O, _C = "\ue010", "\ue011"
+
+
+def md(s: str) -> str:
+    keep: list[str] = []
+
+    def stash(x: str) -> str:
+        keep.append(x)
+        return f"{_O}{len(keep) - 1}{_C}"
+
+    s = " ".join(s.split())
+    s = _CODE.sub(lambda m: stash("`" + m[1].replace("$", "\\$") + "`"), s)
+    s = s.replace("$", "\\$")
+    s = _BOLD.sub(lambda m: stash("**") + m[1].strip() + stash("**"), s)
+    s = _ITAL.sub(lambda m: m[1] + stash("*") + m[2] + stash("*"), s)
+    s = s.replace("*", STAR)
+    while _TAG.search(s):  # "x < y and y > z" looks like a tag: set the sign as math
+        s = _TAG.sub("$<$", s, count=1)
+    s = re.sub(r"^([-+]) ", lambda m: ("\u2212" if m[1] == "-" else "+") + " ", s)  # not a list item
+    return re.sub(f"{_O}(\\d+){_C}", lambda m: keep[int(m[1])], s)

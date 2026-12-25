@@ -1,0 +1,28 @@
+{
+ "id": "math_core_practice_50",
+ "exam": "MATH_CORE",
+ "mode": "CBT",
+ "duration_min": 50,
+ "ui_skin": "nta_cbt_v1",
+ "_verify": "Practice test: +1/-0.25 and one minute a question is practice marking, not an official scheme.",
+ "subjects": [
+  {
+   "code": "MTH",
+   "sections": [
+    {
+     "id": "A",
+     "type": "SCQ",
+     "count": 50,
+     "marks": {
+      "correct": 1,
+      "wrong": -0.25,
+      "blank": 0
+     }
+    }
+   ]
+  }
+ ],
+ "time_slots": [
+  "10:00"
+ ]
+}

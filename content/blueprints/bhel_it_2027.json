@@ -1,0 +1,43 @@
+{
+ "id": "bhel_it_2027",
+ "exam": "BHEL_IT",
+ "mode": "CBT",
+ "duration_min": 150,
+ "ui_skin": "nta_cbt_v1",
+ "_verify": "VERIFY against the official BHEL ET notice (Advt. 02/2026, careers.bhel.in): 240 Q, 150 min, +1/-0.25; 120 discipline + 120 general (reasoning 50, English 50, GK 20), as reported on the Promptuarium overview page.",
+ "subjects": [
+  {
+   "code": "BHT",
+   "sections": [
+    {
+     "id": "A",
+     "type": "SCQ",
+     "count": 120,
+     "marks": {
+      "correct": 1,
+      "wrong": -0.25,
+      "blank": 0
+     }
+    }
+   ]
+  },
+  {
+   "code": "BHA",
+   "sections": [
+    {
+     "id": "A",
+     "type": "SCQ",
+     "count": 120,
+     "marks": {
+      "correct": 1,
+      "wrong": -0.25,
+      "blank": 0
+     }
+    }
+   ]
+  }
+ ],
+ "time_slots": [
+  "10:00"
+ ]
+}

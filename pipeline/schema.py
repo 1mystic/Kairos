@@ -13,16 +13,21 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, model_validat
 
 from .taxonomy import EXAMS, Taxonomy, default_taxonomy
 
-QType = Literal["SCQ", "MSQ", "NVQ", "INT", "MATCH", "PARA_CHILD", "ASSERT_REASON"]
+QType = Literal["SCQ", "MSQ", "NVQ", "INT", "MATCH", "PARA_CHILD", "ASSERT_REASON",
+                "TF", "FILL", "ORDER", "PAIRS", "WRITE"]
 # JEE_ADV is an appearance/provenance tag only: it has no shard tree. Such questions are served
 # under JEE_MAIN when in_syllabus.JEE_MAIN is true (see Question.exams()).
-Exam = Literal["JEE_MAIN", "JEE_ADV", "NEET_UG", "IAT", "GATE_DA", "DSA_INTERVIEW", "SYS_DESIGN", "ML_SYS_DESIGN"]
-CHOICE_TYPES = {"SCQ", "MSQ", "MATCH", "ASSERT_REASON"}  # PARA_CHILD may be either
+Exam = Literal["JEE_MAIN", "JEE_ADV", "NEET_UG", "IAT", "GATE_DA", "DSA_INTERVIEW", "SYS_DESIGN", "ML_SYS_DESIGN",
+               "BHEL_IT", "MPPSC_PRE", "MPPSC_MAINS", "STATS", "MATH_CORE", "QUANT", "SQL"]
+CHOICE_TYPES = {"SCQ", "MSQ", "MATCH", "ASSERT_REASON", "TF", "ORDER", "PAIRS"}  # PARA_CHILD may be either
 NUMERIC_TYPES = {"NVQ", "INT"}
+SEQUENCE_TYPES = {"ORDER", "PAIRS"}  # answer.keys is a sequence, one key per place
+TEXT_TYPES = {"FILL", "WRITE"}  # typed answers, no options
 
 # ---------------------------------------------------------------- text sanity
 
 _HTML_TAG = re.compile(r"<\s*/?\s*[A-Za-z!][^>]*>")
+_CODE_SPAN = re.compile(r"`[^`\n]+`")
 
 
 def split_math(text: str) -> tuple[list[str], str, list[str]]:
@@ -114,7 +119,8 @@ def check_text(label: str, text: str) -> list[str]:
     for s in segs:
         if not braces_balanced(s):
             problems.append(f"{label}: unbalanced braces in math '{s.strip()[:40]}'")
-    if _HTML_TAG.search(outside):
+    # inline code may show tags (`<div>`): the app escapes it, so only text outside code is checked
+    if _HTML_TAG.search(_CODE_SPAN.sub(" ", outside)):
         problems.append(f"{label}: raw HTML tag not allowed (markdown only)")
     return problems
 
@@ -129,19 +135,20 @@ class Option(BaseModel):
 
 
 class Answer(BaseModel):
-    """Exactly one of: keys | value (+tol) | range."""
+    """Exactly one of: keys | value (+tol) | range | texts."""
 
     model_config = ConfigDict(extra="forbid")
     keys: Optional[list[str]] = None
     value: Optional[float] = None
     tol: Optional[float] = Field(default=None, ge=0)
     range: Optional[tuple[float, float]] = None
+    texts: Optional[list[str]] = Field(default=None, min_length=1)  # FILL: accepted spellings
 
     @model_validator(mode="after")
     def _one_variant(self) -> "Answer":
-        n = sum(x is not None for x in (self.keys, self.value, self.range))
+        n = sum(x is not None for x in (self.keys, self.value, self.range, self.texts))
         if n != 1:
-            raise ValueError("answer must have exactly one of keys | value(+tol) | range")
+            raise ValueError("answer must have exactly one of keys | value(+tol) | range | texts")
         if self.tol is not None and self.value is None:
             raise ValueError("answer.tol only valid with answer.value")
         if self.keys is not None:
@@ -233,6 +240,8 @@ class Question(BaseModel):
     stem: str = Field(min_length=1)
     images: list[ImageRef] = []
     options: Optional[list[Option]] = None
+    lefts: Optional[list[str]] = None  # PAIRS: fixed left-hand items
+    points: Optional[list[str]] = None  # WRITE: model points
     answer: Optional[Answer] = None  # None allowed (mocks / unreviewed); verified requires it
     solution: Optional[str] = None
     solution_source: Optional[Literal["official", "in_house", "llm_verified", "user"]] = None
@@ -271,6 +280,8 @@ class Question(BaseModel):
         p += check_text("stem", self.stem)
         for o in self.options or []:
             p += check_text(f"option {o.key}", o.text)
+        for i, t in enumerate([*(self.lefts or []), *(self.points or [])]):
+            p += check_text(f"item {i + 1}", t)
         if self.solution:
             p += check_text("solution", self.solution)
         if self.passage:
@@ -297,17 +308,30 @@ class Question(BaseModel):
             p.append("options: duplicate keys")
         if self.type in CHOICE_TYPES and len(keys) < 2:
             p.append(f"{self.type} requires at least 2 options")
-        if self.type in NUMERIC_TYPES and self.options:
+        if self.type in NUMERIC_TYPES | TEXT_TYPES and self.options:
             p.append(f"{self.type} must not have options")
         if self.type == "PARA_CHILD" and not self.passage_id:
             p.append("PARA_CHILD requires passage_id")
 
+        if (self.type == "PAIRS") != bool(self.lefts):
+            p.append("lefts: required for PAIRS and only for PAIRS")
+        if (self.type == "WRITE") != bool(self.points):
+            p.append("points: required for WRITE and only for WRITE")
+
         # answer
         a = self.answer
         if a is None:
-            if self.status == "verified":
+            if self.status == "verified" and self.type != "WRITE":
                 p.append("answer: missing (required for status 'verified')")
-        else:
+        elif self.type == "WRITE":
+            p.append("WRITE has no answer key (use points)")
+        elif (self.type == "FILL") != (a.texts is not None):
+            p.append("answer.texts: required for FILL and only for FILL")
+        elif self.type in SEQUENCE_TYPES:
+            places = len(self.lefts or []) if self.type == "PAIRS" else len(keys)
+            if a.keys is None or len(a.keys) != places or not set(a.keys) <= set(keys):
+                p.append(f"{self.type} requires {places} answer keys from the option keys")
+        elif self.type != "FILL":
             if self.type in NUMERIC_TYPES:
                 if a.keys is not None:
                     p.append(f"{self.type} requires a numeric answer (value or range), got keys")
@@ -319,7 +343,7 @@ class Question(BaseModel):
                 if not (self.type == "PARA_CHILD" and not keys):
                     p.append(f"{self.type} requires answer.keys")
             else:
-                if self.type in {"SCQ", "ASSERT_REASON", "MATCH"} and len(a.keys) != 1:
+                if self.type in {"SCQ", "ASSERT_REASON", "MATCH", "TF"} and len(a.keys) != 1:
                     p.append(f"{self.type} requires exactly one answer key, got {len(a.keys)}")
                 missing = [k for k in a.keys if k not in keys]
                 if missing:

@@ -30,7 +30,7 @@ from .paths import BLUEPRINTS_DIR, DEFAULT_OUT, DEFAULT_PAPERS, DEFAULT_SRCS, FI
 from .schema import Question, image_refs
 from .validate import print_report, validate_paths
 
-STRIP_KEYS = ("answer", "solution", "solution_source")
+STRIP_KEYS = ("answer", "solution", "solution_source", "points")
 
 
 class PublishError(Exception):
