@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Card, Chip, LinkButton, LogoMark, Page, PageHeader, StickySideNav, TwoColumnPage } from '../components/ui';
 import { useDocumentTitle } from '../shell/useDocumentTitle';
+import { appCheckEnabled } from '../lib/appCheck';
 
 /** Bump this whenever either document changes. */
 export const LEGAL_LAST_UPDATED = '9 November 2026';
@@ -78,6 +79,7 @@ export function Privacy() {
             <>
               <p>You can use Kairos without signing in. In guest mode all your practice data stays in your browser on your device. It is not sent to us, and we cannot see it.</p>
               <p>If you later sign in, we offer to move your guest data into your account. That happens only when you agree. Clearing your browser data removes guest data for good.</p>
+              {appCheckEnabled() && <p>The one exception is bot protection: to tell people from bots, Google reCAPTCHA receives device and usage signals from your browser, even in guest mode. None of your practice data is part of that.</p>}
             </>
           ),
         },

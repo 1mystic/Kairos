@@ -1,24 +1,32 @@
 /* Kairos design tokens. Single source of truth: raw colours live ONLY here.
-   Flat system: no borders, no shadows. Separation = tint layers (paper > surface > surface-2 > surface-3) + space. */
+   A quiet reading room: warm grey paper, one library green, serif titles over plain sans.
+   Layers are separated by hairlines and small steps of tone, not by heavy fills. */
 :root{
-  /* colour: neutrals + indigo + saffron */
-  --ink:#0E1330; --paper:#FAFAF7; --surface:#FFFFFF; --slate:#4B516A;
-  --surface-2:#EEF0F7; --surface-3:#D9DCEA;   /* tint layers: cards / fields+hover / tracks+pressed */
-  --line:#CBCFE0;                              /* 1px tinted rule (dividers only, used sparingly) */
-  --primary:#3A3FD9; --primary-hover:#2F33B8; --primary-active:#25299A; --primary-50:#EEF0FF;
-  --accent:#F5A524;
-  --accent-ink:#8A5000; --accent-50:#FEF4E2;
+  /* colour: warm neutrals + library green + ochre */
+  --ink:#30352F; --paper:#F8F7F3; --surface:#FFFFFF; --slate:#5C6159;   /* surface = fields and overlays */
+  --surface-2:#FDFDFA; --surface-3:#E6E8E0;    /* cards / tracks, chips, pressed */
+  --soft:#EFEEE8;                              /* quiet fill: wells inside cards, table heads, hover */
+  --bar:#EEEDE8; --side:#F1F0EB;               /* phone bars / sidebar */
+  --line:#DCDDD5; --line-2:#B9BCB1;            /* hairline / stronger hairline for controls */
+  --primary:#4B6351; --primary-hover:#3E5344; --primary-active:#334539; --primary-50:#DFE8DE;
+  --sage:#E4E9DF;                              /* the one filled hero panel on a page */
+  --accent:#B17A24;
+  --accent-ink:#7A5212; --accent-50:#F3EAD6;
   --img-backing:#FFFFFF;                       /* diagrams are drawn on white: backing card in both themes */
-  --scrim:rgba(14,19,48,.45);
-  /* interaction model: hover = one tint step up, active = one step darker (pressed tint = surface-3 + 8% ink) */
-  --tint-active:color-mix(in srgb,var(--surface-3),var(--ink) 8%);
+  --scrim:rgba(32,37,32,.42);
+  /* interaction model: hover = quiet fill or a green hairline, active = one step darker */
+  --tint-active:color-mix(in srgb,var(--surface-3),var(--ink) 6%);
   /* semantic status colours (see BRAND.md): meaning only, always with icon/words */
-  --good:#137A52; --good-50:#E6F5EE; --good-ink:#0C5C3D; --on-good:#FFFFFF;
+  --good:#2C6E45; --good-50:#E2EEE2; --good-ink:#235A38; --on-good:#FFFFFF;
   --warn:var(--accent);
-  --bad:#C73737; --bad-50:#FBE9E9; --bad-ink:#A12626; --on-bad:#FFFFFF;
+  --bad:#96402F; --bad-50:#F5E6E0; --bad-ink:#853625; --on-bad:#FFFFFF;
+  /* edges: the only borders and shadows in the product */
+  --hair:1px solid var(--line); --hair-2:1px solid var(--line-2); --hair-clear:1px solid transparent;
+  --hair-primary:1px solid var(--primary); --hair-good:1px solid var(--good); --hair-bad:1px solid var(--bad); --hair-accent:1px solid var(--accent);
+  --shadow-lift:0 4px 14px rgba(48,53,47,.08); --shadow-pop:0 12px 32px rgba(48,53,47,.16);
 
   /* spacing scale: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 only */
-  --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem;
+  --hair-gap:2px; --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem;
   --space-5:1.5rem; --space-6:2rem; --space-7:3rem; --space-8:4rem;
   /* layout */
   --gutter:16px;                       /* page side padding: 16 mobile / 24 tablet / 32 desktop */
@@ -30,12 +38,14 @@
   --sidebar-w:72px; --topbar-h:64px;
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
   --safe-l:env(safe-area-inset-left,0px); --safe-r:env(safe-area-inset-right,0px);
-  /* radius: 12 (buttons, inputs) / 16 (cards) / pill */
-  --radius-btn:12px; --radius-card:16px; --radius-pill:999px;
+  /* radius: 8 (buttons, inputs, rows) / 10 (cards) / 6 (tags, keys) / pill (tracks, dots) */
+  --radius-btn:8px; --radius-card:10px; --radius-tag:6px; --radius-pill:999px;
   /* type scale */
-  --font-ui:"Plus Jakarta Sans Variable","Plus Jakarta Sans",system-ui,sans-serif; --font-display:var(--font-ui);
-  --fs-display:clamp(2rem,4vw + .5rem,3rem); --fs-h1:1.75rem; --fs-h2:1.375rem; --fs-h3:1.125rem;
-  --fs-body:1rem; --fs-small:.875rem; --fs-caption:.75rem;
+  --font-ui:"Inter Variable","Noto Sans Devanagari Variable",system-ui,sans-serif;
+  --font-display:"Gelasio Variable",Georgia,"Noto Sans Devanagari Variable",serif;
+  --font-mono:"JetBrains Mono Variable",ui-monospace,Menlo,monospace;
+  --fs-display:clamp(2.25rem,4vw + .5rem,3.25rem); --fs-title:clamp(2rem,1.6vw + 1.25rem,2.625rem); --fs-h1:1.75rem; --fs-serif-h2:1.625rem; --fs-h2:1.375rem; --fs-h3:1.125rem; --fs-stem:1.3125rem;
+  --fs-body:1rem; --fs-ui:.9375rem; --fs-small:.875rem; --fs-caption:.8125rem;
   /* motion */
   --ease:cubic-bezier(.2,.7,.2,1); --dur:180ms;
   /* CBT palette: mimics NTA, never rethemed */
@@ -47,18 +57,20 @@
 /* breakpoints (defined once; mirrored in index.css @theme): xs 480, sm 640, md 768, lg 1024, xl 1280, 2xl 1536, 3xl 1920 */
 @media(min-width:768px){:root{--gutter:24px;--card-pad:24px}}
 @media(min-width:1024px){:root{--gutter:32px;--gap-section:var(--space-8);--sticky-top:var(--space-6)}}
-@media(min-width:1280px){:root{--sidebar-w:240px}}
+@media(min-width:1280px){:root{--sidebar-w:264px}}
 @media(min-width:1536px){:root{--w-app:1280px}}
 @media(min-width:1920px){:root{--w-landing:1360px;--w-app:1360px}}
 /* gentle base-font scale for TV distance: every rem token (type + spacing) follows */
 @media(min-width:1920px){html{font-size:106.25%}}
 @media(min-width:2560px){html{font-size:118.75%}}
 [data-theme="dark"]{
-  --ink:#ECEEF8; --paper:#0B0F24; --surface:#141936; --slate:#B8BDD8;
-  --surface-2:#1B2249; --surface-3:#2C3568; --line:#262C4D;
-  --primary:#A3A7FF; --primary-hover:#B8BBFF; --primary-active:#CDD0FF; --primary-50:#1D2250;
-  --good:#45D098; --good-50:#10302A; --good-ink:#5FE0A9; --on-good:#06281B;
-  --bad:#FF8383; --bad-50:#3A1A24; --bad-ink:#FF9C9C; --on-bad:#3A0A0A;
-  --accent-ink:#F5A524; --accent-50:#2A2210;
-  --scrim:rgba(4,6,18,.62);
+  --ink:#E4E7E0; --paper:#141714; --surface:#1F241F; --slate:#A9B0A6;
+  --surface-2:#1C201C; --surface-3:#2C332D; --soft:#232823; --bar:#1B1E1B; --side:#181B18;
+  --line:#323832; --line-2:#505850;
+  --primary:#A3C2A9; --primary-hover:#B5D0BA; --primary-active:#C6DBCA; --primary-50:#29362B; --sage:#232C25;
+  --good:#8FD0A4; --good-50:#22352A; --good-ink:#A2DAB4; --on-good:#10231A;
+  --bad:#E9A394; --bad-50:#3A2722; --bad-ink:#EFB3A6; --on-bad:#33150F;
+  --accent:#D3A95C; --accent-ink:#DFBD80; --accent-50:#302A1D;
+  --scrim:rgba(6,8,6,.62);
+  --shadow-lift:0 4px 14px rgba(0,0,0,.35); --shadow-pop:0 12px 32px rgba(0,0,0,.5);
 }

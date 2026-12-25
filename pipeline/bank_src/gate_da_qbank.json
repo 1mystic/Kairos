@@ -47,7 +47,7 @@
    "value": 68,
    "tol": 0
   },
-  "solution": "**Idea:** inclusion–exclusion on the \"bad\" events $x_i\\ge5$.\n**Work:** $\\binom{13}{3}-\\binom41\\binom{8}{3}+\\binom42\\binom{3}{3}=286-224+6=68$. (Three boxes $\\ge5$ would need 15 balls — impossible.)\n**Note:** general form: $\\sum_k(-1)^k\\binom{m}{k}\\binom{n-k(c+1)+m-1}{m-1}$ for $m$ boxes, cap $c$.",
+  "solution": "**Idea:** inclusion–exclusion on the \"bad\" events $x_i\\ge5$.\n**Work:** $\\binom{13}{3}-\\binom41\\binom{8}{3}+\\binom42\\binom{3}{3}=286-224+6=68$. (Three boxes $\\ge5$ would need 15 balls, impossible.)\n**Note:** general form: $\\sum_k(-1)^k\\binom{m}{k}\\binom{n-k(c+1)+m-1}{m-1}$ for $m$ boxes, cap $c$.",
   "solution_source": "in_house",
   "tax": {
    "subject": "PRS",
@@ -164,7 +164,7 @@
    "value": 0.286,
    "tol": 0.0005
   },
-  "solution": "**Idea:** gap method — place the others first, then drop the A's into gaps.\n**Work:** Total arrangements $\\frac{7!}{3!\\,2!}=420$. Arrange B, N, N, S: $\\frac{4!}{2!}=12$; choose 3 of the 5 gaps for the A's: $\\binom53=10$. Favourable $120$, so $P=\\frac{120}{420}=\\frac27$.",
+  "solution": "**Idea:** gap method: place the others first, then drop the A's into gaps.\n**Work:** Total arrangements $\\frac{7!}{3!\\,2!}=420$. Arrange B, N, N, S: $\\frac{4!}{2!}=12$; choose 3 of the 5 gaps for the A's: $\\binom53=10$. Favourable $120$, so $P=\\frac{120}{420}=\\frac27$.",
   "solution_source": "in_house",
   "tax": {
    "subject": "PRS",
@@ -203,7 +203,7 @@
    "value": 0.0667,
    "tol": 5e-05
   },
-  "solution": "**Idea:** only the *positions* of the S's matter; they form a uniformly random 3-subset of the 10 positions.\n**Work:** Consecutive triples: 8; all triples $\\binom{10}{3}=120$, so $P=\\frac{8}{120}=\\frac1{15}$.\n**Note:** Long way: $\\frac{8!/(3!\\,2!)}{10!/(3!\\,3!\\,2!)}=\\frac{3360}{50400}$ — same answer.",
+  "solution": "**Idea:** only the *positions* of the S's matter; they form a uniformly random 3-subset of the 10 positions.\n**Work:** Consecutive triples: 8; all triples $\\binom{10}{3}=120$, so $P=\\frac{8}{120}=\\frac1{15}$.\n**Note:** Long way: $\\frac{8!/(3!\\,2!)}{10!/(3!\\,3!\\,2!)}=\\frac{3360}{50400}$, same answer.",
   "solution_source": "in_house",
   "tax": {
    "subject": "PRS",
@@ -672,7 +672,7 @@
    "value": 0.0933,
    "tol": 5e-05
   },
-  "solution": "**Idea:** a strictly increasing digit string is just a 3-subset written in order — and 0 can never appear (it cannot lead and nothing smaller can precede it).\n**Work:** $\\binom93=84$; $P=\\frac{84}{900}=0.0933$.",
+  "solution": "**Idea:** a strictly increasing digit string is just a 3-subset written in order, and 0 can never appear (it cannot lead and nothing smaller can precede it).\n**Work:** $\\binom93=84$; $P=\\frac{84}{900}=0.0933$.",
   "solution_source": "in_house",
   "tax": {
    "subject": "PRS",
@@ -1540,7 +1540,7 @@
  {
   "id": "q_8519decbef50",
   "type": "MSQ",
-  "stem": "One of two coins — fair, or two-headed — is picked with probability $\\tfrac12$ each and tossed twice. $H_1,H_2$ = head on toss 1, toss 2. Which are correct?",
+  "stem": "One of two coins (fair or two-headed) is picked with probability $\\tfrac12$ each and tossed twice. $H_1,H_2$ = head on toss 1, toss 2. Which are correct?",
   "images": [],
   "answer": {
    "keys": [
@@ -4523,7 +4523,7 @@
     0.29
    ]
   },
-  "solution": "$Y-X\\sim N(-2,\\,9+4)$ — variances add even for a difference. $P(Y-X>0)=1-\\Phi(2/\\sqrt{13})=1-\\Phi(0.5547)=0.290$.",
+  "solution": "$Y-X\\sim N(-2,\\,9+4)$; variances add even for a difference. $P(Y-X>0)=1-\\Phi(2/\\sqrt{13})=1-\\Phi(0.5547)=0.290$.",
   "solution_source": "in_house",
   "tax": {
    "subject": "PRS",
@@ -6713,7 +6713,7 @@
     "D"
    ]
   },
-  "solution": "$z=\\frac{4}{\\sqrt{100/50+144/40}}=\\frac{4}{\\sqrt{5.6}}=1.690$. One-sided: $1.690>1.645$ ⇒ reject. Two-sided: $<1.96$ ⇒ do not reject. $p_{\\text{two}}=2(1-0.9545)=0.091$.\n**Note:** the same data can be significant one-sided and not two-sided — the alternative must be fixed before seeing the data.",
+  "solution": "$z=\\frac{4}{\\sqrt{100/50+144/40}}=\\frac{4}{\\sqrt{5.6}}=1.690$. One-sided: $1.690>1.645$ ⇒ reject. Two-sided: $<1.96$ ⇒ do not reject. $p_{\\text{two}}=2(1-0.9545)=0.091$.\n**Note:** the same data can be significant one-sided and not two-sided; the alternative must be fixed before seeing the data.",
   "solution_source": "in_house",
   "tax": {
    "subject": "PRS",
@@ -7062,7 +7062,7 @@
    "value": 4.762,
    "tol": 0.0005
   },
-  "solution": "Expected $\\frac{RC}{N}$: $35,15,35,15$. $\\chi^2=2\\big(\\frac{25}{35}+\\frac{25}{15}\\big)=4.762$, df 1, $>3.841$ ⇒ reject.\n**Shortcut:** $\\frac{N(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}=\\frac{100\\cdot500^2}{50\\cdot50\\cdot70\\cdot30}$. (Yates' correction gives 3.857 — still reject.)",
+  "solution": "Expected $\\frac{RC}{N}$: $35,15,35,15$. $\\chi^2=2\\big(\\frac{25}{35}+\\frac{25}{15}\\big)=4.762$, df 1, $>3.841$ ⇒ reject.\n**Shortcut:** $\\frac{N(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}=\\frac{100\\cdot500^2}{50\\cdot50\\cdot70\\cdot30}$. (Yates' correction gives 3.857, still reject.)",
   "solution_source": "in_house",
   "tax": {
    "subject": "PRS",

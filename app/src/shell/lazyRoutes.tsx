@@ -28,6 +28,14 @@ export const lazyPracticeRoutes = lazyGroup(
   () => import('../practice/routes').then((m) => m.practiceRoutes),
   ['/practice', '/practice/today', '/practice/summary/:sessionId', '/practice/:exam/:chapter'],
 );
+export const lazyNotesRoutes = lazyGroup(
+  () => import('../notes/routes').then((m) => m.notesRoutes),
+  ['/notes', '/notes/:page'],
+);
+export const lazyReviewRoutes = lazyGroup(
+  () => import('../review/routes').then((m) => m.reviewRoutes),
+  ['/review'],
+);
 export const lazySavedRoutes = lazyGroup(
   () => import('../saved/routes').then((m) => m.savedRoutes),
   ['/saved'],

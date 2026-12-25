@@ -1,0 +1,28 @@
+{
+ "id": "stats_practice_50",
+ "exam": "STATS",
+ "mode": "CBT",
+ "duration_min": 50,
+ "ui_skin": "nta_cbt_v1",
+ "_verify": "Practice test: +1/-0.25 and one minute a question is practice marking, not an official scheme.",
+ "subjects": [
+  {
+   "code": "STA",
+   "sections": [
+    {
+     "id": "A",
+     "type": "SCQ",
+     "count": 50,
+     "marks": {
+      "correct": 1,
+      "wrong": -0.25,
+      "blank": 0
+     }
+    }
+   ]
+  }
+ ],
+ "time_slots": [
+  "10:00"
+ ]
+}

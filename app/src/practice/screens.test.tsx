@@ -13,6 +13,9 @@ import { fakeStore, mkQ } from './fixtures.test-util';
 import { practiceRoutes } from './routes';
 import type { Taxonomy } from './taxonomy';
 
+// the AI help panel needs the signed-in store; these tests cover practice only
+vi.mock('../components/AiNotePanel', () => ({ AiHelp: () => null }));
+
 const manifest = JSON.parse(readFileSync('public/bank/v1/manifest.json', 'utf8')) as Manifest;
 const tax = JSON.parse(readFileSync('public/bank/v1/taxonomy.json', 'utf8')) as Taxonomy;
 

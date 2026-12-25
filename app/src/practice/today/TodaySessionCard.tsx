@@ -68,12 +68,9 @@ export function TodaySessionCardView({ model, onRetry }: { model: CardModel; onR
       <div className="stack-card">
         <div className="today-head">
           <div className="stack-label">
-            <div className="row-inline">
-              <span className="text-small font-semibold">Today's session</span>
-              {model.doneChip && <Chip tone="good" icon={<CheckIcon width={16} height={16} />}>Today's session done</Chip>}
-            </div>
             <h2 id="today-session-h" className="text-h2">{model.headline}</h2>
             {model.reason && <p className="text-body">{model.reason}</p>}
+            {model.doneChip && <div className="row-inline"><Chip tone="good" icon={<CheckIcon width={16} height={16} />}>Today's session done</Chip></div>}
           </div>
           <div className="today-actions">
             {action(primary, 'primary')}

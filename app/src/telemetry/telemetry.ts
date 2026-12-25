@@ -1,4 +1,4 @@
-import { addCounts, isEmpty, localDay, normalize, shouldFlush, takeBatch, type Counts, type FlushReason } from './logic';
+import { addCounts, dayInWindow, isEmpty, localDay, normalize, shouldFlush, takeBatch, type Counts, type FlushReason } from './logic';
 
 export const TELEMETRY_KEY = 'kairos-telemetry-v1';
 
@@ -109,6 +109,12 @@ export class Telemetry {
     }
 
     for (const day of Object.keys(this.s.pending).sort()) {
+      if (!dayInWindow(day, today)) {
+        // outside what firestore.rules accept: sending would be denied every time and block newer days
+        delete this.s.pending[day];
+        touched = true;
+        continue;
+      }
       const { send, rest } = takeBatch(this.s.pending[day] ?? {});
       if (isEmpty(send)) {
         delete this.s.pending[day];

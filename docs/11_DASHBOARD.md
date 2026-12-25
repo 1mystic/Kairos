@@ -1,4 +1,4 @@
-# 11 · Dashboard (Home) — layout + customisable cards
+# 11 · Dashboard (Home): layout + customisable cards
 
 Layout reference supplied by the owner (a "Daily / Week / Month" analytics dashboard). We take the **structure only**: colours, gradients, shadows and borders are ignored. Our look follows docs/10_DESIGN_SYSTEM.md (flat, tint layers, 3 colours, Plus Jakarta Sans, spacing scale, responsive 320→2560).
 
@@ -12,7 +12,7 @@ Layout reference supplied by the owner (a "Daily / Week / Month" analytics dashb
 │ TREND bar chart (metric switchable)       │ │ ACTIVITY feed (with filter) │
 ├───────────────────────────────────────────┤ │ "Last updated yesterday"    │
 │ 3–4 STAT TILES (choose which)             │ ├─────────────────────────────┤
-├───────────────────────────────────────────┤ │ TIP card (saffron tint)     │
+├───────────────────────────────────────────┤ │ TIP card (ochre tint)     │
 │ TOP CHAPTERS list → "Open practice"       │ │ "Try this: ..."             │
 └───────────────────────────────────────────┘ └─────────────────────────────┘
 ```
@@ -24,7 +24,7 @@ Every card is a widget with `{id, title, sizes: ('s'|'m'|'l')[], defaultSize, re
 | id | what | data |
 |---|---|---|
 | `readiness` | ring + big number + delta chip + info popover (how it's calculated). Predicted score band (P25–P75) when we have enough data, else overall mastery %, with the confidence label "not enough data" instead of a scary number | core `predictScore` / measure `masteryBySubject` |
-| `trend` | bar chart, metric switch: questions solved · accuracy % · study minutes · mastery. Hand-rolled SVG, 1 colour + saffron highlight for the selected day, table fallback for screen readers | sessions |
+| `trend` | bar chart, metric switch: questions solved · accuracy % · study minutes · mastery. Hand-rolled SVG, 1 colour + ochre highlight for the selected day, table fallback for screen readers | sessions |
 | `stats` | 3–4 tiles chosen from the stat catalogue below | sessions/mocks/mastery |
 | `chapters` | top 3–5 chapters practised in range with time + accuracy; row → `/practice/<exam>/<chapter>` | sessions |
 | `plan` | ring: days to exam, pace status (ahead / on track / slightly behind / behind) with words + icon, buffers left, "today's plan" CTA. Until onboarding exists: calm empty state "Set your exam date to get a plan" → `/onboarding` | core plan/pace (needs profile exam date) |

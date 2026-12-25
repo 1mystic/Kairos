@@ -253,6 +253,75 @@ describe('users/{uid} subcollections', () => {
   });
 });
 
+describe('subcollection id and shape bounds', () => {
+  const col = (sub: string, id: string) => doc(alice(), 'users', ALICE, sub, id);
+  const keys = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`k${i}`, i]));
+
+  it('pace_log id must be YYYY-MM-DD', async () => {
+    await assertSucceeds(setDoc(col('pace_log', '2026-11-08'), { date: '2026-11-08', planned: 60, done: 40 }));
+    await assertFails(setDoc(col('pace_log', 'junk'), { planned: 1 }));
+    await assertFails(setDoc(col('pace_log', '2026-11-8'), { planned: 1 }));
+    await assertFails(setDoc(col('pace_log', '2026-11-08x'), { planned: 1 }));
+  });
+  it('plans id is a date or EXAM~date', async () => {
+    await assertSucceeds(setDoc(col('plans', '2026-11-08'), { date: '2026-11-08', tasks: [] }));
+    await assertSucceeds(setDoc(col('plans', 'JEE_MAIN~2026-11-08'), { date: '2026-11-08', tasks: [] }));
+    await assertSucceeds(setDoc(col('plans', 'ML_SYS_DESIGN~2026-11-08'), { date: '2026-11-08', tasks: [] }));
+    await assertFails(setDoc(col('plans', 'anything'), { tasks: [] }));
+    await assertFails(setDoc(col('plans', 'JEE MAIN~2026-11-08'), { tasks: [] }));
+    await assertFails(setDoc(col('plans', 'JEE_MAIN~2026-11'), { tasks: [] }));
+    await assertFails(setDoc(col('plans', 'a/b'.replace('/', '%')), { tasks: [] }));
+  });
+  it('session ids: client formats pass, odd ones fail', async () => {
+    await assertSucceeds(setDoc(col('sessions', 's_lq3k9x2ab1c'), { startedAt: 1, events: [] }));
+    await assertSucceeds(setDoc(col('sessions', 'today-2026-11-08-lq3k9x2abcd'), { startedAt: 1 }));
+    await assertSucceeds(setDoc(col('sessions', 'd_lq3k9x2ab1c'), { startedAt: 1 }));
+    await assertFails(setDoc(col('sessions', 'has space'), { startedAt: 1 }));
+    await assertFails(setDoc(col('sessions', 's'.repeat(101)), { startedAt: 1 }));
+    await assertFails(setDoc(col('sessions', 'a.b'), { startedAt: 1 }));
+  });
+  it('mock ids: m_<epoch> passes, odd ones fail', async () => {
+    await assertSucceeds(setDoc(col('mocks', 'm_1788866400000'), { paperId: 'p', submittedAt: 1 }));
+    await assertFails(setDoc(col('mocks', 'm 1'), { paperId: 'p' }));
+    await assertFails(setDoc(col('mocks', 'm'.repeat(101)), { paperId: 'p' }));
+  });
+  it('top-level key counts are capped', async () => {
+    await assertSucceeds(setDoc(col('sessions', 's_ok'), keys(40)));
+    await assertFails(setDoc(col('sessions', 's_big'), keys(41)));
+    await assertSucceeds(setDoc(col('plans', '2026-11-08'), keys(40)));
+    await assertFails(setDoc(col('plans', '2026-11-09'), keys(41)));
+    await assertSucceeds(setDoc(col('pace_log', '2026-11-08'), keys(30)));
+    await assertFails(setDoc(col('pace_log', '2026-11-09'), keys(31)));
+    await assertSucceeds(setDoc(col('mocks', 'm_1'), keys(30)));
+    await assertFails(setDoc(col('mocks', 'm_2'), keys(31)));
+    await assertSucceeds(setDoc(col('state', 'mastery'), keys(2000)));
+    await assertFails(setDoc(col('state', 'mastery'), keys(2001)));
+  });
+  it('mock responses and timeline lists are capped', async () => {
+    const list = (n: number) => Array.from({ length: n }, (_, i) => ({ i }));
+    await assertSucceeds(setDoc(col('mocks', 'm_1'), { paperId: 'p', responses: list(500), timeline: list(10000) }));
+    await assertFails(setDoc(col('mocks', 'm_2'), { paperId: 'p', responses: list(501) }));
+    await assertFails(setDoc(col('mocks', 'm_3'), { paperId: 'p', timeline: list(10001) }));
+    await assertFails(setDoc(col('mocks', 'm_4'), { paperId: 'p', responses: 'x' }));
+  });
+  it('owner deletes keep working, even for legacy ids', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const db = ctx.firestore();
+      await setDoc(doc(db, 'users', ALICE, 'sessions', 'legacy id'), { startedAt: 1 });
+      await setDoc(doc(db, 'users', ALICE, 'mocks', 'legacy id'), { paperId: 'p' });
+      await setDoc(doc(db, 'users', ALICE, 'plans', 'legacy'), { tasks: [] });
+      await setDoc(doc(db, 'users', ALICE, 'pace_log', 'legacy'), { done: 1 });
+      await setDoc(doc(db, 'users', ALICE, 'state', 'pace'), { x: 1 });
+    });
+    await assertSucceeds(deleteDoc(col('sessions', 'legacy id')));
+    await assertSucceeds(deleteDoc(col('mocks', 'legacy id')));
+    await assertSucceeds(deleteDoc(col('plans', 'legacy')));
+    await assertSucceeds(deleteDoc(col('pace_log', 'legacy')));
+    await assertSucceeds(deleteDoc(col('state', 'pace')));
+    await assertFails(deleteDoc(doc(bob(), 'users', ALICE, 'sessions', 'x')));
+  });
+});
+
 describe('mocks', () => {
   it("blocks gradedBy 'server' from client", async () => {
     const ref = doc(alice(), 'users', ALICE, 'mocks', 'm1');
@@ -298,29 +367,28 @@ describe('shared collections', () => {
   });
 });
 
-describe('uploads', () => {
+describe('uploads (closed: no moderated upload flow exists yet)', () => {
   const up = (over: Record<string, unknown> = {}) => ({
     ownerUid: ALICE,
     status: 'pending',
     payload: { q: 'text' },
     ...over,
   });
-  it('owner can create pending upload and read it', async () => {
-    await assertSucceeds(setDoc(doc(alice(), 'uploads', 'u1'), up()));
+  it('create is denied even for a well-formed owner doc', async () => {
+    await assertFails(setDoc(doc(alice(), 'uploads', 'u1'), up()));
+    await assertFails(setDoc(doc(anon(), 'uploads', 'u1'), up()));
+  });
+  it('owner can still read an existing doc, others cannot', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'uploads', 'u1'), up());
+    });
     await assertSucceeds(getDoc(doc(alice(), 'uploads', 'u1')));
     await assertFails(getDoc(doc(bob(), 'uploads', 'u1')));
   });
-  it('rejects wrong ownerUid', async () => {
-    await assertFails(setDoc(doc(alice(), 'uploads', 'u1'), up({ ownerUid: BOB })));
-  });
-  it('rejects non-pending status', async () => {
-    await assertFails(setDoc(doc(alice(), 'uploads', 'u1'), up({ status: 'approved' })));
-  });
-  it('rejects oversized payload', async () => {
-    await assertFails(setDoc(doc(alice(), 'uploads', 'u1'), up({ payload: 'x'.repeat(20001) })));
-  });
   it('rejects update and delete', async () => {
-    await assertSucceeds(setDoc(doc(alice(), 'uploads', 'u1'), up()));
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'uploads', 'u1'), up());
+    });
     await assertFails(updateDoc(doc(alice(), 'uploads', 'u1'), { status: 'approved' }));
     await assertFails(deleteDoc(doc(alice(), 'uploads', 'u1')));
   });

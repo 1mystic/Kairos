@@ -3,7 +3,7 @@ import type { Question } from '@kairos/core';
 import { AiHelp } from '../components/AiNotePanel';
 import { QuestionView } from '../components/QuestionView';
 import { CheckIcon, CloseIcon, ClockIcon } from '../components/icons';
-import { Banner, Button, Card, Chip, Columns, Input, Modal, ProgressBar } from '../components/ui';
+import { Banner, Button, Card, Columns, Input, Modal, ProgressBar, TextareaField } from '../components/ui';
 import { saveQuietly, type BufferedSession, type SessionBuffer } from './buffer';
 import {
   REASON_CHIPS,
@@ -11,7 +11,9 @@ import {
   SELF_WRONG,
   checkAnswer,
   correctAnswerText,
+  isComplete,
   isMine,
+  keysToValue,
   valueToResponse,
 } from './finish';
 import { isSelfCheck } from './queue';
@@ -37,15 +39,31 @@ const fmt = (ms: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
 
-/** Keep only number characters; typographic minus signs (U+2212, en/em dash) become '-' so "−2" is not read as 2. */
+/** Keep only number characters (and / for fractions); typographic minus signs (U+2212, en/em dash) become '-' so "−2" is not read as 2. */
 export function cleanNumeric(raw: string): string {
-  return raw.replace(/[\u2212\u2012\u2013\u2014]/g, '-').replace(/[^0-9eE+\-.]/g, '');
+  return raw.replace(/[\u2212\u2012\u2013\u2014]/g, '-').replace(/[^0-9eE+\-./]/g, '');
 }
 
 /** Per-question time limit in timed mode: twice the median, kept between 1 and 4 minutes. */
 export function timeLimitMs(q: Question): number {
   const m = (q.difficulty?.median_time_s ?? 60) * 2000;
   return Math.min(240_000, Math.max(60_000, m));
+}
+
+/** Formats that need a word of explanation up front. */
+/** One line under the question, only where the options alone do not say what to do. */
+const hintFor = (q: Question, mine: boolean, selfCheck: boolean) =>
+  [q.type === 'MSQ' && 'Pick every right one.', mine && (selfCheck ? 'Your question: check it yourself.' : 'Your question.')].filter(Boolean).join(' ') || undefined;
+
+/** Draft space for a written answer. Kept on this device for the browser session only: the words are never uploaded. */
+function WriteDraft({ qid, disabled }: { qid: string; disabled: boolean }) {
+  const key = `kairos-draft:${qid}`;
+  const [text, setText] = useState(() => { try { return sessionStorage.getItem(key) ?? ''; } catch { return ''; } });
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  return (
+    <TextareaField label="Your answer" rows={8} value={text} disabled={disabled} hint={`${words} word${words === 1 ? '' : 's'}. Write it here or on paper, then compare with the model points.`}
+      onChange={(e) => { setText(e.target.value); try { sessionStorage.setItem(key, e.target.value); } catch { /* storage blocked: the draft lives in memory */ } }} />
+  );
 }
 
 export function SessionRunner({ questions, base, initial, buffer, clock = Date.now, onFinish, onLeave }: RunnerProps) {
@@ -74,8 +92,10 @@ export function SessionRunner({ questions, base, initial, buffer, clock = Date.n
   const selfCheck = !!q && isSelfCheck(q);
   const [revealed, setRevealed] = useState(false);
   const verdict = q && isChecked && !selfCheck ? checkAnswer(q, answer === '' ? null : valueToResponse(q, answer)) : null;
-  const isNumeric = q?.type === 'NVQ' || q?.type === 'INT';
-  const selected = useMemo(() => (q && !isNumeric && answer ? answer.split(',') : []), [q, isNumeric, answer]);
+  const isWrite = q?.type === 'WRITE';
+  const isText = q?.type === 'FILL';
+  const isTyped = q?.type === 'NVQ' || q?.type === 'INT' || isText;
+  const selected = useMemo(() => (q && !isTyped && !selfCheck && answer ? answer.split(',') : []), [q, isTyped, selfCheck, answer]);
   const flagged = q ? isMarked(r.events, q.id) : false;
 
   const persist = useCallback(
@@ -134,6 +154,7 @@ export function SessionRunner({ questions, base, initial, buffer, clock = Date.n
   const setValue = (v: string) => {
     if (!q || isChecked) return;
     setAnswer(v);
+    if (isText) return; // logged once, when it is checked: one event per keystroke would bloat the session
     if (v === '') r.clear(q.id);
     else r.select(q.id, v);
     persist();
@@ -231,21 +252,22 @@ export function SessionRunner({ questions, base, initial, buffer, clock = Date.n
       if (!q || paused || e.metaKey || e.ctrlKey || e.altKey) return;
       const el = e.target as HTMLElement | null;
       const typing = el?.tagName === 'INPUT' && (el as HTMLInputElement).type === 'text';
+      if (el?.tagName === 'TEXTAREA') return; // writing an answer: Enter is a new line
       if (e.key === 'Enter') {
         if (el?.tagName === 'BUTTON') return; // let the focused button act
         e.preventDefault();
         if (isChecked) goNext();
-        else if (!selfCheck && answer.trim() !== '') check();
+        else if (!selfCheck && isComplete(q, answer)) check();
         return;
       }
-      if (typing || isChecked || isNumeric || selfCheck) return;
+      if (typing || isChecked || isTyped || selfCheck || q.type === 'PAIRS') return;
       const i = Number(e.key) - 1;
       const opt = q.options?.[i];
-      if (opt && i >= 0 && i < 4) {
-        if (q.type === 'MSQ') {
+      if (opt && i >= 0 && i < 9) {
+        if (q.type === 'MSQ' || q.type === 'ORDER') {
           const cur = answer ? answer.split(',') : [];
           const nxt = cur.includes(opt.key) ? cur.filter((k) => k !== opt.key) : [...cur, opt.key];
-          setValue([...nxt].sort().join(','));
+          setValue(keysToValue(q.type, nxt));
         } else setValue(opt.key);
       }
     };
@@ -287,8 +309,8 @@ export function SessionRunner({ questions, base, initial, buffer, clock = Date.n
               <span
                 key={x.id}
                 aria-label={`Question ${i + 1}${checked.includes(x.id) ? ', checked' : i === index ? ', current' : ''}`}
-                className={`grid size-s6 place-items-center rounded-pill text-caption font-semibold tabular ${
-                  i === index ? 'bg-primary text-surface' : checked.includes(x.id) ? 'bg-primary-50 text-primary' : 'bg-surface-3 text-slate'
+                className={`grid size-s6 place-items-center rounded-tag text-caption font-medium tabular ${
+                  i === index ? 'bg-primary text-surface' : checked.includes(x.id) ? 'bg-primary-50 text-primary' : 'bg-soft text-slate'
                 }`}
               >
                 {i + 1}
@@ -322,10 +344,7 @@ export function SessionRunner({ questions, base, initial, buffer, clock = Date.n
         <div className="stack-card">
         <div className="row-between">
           <span className="row-inline">
-            <Chip tone="primary">
-              Question {index + 1} of {questions.length}
-            </Chip>
-            {mine && <Chip>{selfCheck ? 'Your question, self-check' : 'Your question'}</Chip>}
+            <span className="text-small tabular text-slate">Question {index + 1} of {questions.length}</span>
           </span>
           <span className="row-inline text-small text-slate lg:hidden">
             <ClockIcon width={16} height={16} />
@@ -350,19 +369,21 @@ export function SessionRunner({ questions, base, initial, buffer, clock = Date.n
             </div>
           </Card>
         ) : (
-          <Card>
+          <Card className="card-plain">
             <div className="stack-card">
               <QuestionView
                 question={q}
+                hint={hintFor(q, mine, selfCheck)}
                 selected={selected}
-                onSelect={isChecked || isNumeric || selfCheck ? undefined : (keys) => setValue([...keys].sort().join(','))}
+                onSelect={isChecked || isTyped || selfCheck ? undefined : (keys) => setValue(keysToValue(q.type, keys))}
                 showSolution={isChecked || revealed}
               />
               {!paused && (isChecked || revealed) && <AiHelp question={q} given={selfCheck ? undefined : answer} exam={base.exam} />}
               {selfCheck && revealed && !q.solution && (
                 <p className="text-small text-slate">No solution saved for this question. Work it out and grade yourself honestly.</p>
               )}
-              {isNumeric && !selfCheck && (
+              {isWrite && <WriteDraft key={q.id} qid={q.id} disabled={isChecked} />}
+              {isTyped && !selfCheck && (
                 <div className="stack-label">
                   <label htmlFor="numeric-answer" className="text-small font-semibold">
                     Your answer
@@ -370,12 +391,12 @@ export function SessionRunner({ questions, base, initial, buffer, clock = Date.n
                   <Input
                     id="numeric-answer"
                     type="text"
-                    inputMode="decimal"
+                    inputMode={isText ? 'text' : 'decimal'}
                     autoComplete="off"
                     value={answer}
                     disabled={isChecked}
-                    onChange={(e) => setValue(cleanNumeric(e.target.value))}
-                    placeholder="Type a number"
+                    onChange={(e) => setValue(isText ? e.target.value : cleanNumeric(e.target.value))}
+                    placeholder={isText ? 'Type the missing word' : 'Type a number'}
                   />
                 </div>
               )}
@@ -386,7 +407,7 @@ export function SessionRunner({ questions, base, initial, buffer, clock = Date.n
         {isChecked && selfCheck && (
           <div data-testid="feedback">
             <Banner tone={answer === SELF_RIGHT ? 'good' : 'bad'} icon={answer === SELF_RIGHT ? <CheckIcon className="shrink-0" /> : <CloseIcon className="shrink-0" />} role="status">
-              {answer === SELF_RIGHT ? 'Marked as right.' : 'Marked as wrong.'} Self-checked questions are logged but do not change your mastery.
+              {answer === SELF_RIGHT ? 'Marked as right.' : 'Marked as wrong.'} Self-checked questions come back in Review but do not change your mastery.
             </Banner>
           </div>
         )}
@@ -429,7 +450,7 @@ export function SessionRunner({ questions, base, initial, buffer, clock = Date.n
         {!paused && selfCheck && !isChecked && (
           <div className="stack-label" role="group" aria-label="Grade yourself">
             <span className="text-small text-slate">
-              This question has no answer key, so you grade it. It will not change your mastery.
+              {isWrite ? 'Compare your answer with the model points. Count it right if you covered most of them (about 60% or more). It will not change your mastery.' : 'This question has no answer key, so you grade it. It will not change your mastery.'}
             </span>
             <div className="row-inline">
               <Button size="sm" variant="secondary" onClick={() => selfGrade(true)}>I got it right</Button>
@@ -453,16 +474,16 @@ export function SessionRunner({ questions, base, initial, buffer, clock = Date.n
               <Button onClick={goNext}>{last ? 'Finish' : 'Next'}</Button>
             ) : selfCheck ? (
               <Button variant="secondary" onClick={() => setRevealed(!revealed)} aria-pressed={revealed}>
-                {revealed ? 'Hide solution' : 'Reveal solution'}
+                {isWrite ? (revealed ? 'Hide model points' : 'Show model points') : revealed ? 'Hide solution' : 'Reveal solution'}
               </Button>
             ) : (
-              <Button onClick={() => check()} disabled={answer.trim() === ''}>
+              <Button onClick={() => check()} disabled={!isComplete(q, answer)}>
                 Check
               </Button>
             )}
           </div>
         )}
-        <p className="hidden text-caption text-slate lg:block">Keys: 1 to 4 pick an option, Enter checks or moves on.</p>
+        <p className="hidden text-caption text-slate lg:block">Keys: number keys pick an option, Enter checks or moves on.</p>
         <div className="lg:hidden">
           <Button variant="ghost" onClick={() => setConfirmEnd(true)}>
             End session

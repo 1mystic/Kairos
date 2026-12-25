@@ -1,16 +1,18 @@
 import { useContext, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import type { Aggregate, Manifest, UserQuestion } from '@kairos/core';
 import { useManifest } from '../bank/hooks';
 import { Button, Card, CardGrid, Chip, EmptyState, Input, LinkButton, Page, PageHeader, PageSkeleton, Section, Tabs } from '../components/ui';
 import { useStore } from '../store';
 import { BankContext } from '../store/bankHooks';
 import { getSessionBuffer, isResumable } from './buffer';
+import { NOTES_EXAMS, notesLink } from '../notes/links';
 import { SESSION_SIZES, type Band } from './queue';
 import {
   EXAMS,
   buildChapterRows,
   chapterMastery,
+  isExamId,
   loadTaxonomy,
   masteryWords,
   primaryExamId,
@@ -51,6 +53,21 @@ export function countMine(
   return { total, byChapter, selfCheckCount };
 }
 
+/** Formats of the exams whose bank has more than the usual option and number questions. */
+const FORMATS = [
+  { id: '', label: 'All formats' },
+  { id: 'SCQ', label: 'Choose one' },
+  { id: 'MSQ', label: 'Choose several' },
+  { id: 'TF', label: 'True or false' },
+  { id: 'FILL', label: 'Fill in' },
+  { id: 'NVQ', label: 'Work out' },
+  { id: 'PAIRS', label: 'Match' },
+  { id: 'ORDER', label: 'Put in order' },
+  { id: 'ASSERT_REASON', label: 'Assertion and reason' },
+  { id: 'WRITE', label: 'Written answers' },
+] as const;
+const hasFormats = (exam: string): boolean => NOTES_EXAMS.has(exam);
+
 const BANDS: { id: Band; label: string }[] = [
   { id: 'E', label: 'Easy' },
   { id: 'M', label: 'Medium' },
@@ -75,6 +92,7 @@ export function PickerView({ tax, manifest, mastery = {}, initialExam = 'JEE_MAI
   const [size, setSize] = useState<number>(10);
   const [mode, setMode] = useState<'timed' | 'relaxed'>('relaxed');
   const [mix, setMix] = useState<string[]>([]);
+  const [types, setTypes] = useState('');
   const [selfCheck, setSelfCheck] = useState(false);
 
   const subjects = useMemo(() => buildChapterRows(tax, manifest, exam), [tax, manifest, exam]);
@@ -84,6 +102,7 @@ export function PickerView({ tax, manifest, mastery = {}, initialExam = 'JEE_MAI
     const p = new URLSearchParams({ size: String(size), mode, ...extra });
     if (bands.length) p.set('bands', bands.join(','));
     if (unseen) p.set('unseen', '1');
+    if (types && hasFormats(exam)) p.set('types', types);
     return p.toString();
   };
   const toggleBand = (b: Band) => setBands((x) => (x.includes(b) ? x.filter((y) => y !== b) : [...x, b]));
@@ -152,6 +171,16 @@ export function PickerView({ tax, manifest, mastery = {}, initialExam = 'JEE_MAI
               </div>
             </div>
           </CardGrid>
+          {hasFormats(exam) && (
+            <div className="stack-label">
+              <span className="text-small font-semibold">Question format</span>
+              <div className="row-inline" role="group" aria-label="Question format">
+                {FORMATS.filter((f) => f.id !== 'WRITE' || exam === 'MPPSC_MAINS').map((f) => (
+                  <Toggle key={f.id} on={types === f.id} onClick={() => setTypes(f.id)}>{f.label}</Toggle>
+                ))}
+              </div>
+            </div>
+          )}
           <div className="row-between">
             <div className="min-w-0 flex-1 basis-48">
               <Input
@@ -265,6 +294,7 @@ export function PickerView({ tax, manifest, mastery = {}, initialExam = 'JEE_MAI
                         <span className="text-small text-slate">No questions yet</span>
                       </div>
                     )}
+                    {NOTES_EXAMS.has(exam) && <Link to={notesLink(c.id)} className="text-link text-small">Read the notes</Link>}
                     <div className="row-between card-footer">
                       {words ? <Chip tone={words.tone}>{words.text}</Chip> : <span />}
                       {has && (
@@ -296,6 +326,8 @@ export function PickerView({ tax, manifest, mastery = {}, initialExam = 'JEE_MAI
 }
 
 export function PracticePicker() {
+  const [sp] = useSearchParams();
+  const asked = sp.get('exam') ?? undefined; // links from the notes open their own exam
   const m = useManifest();
   const store = useStore();
   const [tax, setTax] = useState<Taxonomy | null>(null);
@@ -335,5 +367,5 @@ export function PracticePicker() {
     return (
       <PageSkeleton cards={6} />
     );
-  return <PickerView tax={tax} manifest={m.data.manifest} mastery={mastery} {...(ownExam ? { initialExam: ownExam } : {})} resumeLink={resume} myQuestions={mine} />;
+  return <PickerView tax={tax} manifest={m.data.manifest} mastery={mastery} {...(isExamId(asked) ? { initialExam: asked } : ownExam ? { initialExam: ownExam } : {})} resumeLink={resume} myQuestions={mine} />;
 }

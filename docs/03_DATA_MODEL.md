@@ -13,7 +13,7 @@
 ```json
 {
   "id": "q_7f3a9c",
-  "type": "SCQ|MSQ|NVQ|INT|MATCH|PARA_CHILD|ASSERT_REASON",
+  "type": "SCQ|MSQ|NVQ|INT|MATCH|PARA_CHILD|ASSERT_REASON|TF|FILL|ORDER|PAIRS|WRITE",
   "stem": "markdown + $LaTeX$", "images": ["img/ab12.webp"],
   "options": [{"key":"A","text":"..."}],
   "answer": {"keys":["B"]} ,
@@ -45,10 +45,10 @@ taxonomy IDs: dotted, stable, from official syllabus + NCERT: `PHY.ROT.MOI`, `BI
 | `users/{uid}/mocks/{mid}` | paperId, responses, timeline, score, analysis | submit |
 | `users/{uid}/bank/{qid}` | private uploaded questions | upload |
 | `papers/{paperId}` | shared mock meta | admin/fn |
-| `uploads/{id}` | community submissions + status | user/admin |
+| `uploads/{id}` | community submissions + status | closed (no client writes) until a moderated flow exists |
 | `leaderboards/{paperId}/shards/{k}` | score histograms | fn |
 
-## event (raw material for all analytics — never store only aggregates)
+## event (raw material for all analytics: never store only aggregates)
 ```json
 {"t":183402,"q":"q_7f3a9c","a":"visit|select|clear|save|mark|unmark|leave|submit","v":"B","ctx":"mock|practice|plan|review"}
 ```

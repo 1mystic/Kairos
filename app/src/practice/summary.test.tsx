@@ -8,6 +8,9 @@ import { commitSession } from './finish';
 import { fakeStore, mkQ } from './fixtures.test-util';
 import { SummaryView } from './Summary';
 
+// the AI help panel needs the signed-in store; these tests cover practice only
+vi.mock('../components/AiNotePanel', () => ({ AiHelp: () => null }));
+
 const events = [
   { t: 0, q: 'q1', a: 'visit', ctx: 'practice' }, { t: 1000, q: 'q1', a: 'save', v: 'A', ctx: 'practice' }, { t: 1000, q: 'q1', a: 'submit', ctx: 'practice' },
   { t: 1000, q: 'q2', a: 'visit', ctx: 'practice' }, { t: 90_000, q: 'q2', a: 'save', v: 'B', ctx: 'practice' }, { t: 90_000, q: 'q2', a: 'submit', ctx: 'practice' },

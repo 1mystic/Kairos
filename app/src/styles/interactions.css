@@ -1,28 +1,28 @@
 /* Interaction model (docs/10_DESIGN_SYSTEM.md): every clickable thing looks clickable and answers the pointer.
    - cursor: pointer on everything interactive (not-allowed when disabled)
-   - hover  = one tint step up (filled buttons: primary-hover), only on devices that really hover
+   - hover  = a quiet fill on rows, a green hairline on bordered controls, a soft lift on card links (filled buttons: primary-hover); only on devices that really hover
    - active = one step darker (pressed)
    - focus  = the 2px ring from the base layer
-   Flat system: colour/background changes only. No borders, no shadows, no gradients. */
+   Edges and the lift come from the --hair* and --shadow-* tokens only. Nothing moves on hover. */
 @layer components {
   :root {
-    --tint-hover: color-mix(in srgb, var(--surface-3), var(--ink) 5%);
-    --tint-hover-soft: color-mix(in srgb, var(--surface-2), var(--ink) 4%);
+    --tint-hover: color-mix(in srgb, var(--soft), var(--ink) 3%);
+    --tint-hover-soft: var(--soft);
   }
 
   /* ---- classes used across the app that need a base look ---- */
   .pill-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
-    min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-pill);
-    background: var(--surface-3); color: var(--ink); font: 600 var(--fs-small)/1 var(--font-ui);
+    min-height: 44px; padding: 0 var(--space-4); border: var(--hair); border-radius: var(--radius-btn);
+    background: var(--surface-2); color: var(--ink); font: 500 var(--fs-small)/1 var(--font-ui);
     white-space: nowrap;
   }
-  .pill-btn[aria-pressed='true'], .pill-btn[aria-checked='true'] { background: var(--primary-50); color: var(--primary); }
+  .pill-btn[aria-pressed='true'], .pill-btn[aria-checked='true'] { background: var(--primary-50); border: var(--hair-primary); color: var(--ink); }
   .check-row {
     display: flex; align-items: center; gap: var(--space-3); min-height: 44px;
     padding: var(--space-2) var(--space-3); border-radius: var(--radius-btn);
   }
-  .text-link { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+  .text-link { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--primary); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 
   /* ---- clickable cursor ---- */
   button:not(:disabled), [role='button'], [role='tab'], [role='radio'], [role='checkbox'], [role='option'], [role='menuitem'],
@@ -35,23 +35,21 @@
 
   /* ---- smooth, quiet transitions (colour only) ---- */
   .btn, .tab, .link-row, .nav-item, .pill-btn, .check-row, .menu-item, .sel-trigger, .sel-opt, .opt, .brand, .text-link {
-    transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+    transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
   }
 
   /* ---- hover: only on devices with a real hovering pointer (no sticky hover on touch) ---- */
   @media (hover: hover) and (pointer: fine) {
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-secondary:hover { background: var(--tint-hover); }
+    .btn-secondary:hover, .sel-trigger:hover, .field-input:not([aria-invalid='true']):hover, .opt-live:not(.opt-on):hover,
+    .pill-btn:not([aria-pressed='true']):not([aria-checked='true']):hover { border-color: var(--primary); }
     .btn-ghost:hover { background: var(--primary-50); }
     .tab:not([aria-selected='true']):not([aria-checked='true']):hover { background: var(--tint-hover); color: var(--ink); }
-    .tile:hover, .link-row:hover { background: var(--tint-hover); }
+    .link-row:hover { background: var(--tint-hover); }
+    .tile:hover, a.card:hover { border-color: var(--line-2); box-shadow: var(--shadow-lift); }
     .nav-item:not([aria-current='page']):not([aria-disabled='true']):hover { background: var(--tint-hover); }
-    .menu-item:hover { background: var(--primary-50); color: var(--primary); }
-    .sel-opt:not([aria-disabled='true']):hover { background: var(--primary-50); color: var(--primary); }
-    .sel-trigger:hover { background: var(--tint-hover); }
-    .pill-btn:not([aria-pressed='true']):not([aria-checked='true']):hover { background: var(--tint-hover); }
+    .menu-item:hover, .sel-opt:not([aria-selected='true']):not([aria-disabled='true']):hover { background: var(--tint-hover); }
     .check-row:hover { background: var(--tint-hover-soft); }
-    .opt-live:not(.opt-on):hover { background: var(--tint-hover); }
     .text-link:hover, a:not([class]):hover { color: var(--primary-hover); }
     summary:hover { color: var(--primary); }
   }

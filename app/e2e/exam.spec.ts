@@ -30,5 +30,7 @@ test('guest: instructions, answer, refresh-resume, submit, result', async ({ pag
   await page.getByRole('button', { name: 'Submit' }).click();
   await page.getByRole('button', { name: 'Yes, submit' }).click();
   await expect(page.getByTestId('score')).toHaveText(/-?\d+ \/ 36/);
+  await page.getByText('Not now', { exact: true }).click(); // the guest sign-in prompt
+  await page.getByRole('tab', { name: 'Answers' }).click();
   await expect(page.getByTestId('review-item').first()).toBeVisible();
 });

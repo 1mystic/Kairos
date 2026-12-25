@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import type { Blueprint, Manifest, MasteryDoc, Question } from '@kairos/core';
 import { ArrowRightIcon } from '../components/icons';
 import { Banner, Button, Card, CardGrid, Chip, LinkButton, Page, PageHeader, ProgressBar, Columns, Section, Select, Stack, Tabs } from '../components/ui';
-import { EXAMS, loadTaxonomy, primaryExamId, type ExamId, type Taxonomy } from '../practice/taxonomy';
+import { EXAMS, GATE_SUBJECT_LABELS, loadTaxonomy, primaryExamId, type ExamId, type Taxonomy } from '../practice/taxonomy';
 import { useStore, type MockDoc, type SessionDoc, type UserStore } from '../store';
 import { blueprintsForExam, loadExamBank } from './examBank';
 import { fmtMarks, sectionTitle } from '../cbt/labels';
@@ -38,7 +38,7 @@ const defaultDeps = (): MockDeps => ({
   generated: getGeneratedStore(),
 });
 
-const SUBJECT_FALLBACK: Record<string, string> = { PHY: 'Physics', CHE: 'Chemistry', MAT: 'Mathematics', BIO: 'Biology', BOT: 'Botany', ZOO: 'Zoology', DA: 'Technical (DA)', GA: 'General Aptitude', PRS: 'Probability & Statistics', LA: 'Linear Algebra', CO: 'Calculus & Optimization', PDS: 'Programming', DBW: 'Database & Warehousing', ML: 'Machine Learning', AI: 'Artificial Intelligence' };
+const SUBJECT_FALLBACK: Record<string, string> = { ...GATE_SUBJECT_LABELS, PHY: 'Physics', CHE: 'Chemistry', MAT: 'Mathematics', BIO: 'Biology', BOT: 'Botany', ZOO: 'Zoology', DA: 'Technical (DA)', GA: 'General Aptitude' };
 
 /** `/mocks/new` */
 export function NewMockScreen() {
@@ -228,7 +228,7 @@ export function NewMockView({ store, deps }: { store: UserStore; deps: MockDeps 
           <Card tone="primary">
             <div className="stack-card">
               <div className="stack-text">
-                <span className="text-caption font-semibold uppercase tracking-wide text-slate">Paper number</span>
+                <span className="text-small text-slate">Paper number</span>
                 <div className="row-between">
                   <span className="text-h1 tabular">#{code}</span>
                   <Button variant="ghost" size="sm" onClick={newSeed} disabled={gen.kind === 'working'}>New number</Button>
@@ -357,7 +357,7 @@ export function NewMockView({ store, deps }: { store: UserStore; deps: MockDeps 
               ) : (
                 <CardGrid cols="auto" gap="tight">
                   {summary.subjects.map((s) => (
-                    <div key={s.code} className="stack-label rounded-card bg-surface-3 p-s4">
+                    <div key={s.code} className="stack-label rounded-btn bg-soft p-s4">
                       <div className="row-between">
                         <h3 className="text-body font-semibold">{subjectName(s.code)}</h3>
                         <span className="text-small text-slate tabular">{s.count} questions</span>

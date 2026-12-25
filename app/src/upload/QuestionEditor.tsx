@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { QUESTION_TYPES, type Issue, type UserQuestion } from '@kairos/core';
+import { UPLOAD_QUESTION_TYPES, type Issue, type UserQuestion } from '@kairos/core';
 import { Button, CardGrid, Input, IconButton, SelectField, TextareaField, Field } from '../components/ui';
 import { CloseIcon } from '../components/icons';
 import { chapterGroups } from './taxonomy';
@@ -59,7 +59,7 @@ export function QuestionEditor({ q, issues, exam, onChange }: { q: UserQuestion;
   return (
     <div className="stack-card" aria-label="Edit question">
       <SelectField label="Type" value={q.type} onChange={(e) => onChange({ type: e.target.value as UserQuestion['type'] })}>
-        {QUESTION_TYPES.map((t) => <option key={t} value={t}>{TYPE_LABEL[t] ?? t}</option>)}
+        {UPLOAD_QUESTION_TYPES.map((t) => <option key={t} value={t}>{TYPE_LABEL[t] ?? t}</option>)}
       </SelectField>
 
       <TextareaField label="Question" value={q.stem} error={err('stem')} onChange={(e) => onChange({ stem: e.target.value })} rows={5} />

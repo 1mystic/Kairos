@@ -1,4 +1,4 @@
-/** Profile doc at users/{uid}. Schema is enforced by firestore.rules — do not deviate. */
+/** Profile doc at users/{uid}. Schema is enforced by firestore.rules, do not deviate. */
 export type ConsentStatus = 'not_required' | 'pending'; // client may never write 'granted'
 
 export interface NewProfile {

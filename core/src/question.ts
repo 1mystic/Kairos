@@ -9,7 +9,22 @@ export const QUESTION_TYPES = [
   'MATCH',
   'PARA_CHILD',
   'ASSERT_REASON',
+  // true / false: two options, one key
+  'TF',
+  // typed word or phrase, graded against a list of accepted texts
+  'FILL',
+  // arrange `options` in order; answer.keys is the correct sequence
+  'ORDER',
+  // match each of `lefts` to one of `options`; answer.keys[i] pairs with lefts[i]
+  'PAIRS',
+  // written answer: never auto-graded, the student ticks the model `points` they covered
+  'WRITE',
 ] as const;
+
+/** Types a student may upload (docs/09). The other types only come from the published bank. */
+export const UPLOAD_QUESTION_TYPES = ['SCQ', 'MSQ', 'NVQ', 'INT', 'MATCH', 'PARA_CHILD', 'ASSERT_REASON'] as const;
+/** answer.keys is a sequence (position matters), not a set. */
+export const isSequenceType = (t: string | undefined): boolean => t === 'ORDER' || t === 'PAIRS';
 export const questionTypeSchema = z.enum(QUESTION_TYPES);
 export type QuestionType = z.infer<typeof questionTypeSchema>;
 
@@ -17,6 +32,7 @@ export const answerSchema = z.union([
   z.object({ keys: z.array(z.string()).min(1) }),
   z.object({ value: z.number(), tol: z.number().min(0).optional() }),
   z.object({ range: z.tuple([z.number(), z.number()]) }),
+  z.object({ texts: z.array(z.string().min(1)).min(1) }),
 ]);
 export type Answer = z.infer<typeof answerSchema>;
 
@@ -83,6 +99,10 @@ export const baseQuestionSchema = z.object({
   passage_id: z.string().optional(),
   passage: z.string().nullable().optional(),
   options: z.array(optionSchema).optional(),
+  /** PAIRS only: the fixed left-hand items */
+  lefts: z.array(z.string().min(1)).optional(),
+  /** WRITE only: model points a good answer covers */
+  points: z.array(z.string().min(1)).optional(),
   answer: answerSchema.nullable().optional(),
   solution: z.string().nullable().optional(),
   solution_source: z.enum(['official', 'in_house', 'llm_verified', 'user']).nullable().optional(),
@@ -137,9 +157,22 @@ export const baseQuestionSchema = z.object({
 export const questionSchema = baseQuestionSchema.superRefine((q, ctx) => {
   checkImages(q, ctx);
   const a = q.answer;
-  if (!a) return;
   const issue = (message: string) => ctx.addIssue({ code: 'custom', message, path: ['answer'] });
-  if (q.type === 'SCQ' || q.type === 'MSQ' || q.type === 'ASSERT_REASON') {
+  if (q.type === 'WRITE' && a) return issue('WRITE has no answer key (use points)');
+  if (q.type === 'PAIRS' && !q.lefts?.length) return issue('PAIRS needs lefts');
+  if (!a) return;
+  if (q.type === 'FILL') {
+    if (!('texts' in a)) issue('FILL needs a {texts} answer');
+  } else if ('texts' in a) {
+    issue(`${q.type} cannot have a {texts} answer`);
+  } else if (isSequenceType(q.type)) {
+    if (!('keys' in a)) return issue(`${q.type} needs a {keys} answer`);
+    const opts = (q.options ?? []).map((o) => o.key);
+    const slots = q.type === 'PAIRS' ? q.lefts!.length : opts.length;
+    if (a.keys.length !== slots) issue(`${q.type} needs ${slots} keys, one per place`);
+    if (new Set(a.keys).size !== a.keys.length) issue(`${q.type} keys must be unique`);
+    for (const k of a.keys) if (!opts.includes(k)) issue(`answer key ${k} not in options`);
+  } else if (q.type === 'SCQ' || q.type === 'MSQ' || q.type === 'ASSERT_REASON' || q.type === 'TF') {
     if (!('keys' in a)) return issue(`${q.type} needs a {keys} answer`);
     if (q.type !== 'MSQ' && a.keys.length !== 1) issue(`${q.type} needs exactly 1 key`);
     const optionKeys = new Set((q.options ?? []).map((o) => o.key));
@@ -154,9 +187,9 @@ export const questionSchema = baseQuestionSchema.superRefine((q, ctx) => {
 export type Question = z.infer<typeof questionSchema>;
 
 export const publicQuestionSchema = baseQuestionSchema
-  .omit({ answer: true, solution: true, solution_source: true })
+  .omit({ answer: true, solution: true, solution_source: true, points: true })
   .superRefine(checkImages);
-export type PublicQuestion = Omit<Question, 'answer' | 'solution' | 'solution_source'>;
+export type PublicQuestion = Omit<Question, 'answer' | 'solution' | 'solution_source' | 'points'>;
 
 export function parseQuestion(json: unknown): Question {
   return questionSchema.parse(json);
@@ -168,8 +201,9 @@ export function stripAnswer(q: Question | PublicQuestion): PublicQuestion {
   delete rest.answer;
   delete rest.solution;
   delete rest.solution_source;
+  delete rest.points;
   return rest as PublicQuestion;
 }
 
-/** A student's response: chosen option keys, or a numeric entry (string from keypad or number). */
+/** A student's response: chosen option keys (in place order for ORDER / PAIRS, '' = empty place), or a typed entry (number or text). */
 export type Response = { keys: string[] } | { value: number | string };

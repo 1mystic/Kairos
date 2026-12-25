@@ -65,9 +65,9 @@ describe('onboarding step 1: choose your exams', () => {
   it('groups the cards, uses checkbox semantics, needs at least one, and shows a block per picked exam', async () => {
     render(<Harness><OnboardingPage taxonomy={TAX} today={TODAY} onDone={() => {}} /></Harness>);
     await screen.findByText(/Set up your plan/);
-    expect(screen.getByRole('group', { name: 'Entrance exams' })).toBeInTheDocument();
-    const interview = screen.getByRole('group', { name: 'Interview prep' });
-    expect(within(interview).getAllByRole('checkbox').map((c) => c.getAttribute('type'))).toEqual(['checkbox', 'checkbox', 'checkbox']);
+    expect(screen.getByRole('group', { name: 'Exams' })).toBeInTheDocument();
+    const interview = screen.getByRole('group', { name: 'Interviews and skills' });
+    expect(within(interview).getAllByRole('checkbox').map((c) => c.getAttribute('type'))).toEqual(Array(7).fill('checkbox'));
     expect(within(interview).getByRole('checkbox', { name: /DSA Interview/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
     await userEvent.click(screen.getByRole('checkbox', { name: /DSA Interview/ }));

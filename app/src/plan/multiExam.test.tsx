@@ -60,14 +60,14 @@ describe('plans follow the active exam', () => {
       activeExam: 'JEE_MAIN', exam: 'JEE_MAIN.0', examDate: '2027-02-16',
     });
     const a = render(page(db));
-    expect(await screen.findByRole('heading', { name: 'Today' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /days? to / })).toBeInTheDocument();
     const jeePlan = (await store.getPlan(`JEE_MAIN~${TODAY}`)) as unknown as StoredPlan;
     expect(jeePlan.tasks.length).toBeGreaterThan(0);
     expect(await store.getPlan(`GATE_DA~${TODAY}`)).toBeNull();
     a.unmount();
     await store.saveProfile({ activeExam: 'GATE_DA', exam: 'GATE_DA.0', examDate: '2027-02-06' });
     render(page(db));
-    expect(await screen.findByRole('heading', { name: 'Today' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /days? to / })).toBeInTheDocument();
     expect(await store.getPlan(`GATE_DA~${TODAY}`)).not.toBeNull();
     expect(((await store.getPlan(`JEE_MAIN~${TODAY}`)) as unknown as StoredPlan).tasks).toEqual(jeePlan.tasks);
     const pace = (await store.getState('pace')) as { byExam: Record<string, unknown> };
@@ -78,7 +78,7 @@ describe('plans follow the active exam', () => {
     const store = await seed(db, { exam: 'JEE_MAIN.0', examDate: '2027-02-16' });
     await store.putPlan('2026-11-07', { date: '2026-11-07', tasks: [{ id: 'x', kind: 'practice', chapter: 'PHY.LOM', topic: 'PHY.LOM', items: 5, est_min: 10, status: 'done' }] } as never);
     render(page(db));
-    expect(await screen.findByRole('heading', { name: 'Today' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /days? to / })).toBeInTheDocument();
     expect(await store.getPlan(`JEE_MAIN~${TODAY}`)).not.toBeNull();
     expect(await store.getPlan(TODAY)).toBeNull();
   });
@@ -96,7 +96,7 @@ describe('plans follow the active exam', () => {
     render(page(db));
     expect(await screen.findByRole('heading', { name: /Steady practice for DSA Interview/ })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Start today's session/ })).toHaveAttribute('href', '/practice/today');
-    await waitFor(() => expect(screen.queryByRole('heading', { name: 'Today' })).toBeNull());
+    await waitFor(() => expect(screen.queryByRole('heading', { name: /days? to / })).toBeNull());
     expect(await store.getPlan(`DSA_INTERVIEW~${TODAY}`)).toBeNull();
     expect(await store.getState('pace')).toBeNull();
   });

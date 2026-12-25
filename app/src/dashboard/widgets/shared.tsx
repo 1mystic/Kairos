@@ -17,7 +17,7 @@ export interface WidgetCtx {
 }
 export interface WidgetProps { size: Size; options: Record<string, OptionValue>; ctx: WidgetCtx }
 
-/** Up arrow + indigo for gains, down arrow + saffron tint for drops, always with words. */
+/** Up arrow + green for gains, down arrow + ochre tint for drops, always with words. */
 export function DeltaChip({ delta, range }: { delta: Delta | null; range: Range }) {
   if (!delta) return null;
   const tone = delta.dir === 'down' ? 'bad' : delta.dir === 'up' ? 'good' : 'neutral';
@@ -39,7 +39,7 @@ export function InfoNote({ label, children }: { label: string; children: ReactNo
       <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)} className="text-link row-inline min-h-11 w-fit text-small">
         <InfoIcon2 size={18} />{label}
       </button>
-      {open && <div id={id} role="note" className="rounded-btn bg-surface p-s4 text-small text-slate">{children}</div>}
+      {open && <div id={id} role="note" className="rounded-btn bg-soft p-s4 text-small text-slate">{children}</div>}
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { friendlyAuthError } from '../auth/errors';
 import { Banner, LogoMark, IconButton } from '../components/ui';
 import { ThemeToggle } from '../components/ThemeToggle';
 import {
-  BookmarkIcon, CalendarIcon, ChartIcon, CodeIcon, HomeIcon, LogOutIcon, MockIcon, PlanIcon, PracticeIcon, SettingsIcon, UploadIcon, UserIcon, PanelCloseIcon, PanelOpenIcon } from '../components/icons';
+  BookmarkIcon, CalendarIcon, ChartIcon, CodeIcon, HomeIcon, LogOutIcon, MockIcon, NotesIcon, PlanIcon, ReviewIcon, PracticeIcon, SettingsIcon, UploadIcon, UserIcon, PanelCloseIcon, PanelOpenIcon } from '../components/icons';
 import { ExamSwitcher } from '../exams/ExamSwitcher';
 import { useActiveExam } from '../exams/useActiveExam';
 import { useGuest } from '../store/StoreProvider';
@@ -26,11 +26,13 @@ const NAV_GROUPS: Array<{ id: NavGroup; label: string | null }> = [
 export const NAV: NavEntry[] = [
   { to: '/', label: 'Home', icon: HomeIcon, tab: true, group: 'home' },
   { to: '/practice', label: 'Practice', icon: PracticeIcon, tab: true, group: 'study' },
+  { to: '/review', label: 'Review', icon: ReviewIcon, group: 'study' },
   { to: '/mocks', label: 'Mocks', icon: MockIcon, tab: true, also: ['/exam'], group: 'study' },
   { to: '/dsa', label: 'DSA', icon: CodeIcon, group: 'study' },
   { to: '/plan', label: 'Plan', icon: PlanIcon, group: 'progress' },
   { to: '/roadmap', label: 'Roadmap', icon: CalendarIcon, group: 'progress' },
   { to: '/analysis', label: 'Analysis', icon: ChartIcon, group: 'progress' },
+  { to: '/notes', label: 'Notes', icon: NotesIcon, group: 'library' },
   { to: '/saved', label: 'Saved answers', icon: BookmarkIcon, group: 'library' },
   { to: '/upload', label: 'My questions', icon: UploadIcon, group: 'library' },
   { to: '/settings', label: 'Settings', icon: SettingsIcon, tab: true, group: 'library', side: false },

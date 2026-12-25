@@ -3907,6 +3907,4244 @@
      "topics": []
     }
    ]
+  },
+  {
+   "id": "BHT",
+   "name": "Computer Science & IT",
+   "chapters": [
+    {
+     "id": "BHT.DBMS",
+     "name": "DBMS",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "BHEL_IT": true
+     },
+     "topics": [
+      {
+       "id": "BHT.DBMS.T01",
+       "name": "Basics and architecture"
+      },
+      {
+       "id": "BHT.DBMS.T02",
+       "name": "ER model"
+      },
+      {
+       "id": "BHT.DBMS.T03",
+       "name": "Keys"
+      },
+      {
+       "id": "BHT.DBMS.T04",
+       "name": "Relational algebra and calculus"
+      },
+      {
+       "id": "BHT.DBMS.T05",
+       "name": "SQL rules that get tested"
+      },
+      {
+       "id": "BHT.DBMS.T06",
+       "name": "Functional dependencies"
+      },
+      {
+       "id": "BHT.DBMS.T07",
+       "name": "Normal forms and decomposition"
+      },
+      {
+       "id": "BHT.DBMS.T08",
+       "name": "Transactions and schedules"
+      },
+      {
+       "id": "BHT.DBMS.T09",
+       "name": "Concurrency control and recovery"
+      },
+      {
+       "id": "BHT.DBMS.T10",
+       "name": "Indexing and file organisation"
+      },
+      {
+       "id": "BHT.DBMS.T11",
+       "name": "NoSQL and modern"
+      }
+     ]
+    },
+    {
+     "id": "BHT.OS",
+     "name": "Operating Systems",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "BHEL_IT": true
+     },
+     "topics": [
+      {
+       "id": "BHT.OS.T01",
+       "name": "Basics"
+      },
+      {
+       "id": "BHT.OS.T02",
+       "name": "Processes and threads"
+      },
+      {
+       "id": "BHT.OS.T03",
+       "name": "CPU scheduling"
+      },
+      {
+       "id": "BHT.OS.T04",
+       "name": "Synchronisation"
+      },
+      {
+       "id": "BHT.OS.T05",
+       "name": "Deadlock"
+      },
+      {
+       "id": "BHT.OS.T06",
+       "name": "Memory management"
+      },
+      {
+       "id": "BHT.OS.T07",
+       "name": "Virtual memory"
+      },
+      {
+       "id": "BHT.OS.T08",
+       "name": "Files, disk, I/O"
+      }
+     ]
+    },
+    {
+     "id": "BHT.CN",
+     "name": "Computer Networks",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "BHEL_IT": true
+     },
+     "topics": [
+      {
+       "id": "BHT.CN.T01",
+       "name": "Basics and devices"
+      },
+      {
+       "id": "BHT.CN.T02",
+       "name": "Physical layer"
+      },
+      {
+       "id": "BHT.CN.T03",
+       "name": "Data link layer"
+      },
+      {
+       "id": "BHT.CN.T04",
+       "name": "MAC protocols"
+      },
+      {
+       "id": "BHT.CN.T05",
+       "name": "Network layer: IPv4 and addressing"
+      },
+      {
+       "id": "BHT.CN.T06",
+       "name": "Network layer: routing and helpers"
+      },
+      {
+       "id": "BHT.CN.T07",
+       "name": "Transport layer"
+      },
+      {
+       "id": "BHT.CN.T08",
+       "name": "Application layer"
+      },
+      {
+       "id": "BHT.CN.T09",
+       "name": "Network security"
+      }
+     ]
+    },
+    {
+     "id": "BHT.DSA",
+     "name": "Data Structures and Algorithms",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "BHEL_IT": true
+     },
+     "topics": [
+      {
+       "id": "BHT.DSA.T01",
+       "name": "Complexity"
+      },
+      {
+       "id": "BHT.DSA.T02",
+       "name": "Arrays, strings, linked lists"
+      },
+      {
+       "id": "BHT.DSA.T03",
+       "name": "Stacks and queues"
+      },
+      {
+       "id": "BHT.DSA.T04",
+       "name": "Binary trees"
+      },
+      {
+       "id": "BHT.DSA.T05",
+       "name": "BST, AVL, heaps"
+      },
+      {
+       "id": "BHT.DSA.T06",
+       "name": "Hashing"
+      },
+      {
+       "id": "BHT.DSA.T07",
+       "name": "Graphs"
+      },
+      {
+       "id": "BHT.DSA.T08",
+       "name": "Algorithm design"
+      }
+     ]
+    },
+    {
+     "id": "BHT.PROG",
+     "name": "Programming: C, C++, Java, OOP",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "BHEL_IT": true
+     },
+     "topics": [
+      {
+       "id": "BHT.PROG.T01",
+       "name": "C data types and operators"
+      },
+      {
+       "id": "BHT.PROG.T02",
+       "name": "Sequence points and undefined behaviour"
+      },
+      {
+       "id": "BHT.PROG.T03",
+       "name": "Storage classes and program memory"
+      },
+      {
+       "id": "BHT.PROG.T04",
+       "name": "Pointers, arrays and strings"
+      },
+      {
+       "id": "BHT.PROG.T05",
+       "name": "Structs, unions, memory, macros, recursion"
+      },
+      {
+       "id": "BHT.PROG.T06",
+       "name": "C++ classes and constructors"
+      },
+      {
+       "id": "BHT.PROG.T07",
+       "name": "C++ polymorphism, references, templates, STL"
+      },
+      {
+       "id": "BHT.PROG.T08",
+       "name": "Java platform and OOP"
+      },
+      {
+       "id": "BHT.PROG.T09",
+       "name": "Java strings, exceptions, GC, threads, collections"
+      },
+      {
+       "id": "BHT.PROG.T10",
+       "name": "Python basics"
+      }
+     ]
+    },
+    {
+     "id": "BHT.COA",
+     "name": "Digital Logic and COA",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "BHEL_IT": true
+     },
+     "topics": [
+      {
+       "id": "BHT.COA.T01",
+       "name": "Number systems and complements"
+      },
+      {
+       "id": "BHT.COA.T02",
+       "name": "Signed numbers and IEEE 754"
+      },
+      {
+       "id": "BHT.COA.T03",
+       "name": "Boolean algebra and minimisation"
+      },
+      {
+       "id": "BHT.COA.T04",
+       "name": "Combinational circuits"
+      },
+      {
+       "id": "BHT.COA.T05",
+       "name": "Latches and flip-flops"
+      },
+      {
+       "id": "BHT.COA.T06",
+       "name": "Counters and registers"
+      },
+      {
+       "id": "BHT.COA.T07",
+       "name": "Instruction set and addressing modes"
+      },
+      {
+       "id": "BHT.COA.T08",
+       "name": "ALU, control unit, pipelining"
+      },
+      {
+       "id": "BHT.COA.T09",
+       "name": "Memory and cache"
+      },
+      {
+       "id": "BHT.COA.T10",
+       "name": "I/O, interrupts, DMA, Amdahl"
+      }
+     ]
+    },
+    {
+     "id": "BHT.TOC",
+     "name": "TOC and Compiler Design",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "BHEL_IT": true
+     },
+     "topics": [
+      {
+       "id": "BHT.TOC.T01",
+       "name": "Languages and finite automata"
+      },
+      {
+       "id": "BHT.TOC.T02",
+       "name": "Regular expressions"
+      },
+      {
+       "id": "BHT.TOC.T03",
+       "name": "Pumping lemma and closure"
+      },
+      {
+       "id": "BHT.TOC.T04",
+       "name": "Chomsky hierarchy"
+      },
+      {
+       "id": "BHT.TOC.T05",
+       "name": "Context-free grammars"
+      },
+      {
+       "id": "BHT.TOC.T06",
+       "name": "Pushdown automata and Turing machines"
+      },
+      {
+       "id": "BHT.TOC.T07",
+       "name": "Decidability"
+      },
+      {
+       "id": "BHT.TOC.T08",
+       "name": "Compiler phases and lexical analysis"
+      },
+      {
+       "id": "BHT.TOC.T09",
+       "name": "Parsing"
+      },
+      {
+       "id": "BHT.TOC.T10",
+       "name": "SDT, intermediate code, optimisation, back end"
+      }
+     ]
+    },
+    {
+     "id": "BHT.SE",
+     "name": "Software Engineering",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "BHEL_IT": true
+     },
+     "topics": [
+      {
+       "id": "BHT.SE.T01",
+       "name": "SDLC and process models"
+      },
+      {
+       "id": "BHT.SE.T02",
+       "name": "Agile, XP, Kanban, DevOps"
+      },
+      {
+       "id": "BHT.SE.T03",
+       "name": "Requirements"
+      },
+      {
+       "id": "BHT.SE.T04",
+       "name": "Design: coupling, cohesion, modularity"
+      },
+      {
+       "id": "BHT.SE.T05",
+       "name": "UML, DFD and ER"
+      },
+      {
+       "id": "BHT.SE.T06",
+       "name": "Estimation and complexity"
+      },
+      {
+       "id": "BHT.SE.T07",
+       "name": "Testing: levels and integration"
+      },
+      {
+       "id": "BHT.SE.T08",
+       "name": "Testing: black-box, white-box, verification"
+      },
+      {
+       "id": "BHT.SE.T09",
+       "name": "Maintenance and quality"
+      },
+      {
+       "id": "BHT.SE.T10",
+       "name": "Reliability, configuration, risk"
+      }
+     ]
+    },
+    {
+     "id": "BHT.DM",
+     "name": "Discrete Maths and Probability",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "BHEL_IT": true
+     },
+     "topics": [
+      {
+       "id": "BHT.DM.T01",
+       "name": "Sets and relations"
+      },
+      {
+       "id": "BHT.DM.T02",
+       "name": "Posets, lattices, Hasse diagrams"
+      },
+      {
+       "id": "BHT.DM.T03",
+       "name": "Functions"
+      },
+      {
+       "id": "BHT.DM.T04",
+       "name": "Logic and proof techniques"
+      },
+      {
+       "id": "BHT.DM.T05",
+       "name": "Combinatorics"
+      },
+      {
+       "id": "BHT.DM.T06",
+       "name": "Recurrences and generating functions"
+      },
+      {
+       "id": "BHT.DM.T07",
+       "name": "Graph theory"
+      },
+      {
+       "id": "BHT.DM.T08",
+       "name": "Group theory basics"
+      },
+      {
+       "id": "BHT.DM.T09",
+       "name": "Probability"
+      },
+      {
+       "id": "BHT.DM.T10",
+       "name": "Linear algebra basics"
+      }
+     ]
+    },
+    {
+     "id": "BHT.WEB",
+     "name": "Web, Cloud, Security, Emerging tech",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "BHEL_IT": true
+     },
+     "topics": [
+      {
+       "id": "BHT.WEB.T01",
+       "name": "HTML5 and CSS"
+      },
+      {
+       "id": "BHT.WEB.T02",
+       "name": "JavaScript core"
+      },
+      {
+       "id": "BHT.WEB.T03",
+       "name": "DOM, events, promises"
+      },
+      {
+       "id": "BHT.WEB.T04",
+       "name": "HTTP, REST, data formats"
+      },
+      {
+       "id": "BHT.WEB.T05",
+       "name": "Client/server side, PHP, servlets"
+      },
+      {
+       "id": "BHT.WEB.T06",
+       "name": "Cloud computing"
+      },
+      {
+       "id": "BHT.WEB.T07",
+       "name": "Security basics and attacks"
+      },
+      {
+       "id": "BHT.WEB.T08",
+       "name": "Cryptography"
+      },
+      {
+       "id": "BHT.WEB.T09",
+       "name": "PKI, TLS, network security, law"
+      },
+      {
+       "id": "BHT.WEB.T10",
+       "name": "Emerging technologies"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BHA",
+   "name": "Reasoning, English & GK",
+   "chapters": [
+    {
+     "id": "BHA.REASON",
+     "name": "Reasoning (50 marks)",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "BHEL_IT": true
+     },
+     "topics": [
+      {
+       "id": "BHA.REASON.T01",
+       "name": "Number and letter series"
+      },
+      {
+       "id": "BHA.REASON.T02",
+       "name": "Analogy, classification, coding-decoding"
+      },
+      {
+       "id": "BHA.REASON.T03",
+       "name": "Blood relations and direction sense"
+      },
+      {
+       "id": "BHA.REASON.T04",
+       "name": "Seating, puzzles, ranking"
+      },
+      {
+       "id": "BHA.REASON.T05",
+       "name": "Syllogism"
+      },
+      {
+       "id": "BHA.REASON.T06",
+       "name": "Statements, inequalities, input-output, data sufficiency"
+      },
+      {
+       "id": "BHA.REASON.T07",
+       "name": "Calendar and clocks"
+      },
+      {
+       "id": "BHA.REASON.T08",
+       "name": "Non-verbal reasoning"
+      },
+      {
+       "id": "BHA.REASON.T09",
+       "name": "Approach and time strategy"
+      }
+     ]
+    },
+    {
+     "id": "BHA.ENG",
+     "name": "General English (50 marks)",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "BHEL_IT": true
+     },
+     "topics": [
+      {
+       "id": "BHA.ENG.T01",
+       "name": "Parts of speech and clauses"
+      },
+      {
+       "id": "BHA.ENG.T02",
+       "name": "Subject-verb agreement"
+      },
+      {
+       "id": "BHA.ENG.T03",
+       "name": "Tenses and articles"
+      },
+      {
+       "id": "BHA.ENG.T04",
+       "name": "Prepositions and modals"
+      },
+      {
+       "id": "BHA.ENG.T05",
+       "name": "Conditionals, voice and narration"
+      },
+      {
+       "id": "BHA.ENG.T06",
+       "name": "Degrees of comparison and error spotting"
+      },
+      {
+       "id": "BHA.ENG.T07",
+       "name": "Sentence improvement and fill-in strategy"
+      },
+      {
+       "id": "BHA.ENG.T08",
+       "name": "Para jumbles, cloze and reading comprehension"
+      },
+      {
+       "id": "BHA.ENG.T09",
+       "name": "Vocabulary: synonyms, antonyms and one-word substitutions"
+      },
+      {
+       "id": "BHA.ENG.T10",
+       "name": "Idioms, confusables and spelling"
+      }
+     ]
+    },
+    {
+     "id": "BHA.GK",
+     "name": "General Knowledge (20 marks)",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "BHEL_IT": true
+     },
+     "topics": [
+      {
+       "id": "BHA.GK.T01",
+       "name": "BHEL and PSU categories"
+      },
+      {
+       "id": "BHA.GK.T02",
+       "name": "Constitution and fundamental rights"
+      },
+      {
+       "id": "BHA.GK.T03",
+       "name": "Polity"
+      },
+      {
+       "id": "BHA.GK.T04",
+       "name": "Economy and RBI"
+      },
+      {
+       "id": "BHA.GK.T05",
+       "name": "Science and technology"
+      },
+      {
+       "id": "BHA.GK.T06",
+       "name": "Geography"
+      },
+      {
+       "id": "BHA.GK.T07",
+       "name": "History and important days"
+      },
+      {
+       "id": "BHA.GK.T08",
+       "name": "Sports, awards, books and authors"
+      },
+      {
+       "id": "BHA.GK.T09",
+       "name": "International organisations and firsts in India"
+      },
+      {
+       "id": "BHA.GK.T10",
+       "name": "Current affairs: last 6 months"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MPG",
+   "name": "General Studies (Paper I)",
+   "chapters": [
+    {
+     "id": "MPG.ANCIENT",
+     "name": "Ancient and Medieval India",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_PRE": true
+     },
+     "topics": [
+      {
+       "id": "MPG.ANCIENT.T01",
+       "name": "Prehistory and Indus Valley"
+      },
+      {
+       "id": "MPG.ANCIENT.T02",
+       "name": "Vedic age"
+      },
+      {
+       "id": "MPG.ANCIENT.T03",
+       "name": "Indian knowledge traditions and texts"
+      },
+      {
+       "id": "MPG.ANCIENT.T04",
+       "name": "Jainism, Buddhism and Mahajanapadas"
+      },
+      {
+       "id": "MPG.ANCIENT.T05",
+       "name": "Mauryas, post-Mauryas and Sangam age"
+      },
+      {
+       "id": "MPG.ANCIENT.T06",
+       "name": "Guptas, Harsha and the early medieval order"
+      },
+      {
+       "id": "MPG.ANCIENT.T07",
+       "name": "Delhi Sultanate"
+      },
+      {
+       "id": "MPG.ANCIENT.T08",
+       "name": "Regional kingdoms and Bhakti–Sufi"
+      },
+      {
+       "id": "MPG.ANCIENT.T09",
+       "name": "Mughals"
+      },
+      {
+       "id": "MPG.ANCIENT.T10",
+       "name": "Marathas"
+      }
+     ]
+    },
+    {
+     "id": "MPG.MODERN",
+     "name": "Modern India and Freedom Struggle",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_PRE": true
+     },
+     "topics": [
+      {
+       "id": "MPG.MODERN.T01",
+       "name": "European arrival and Carnatic Wars"
+      },
+      {
+       "id": "MPG.MODERN.T02",
+       "name": "Conquest: Bengal, Mysore, Marathas, Sikhs"
+      },
+      {
+       "id": "MPG.MODERN.T03",
+       "name": "Annexation policies"
+      },
+      {
+       "id": "MPG.MODERN.T04",
+       "name": "Governor-Generals and Viceroys"
+      },
+      {
+       "id": "MPG.MODERN.T05",
+       "name": "Economic impact and drain of wealth"
+      },
+      {
+       "id": "MPG.MODERN.T06",
+       "name": "Revolt of 1857"
+      },
+      {
+       "id": "MPG.MODERN.T07",
+       "name": "Socio-religious reform movements"
+      },
+      {
+       "id": "MPG.MODERN.T08",
+       "name": "Early nationalism: INC, Bengal partition, League"
+      },
+      {
+       "id": "MPG.MODERN.T09",
+       "name": "Gandhian movements and revolutionaries 1917–34"
+      },
+      {
+       "id": "MPG.MODERN.T10",
+       "name": "Road to independence and integration of states"
+      }
+     ]
+    },
+    {
+     "id": "MPG.MPHIST",
+     "name": "MP History, Culture and Literature",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_PRE": true
+     },
+     "topics": [
+      {
+       "id": "MPG.MPHIST.T01",
+       "name": "Prehistoric MP"
+      },
+      {
+       "id": "MPG.MPHIST.T02",
+       "name": "Ancient MP: Mahajanapadas to Shungas"
+      },
+      {
+       "id": "MPG.MPHIST.T03",
+       "name": "Guptas, Hunas and Pratiharas in MP"
+      },
+      {
+       "id": "MPG.MPHIST.T04",
+       "name": "Parmars, Kalachuris, Chandelas, Kachchhapaghatas"
+      },
+      {
+       "id": "MPG.MPHIST.T05",
+       "name": "Tomars, Malwa Sultanate, Gonds, Mughals"
+      },
+      {
+       "id": "MPG.MPHIST.T06",
+       "name": "Bundelas, Marathas, Bhopal Begums"
+      },
+      {
+       "id": "MPG.MPHIST.T07",
+       "name": "1857 and freedom movement in MP"
+      },
+      {
+       "id": "MPG.MPHIST.T08",
+       "name": "Formation of Madhya Pradesh"
+      },
+      {
+       "id": "MPG.MPHIST.T09",
+       "name": "Art, architecture, heritage, tourism"
+      },
+      {
+       "id": "MPG.MPHIST.T10",
+       "name": "Music, dance, folk theatre, fairs"
+      }
+     ]
+    },
+    {
+     "id": "MPG.INDGEO",
+     "name": "Geography of India",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_PRE": true
+     },
+     "topics": [
+      {
+       "id": "MPG.INDGEO.T01",
+       "name": "Location and extent"
+      },
+      {
+       "id": "MPG.INDGEO.T02",
+       "name": "Himalaya: ranges, peaks, passes"
+      },
+      {
+       "id": "MPG.INDGEO.T03",
+       "name": "Plains, plateau, coasts, islands"
+      },
+      {
+       "id": "MPG.INDGEO.T04",
+       "name": "Drainage system"
+      },
+      {
+       "id": "MPG.INDGEO.T05",
+       "name": "Climate and monsoon"
+      },
+      {
+       "id": "MPG.INDGEO.T06",
+       "name": "Soils and natural vegetation"
+      },
+      {
+       "id": "MPG.INDGEO.T07",
+       "name": "Minerals and energy"
+      },
+      {
+       "id": "MPG.INDGEO.T08",
+       "name": "Agriculture"
+      },
+      {
+       "id": "MPG.INDGEO.T09",
+       "name": "Natural hazards and population"
+      },
+      {
+       "id": "MPG.INDGEO.T10",
+       "name": "World physical basics"
+      }
+     ]
+    },
+    {
+     "id": "MPG.MPGEO",
+     "name": "Geography of MP",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_PRE": true
+     },
+     "topics": [
+      {
+       "id": "MPG.MPGEO.T01",
+       "name": "Location, extent and borders"
+      },
+      {
+       "id": "MPG.MPGEO.T02",
+       "name": "Physiographic regions and hills"
+      },
+      {
+       "id": "MPG.MPGEO.T03",
+       "name": "Rivers"
+      },
+      {
+       "id": "MPG.MPGEO.T04",
+       "name": "Dams, irrigation and river links"
+      },
+      {
+       "id": "MPG.MPGEO.T05",
+       "name": "Climate, soils and crops"
+      },
+      {
+       "id": "MPG.MPGEO.T06",
+       "name": "Forests and wildlife"
+      },
+      {
+       "id": "MPG.MPGEO.T07",
+       "name": "National parks and tiger reserves"
+      },
+      {
+       "id": "MPG.MPGEO.T08",
+       "name": "Minerals and energy"
+      },
+      {
+       "id": "MPG.MPGEO.T09",
+       "name": "Industries and industrial areas"
+      },
+      {
+       "id": "MPG.MPGEO.T10",
+       "name": "Population, urbanisation and administration"
+      }
+     ]
+    },
+    {
+     "id": "MPG.POLITY",
+     "name": "Constitution and Polity",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_PRE": true
+     },
+     "topics": [
+      {
+       "id": "MPG.POLITY.T01",
+       "name": "Constituent Assembly and sources"
+      },
+      {
+       "id": "MPG.POLITY.T02",
+       "name": "Preamble, Parts, Schedules, citizenship"
+      },
+      {
+       "id": "MPG.POLITY.T03",
+       "name": "Fundamental Rights (Arts 12–35)"
+      },
+      {
+       "id": "MPG.POLITY.T04",
+       "name": "DPSP and Fundamental Duties"
+      },
+      {
+       "id": "MPG.POLITY.T05",
+       "name": "Union executive"
+      },
+      {
+       "id": "MPG.POLITY.T06",
+       "name": "Parliament"
+      },
+      {
+       "id": "MPG.POLITY.T07",
+       "name": "Judiciary"
+      },
+      {
+       "id": "MPG.POLITY.T08",
+       "name": "Federalism and emergency provisions"
+      },
+      {
+       "id": "MPG.POLITY.T09",
+       "name": "Constitutional and statutory bodies; State government"
+      },
+      {
+       "id": "MPG.POLITY.T10",
+       "name": "MP local self-government and good governance"
+      }
+     ]
+    },
+    {
+     "id": "MPG.ECONOMY",
+     "name": "Economy of India and MP",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_PRE": true
+     },
+     "topics": [
+      {
+       "id": "MPG.ECONOMY.T01",
+       "name": "National income concepts"
+      },
+      {
+       "id": "MPG.ECONOMY.T02",
+       "name": "Planning to NITI Aayog"
+      },
+      {
+       "id": "MPG.ECONOMY.T03",
+       "name": "Poverty, unemployment, HDI, SDGs"
+      },
+      {
+       "id": "MPG.ECONOMY.T04",
+       "name": "Agriculture"
+      },
+      {
+       "id": "MPG.ECONOMY.T05",
+       "name": "Industry, MSME, Make in India, IPR"
+      },
+      {
+       "id": "MPG.ECONOMY.T06",
+       "name": "Banking, RBI, financial institutions"
+      },
+      {
+       "id": "MPG.ECONOMY.T07",
+       "name": "Fiscal policy, budget, GST"
+      },
+      {
+       "id": "MPG.ECONOMY.T08",
+       "name": "Inflation"
+      },
+      {
+       "id": "MPG.ECONOMY.T09",
+       "name": "External sector"
+      },
+      {
+       "id": "MPG.ECONOMY.T10",
+       "name": "Madhya Pradesh economy"
+      }
+     ]
+    },
+    {
+     "id": "MPG.SCIENCE",
+     "name": "Science, Environment and Health",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_PRE": true
+     },
+     "topics": [
+      {
+       "id": "MPG.SCIENCE.T01",
+       "name": "Physics: units, motion, light, sound, electricity"
+      },
+      {
+       "id": "MPG.SCIENCE.T02",
+       "name": "Chemistry: acids, bases, compounds, metals, alloys"
+      },
+      {
+       "id": "MPG.SCIENCE.T03",
+       "name": "Biology: cell and human systems"
+      },
+      {
+       "id": "MPG.SCIENCE.T04",
+       "name": "Nutrition, vitamins and hormones"
+      },
+      {
+       "id": "MPG.SCIENCE.T05",
+       "name": "Genetic and communicable diseases"
+      },
+      {
+       "id": "MPG.SCIENCE.T06",
+       "name": "National health programmes"
+      },
+      {
+       "id": "MPG.SCIENCE.T07",
+       "name": "Scientific institutions and space technology"
+      },
+      {
+       "id": "MPG.SCIENCE.T08",
+       "name": "Ecology, biodiversity and conservation"
+      },
+      {
+       "id": "MPG.SCIENCE.T09",
+       "name": "Pollution and climate change"
+      },
+      {
+       "id": "MPG.SCIENCE.T10",
+       "name": "Sustainable development and disaster management"
+      }
+     ]
+    },
+    {
+     "id": "MPG.CURRENT",
+     "name": "Schemes and Current Affairs Base",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_PRE": true
+     },
+     "topics": [
+      {
+       "id": "MPG.CURRENT.T01",
+       "name": "How MPPSC asks current affairs"
+      },
+      {
+       "id": "MPG.CURRENT.T02",
+       "name": "Central schemes: inclusion, health, housing, sanitation"
+      },
+      {
+       "id": "MPG.CURRENT.T03",
+       "name": "Central schemes: enterprise, skills, farmers; landmark laws"
+      },
+      {
+       "id": "MPG.CURRENT.T04",
+       "name": "Madhya Pradesh: schemes and state facts"
+      },
+      {
+       "id": "MPG.CURRENT.T05",
+       "name": "UN system and global institutions"
+      },
+      {
+       "id": "MPG.CURRENT.T06",
+       "name": "Groupings: G20, BRICS, SCO, QUAD"
+      },
+      {
+       "id": "MPG.CURRENT.T07",
+       "name": "Awards and honours"
+      },
+      {
+       "id": "MPG.CURRENT.T08",
+       "name": "Sports bodies, events and trophies"
+      },
+      {
+       "id": "MPG.CURRENT.T09",
+       "name": "Reports, indices and who publishes them"
+      },
+      {
+       "id": "MPG.CURRENT.T10",
+       "name": "Six-week method for the Jan 2027 prelims"
+      }
+     ]
+    },
+    {
+     "id": "MPG.ICT",
+     "name": "Information and Communication Technology",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_PRE": true
+     },
+     "topics": [
+      {
+       "id": "MPG.ICT.T01",
+       "name": "Generations and electronics"
+      },
+      {
+       "id": "MPG.ICT.T02",
+       "name": "CPU and memory"
+      },
+      {
+       "id": "MPG.ICT.T03",
+       "name": "Storage units, input and output"
+      },
+      {
+       "id": "MPG.ICT.T04",
+       "name": "Software and operating systems"
+      },
+      {
+       "id": "MPG.ICT.T05",
+       "name": "Number systems and MS Office"
+      },
+      {
+       "id": "MPG.ICT.T06",
+       "name": "Internet, WWW and protocols"
+      },
+      {
+       "id": "MPG.ICT.T07",
+       "name": "Networks: types, media, topology and devices"
+      },
+      {
+       "id": "MPG.ICT.T08",
+       "name": "AI, robotics and emerging technology"
+      },
+      {
+       "id": "MPG.ICT.T09",
+       "name": "Cyber security and social media"
+      },
+      {
+       "id": "MPG.ICT.T10",
+       "name": "IT Act 2000 and e-governance (India and MP)"
+      }
+     ]
+    },
+    {
+     "id": "MPG.TRIBES",
+     "name": "Tribes of MP",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_PRE": true
+     },
+     "topics": [
+      {
+       "id": "MPG.TRIBES.T01",
+       "name": "Demography and distribution"
+      },
+      {
+       "id": "MPG.TRIBES.T02",
+       "name": "Constitutional provisions"
+      },
+      {
+       "id": "MPG.TRIBES.T03",
+       "name": "PESA, FRA and welfare laws"
+      },
+      {
+       "id": "MPG.TRIBES.T04",
+       "name": "Major tribes: Bhil and Gond"
+      },
+      {
+       "id": "MPG.TRIBES.T05",
+       "name": "Korku, Kol and other tribes"
+      },
+      {
+       "id": "MPG.TRIBES.T06",
+       "name": "PVTGs of MP"
+      },
+      {
+       "id": "MPG.TRIBES.T07",
+       "name": "Dances, festivals, art and language"
+      },
+      {
+       "id": "MPG.TRIBES.T08",
+       "name": "Tribal personalities and freedom fighters"
+      },
+      {
+       "id": "MPG.TRIBES.T09",
+       "name": "Institutions, schemes and days"
+      },
+      {
+       "id": "MPG.TRIBES.T10",
+       "name": "MP folk culture and folk literature"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MGA",
+   "name": "Aptitude Test (Paper II)",
+   "chapters": [
+    {
+     "id": "MGA.GAT",
+     "name": "Paper II: General Aptitude Test",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_PRE": true
+     },
+     "topics": [
+      {
+       "id": "MGA.GAT.T01",
+       "name": "Scoring 40% safely"
+      },
+      {
+       "id": "MGA.GAT.T02",
+       "name": "Number system"
+      },
+      {
+       "id": "MGA.GAT.T03",
+       "name": "Percentages, ratio and averages"
+      },
+      {
+       "id": "MGA.GAT.T04",
+       "name": "Profit & loss, interest, time and work"
+      },
+      {
+       "id": "MGA.GAT.T05",
+       "name": "Time, speed and distance"
+      },
+      {
+       "id": "MGA.GAT.T06",
+       "name": "Mixtures, ages, probability and mensuration"
+      },
+      {
+       "id": "MGA.GAT.T07",
+       "name": "Data interpretation"
+      },
+      {
+       "id": "MGA.GAT.T08",
+       "name": "Logical reasoning and analytical ability"
+      },
+      {
+       "id": "MGA.GAT.T09",
+       "name": "Decision-making and problem-solving"
+      },
+      {
+       "id": "MGA.GAT.T10",
+       "name": "Comprehension and communication"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MPM",
+   "name": "MPPSC Mains",
+   "chapters": [
+    {
+     "id": "MPM.HIST1",
+     "name": "GS I-A: Ancient, medieval India; MP dynasties",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_MAINS": true
+     },
+     "topics": [
+      {
+       "id": "MPM.HIST1.T01",
+       "name": "Harappan civilisation and its legacy"
+      },
+      {
+       "id": "MPM.HIST1.T02",
+       "name": "Vedic age, Mahajanapadas and the Mauryan state"
+      },
+      {
+       "id": "MPM.HIST1.T03",
+       "name": "Post-Mauryan period to the Guptas, Harsha and the early medieval order (to 10th century)"
+      },
+      {
+       "id": "MPM.HIST1.T04",
+       "name": "Delhi Sultanate: polity, economy and culture"
+      },
+      {
+       "id": "MPM.HIST1.T05",
+       "name": "Mughal empire: administration, economy and culture"
+      },
+      {
+       "id": "MPM.HIST1.T06",
+       "name": "Regional kingdoms, Bhakti–Sufi movements and the Marathas (11th–18th centuries)"
+      },
+      {
+       "id": "MPM.HIST1.T07",
+       "name": "Prehistoric and protohistoric Madhya Pradesh"
+      },
+      {
+       "id": "MPM.HIST1.T08",
+       "name": "Paramara, Kalachuri and Chandela dynasties"
+      },
+      {
+       "id": "MPM.HIST1.T09",
+       "name": "Gonds, Bundelas, Marathas and Bhopal: MP from the 15th to the 18th century"
+      },
+      {
+       "id": "MPM.HIST1.T10",
+       "name": "Answer-writing frameworks"
+      }
+     ]
+    },
+    {
+     "id": "MPM.HIST2",
+     "name": "GS I-A: Colonial rule, freedom struggle, princely states",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_MAINS": true
+     },
+     "topics": [
+      {
+       "id": "MPM.HIST2.T01",
+       "name": "Economic impact of British rule"
+      },
+      {
+       "id": "MPM.HIST2.T02",
+       "name": "Society, education and administration under Company and Crown"
+      },
+      {
+       "id": "MPM.HIST2.T03",
+       "name": "Peasant and tribal revolts"
+      },
+      {
+       "id": "MPM.HIST2.T04",
+       "name": "Revolt of 1857: causes, character, MP theatres"
+      },
+      {
+       "id": "MPM.HIST2.T05",
+       "name": "Freedom movement: Congress phases to Independence"
+      },
+      {
+       "id": "MPM.HIST2.T06",
+       "name": "Indian renaissance and reform movements"
+      },
+      {
+       "id": "MPM.HIST2.T07",
+       "name": "MP in the freedom struggle: 1857 to 1947"
+      },
+      {
+       "id": "MPM.HIST2.T08",
+       "name": "Princely states of MP: Gondwana, Bundelkhand, Baghelkhand, Holkar, Scindia, Bhopal"
+      },
+      {
+       "id": "MPM.HIST2.T09",
+       "name": "Tribal heroes and integration of MP states (1947–1956)"
+      },
+      {
+       "id": "MPM.HIST2.T10",
+       "name": "Answer-writing frameworks"
+      }
+     ]
+    },
+    {
+     "id": "MPM.CULTURE",
+     "name": "GS I-A: Post-1947, MP formation, art and culture",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_MAINS": true
+     },
+     "topics": [
+      {
+       "id": "MPM.CULTURE.T01",
+       "name": "Post-independence consolidation"
+      },
+      {
+       "id": "MPM.CULTURE.T02",
+       "name": "Integration of princely states"
+      },
+      {
+       "id": "MPM.CULTURE.T03",
+       "name": "Reorganisation of states: linguistic principle and the SRC"
+      },
+      {
+       "id": "MPM.CULTURE.T04",
+       "name": "Formation of Madhya Pradesh (1956) and Chhattisgarh (2000)"
+      },
+      {
+       "id": "MPM.CULTURE.T05",
+       "name": "Indian art and architecture: a survey"
+      },
+      {
+       "id": "MPM.CULTURE.T06",
+       "name": "MP art, architecture and tribal arts"
+      },
+      {
+       "id": "MPM.CULTURE.T07",
+       "name": "Literature and languages: India and MP"
+      },
+      {
+       "id": "MPM.CULTURE.T08",
+       "name": "Music, dance, festivals and fairs"
+      },
+      {
+       "id": "MPM.CULTURE.T09",
+       "name": "World Heritage sites, tourism and heritage management"
+      },
+      {
+       "id": "MPM.CULTURE.T10",
+       "name": "Answer-writing frameworks"
+      }
+     ]
+    },
+    {
+     "id": "MPM.GEO1",
+     "name": "GS I-B: India physical, agriculture, resources",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_MAINS": true
+     },
+     "topics": [
+      {
+       "id": "MPM.GEO1.T01",
+       "name": "Physical features and soils"
+      },
+      {
+       "id": "MPM.GEO1.T02",
+       "name": "Rivers and lakes"
+      },
+      {
+       "id": "MPM.GEO1.T03",
+       "name": "Climate and monsoon mechanism, jet streams"
+      },
+      {
+       "id": "MPM.GEO1.T04",
+       "name": "El Niño, IOD and monsoon variability"
+      },
+      {
+       "id": "MPM.GEO1.T05",
+       "name": "Agriculture, crops, millets and food security"
+      },
+      {
+       "id": "MPM.GEO1.T06",
+       "name": "Irrigation, water conservation and river interlinking"
+      },
+      {
+       "id": "MPM.GEO1.T07",
+       "name": "Forests and minerals"
+      },
+      {
+       "id": "MPM.GEO1.T08",
+       "name": "Energy resources and non-conventional energy"
+      },
+      {
+       "id": "MPM.GEO1.T09",
+       "name": "Major industries, location and food processing"
+      },
+      {
+       "id": "MPM.GEO1.T10",
+       "name": "Answer-writing frameworks"
+      }
+     ]
+    },
+    {
+     "id": "MPM.GEO2",
+     "name": "GS I-B: Hazards, population, MP geography",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_MAINS": true
+     },
+     "topics": [
+      {
+       "id": "MPM.GEO2.T01",
+       "name": "Hazards and disaster management: framework and MP profile"
+      },
+      {
+       "id": "MPM.GEO2.T02",
+       "name": "Pollution: types, laws and institutions"
+      },
+      {
+       "id": "MPM.GEO2.T03",
+       "name": "Population: growth, distribution and composition"
+      },
+      {
+       "id": "MPM.GEO2.T04",
+       "name": "Migration: patterns, causes and consequences"
+      },
+      {
+       "id": "MPM.GEO2.T05",
+       "name": "Remote sensing, GIS and GPS"
+      },
+      {
+       "id": "MPM.GEO2.T06",
+       "name": "MP physiography, rivers and climate"
+      },
+      {
+       "id": "MPM.GEO2.T07",
+       "name": "Soils, vegetation and crops of MP"
+      },
+      {
+       "id": "MPM.GEO2.T08",
+       "name": "MP minerals, power and industries"
+      },
+      {
+       "id": "MPM.GEO2.T09",
+       "name": "MP population, urbanisation and regional development"
+      },
+      {
+       "id": "MPM.GEO2.T10",
+       "name": "Answer-writing frameworks"
+      }
+     ]
+    },
+    {
+     "id": "MPM.POLITY1",
+     "name": "GS II-A: Constitution, judiciary, bodies",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_MAINS": true
+     },
+     "topics": [
+      {
+       "id": "MPM.POLITY1.T01",
+       "name": "Making of the Constitution and the basic structure doctrine"
+      },
+      {
+       "id": "MPM.POLITY1.T02",
+       "name": "Fundamental Rights: doctrines, expansion and reservation debate"
+      },
+      {
+       "id": "MPM.POLITY1.T03",
+       "name": "Directive Principles and Fundamental Duties"
+      },
+      {
+       "id": "MPM.POLITY1.T04",
+       "name": "Centre–State relations and federalism"
+      },
+      {
+       "id": "MPM.POLITY1.T05",
+       "name": "Judiciary and judicial review"
+      },
+      {
+       "id": "MPM.POLITY1.T06",
+       "name": "Judicial activism and PIL"
+      },
+      {
+       "id": "MPM.POLITY1.T07",
+       "name": "Constitutional bodies: Election Commission, CAG, UPSC, MPPSC and Finance Commission"
+      },
+      {
+       "id": "MPM.POLITY1.T08",
+       "name": "Statutory and non-statutory bodies: NITI Aayog, NHRC and accountability institutions"
+      },
+      {
+       "id": "MPM.POLITY1.T09",
+       "name": "Caste, religion and politics; civil society and national security"
+      },
+      {
+       "id": "MPM.POLITY1.T10",
+       "name": "Answer-writing frameworks"
+      }
+     ]
+    },
+    {
+     "id": "MPM.POLITY2",
+     "name": "GS II-A: Participation, thinkers, MP governance",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_MAINS": true
+     },
+     "topics": [
+      {
+       "id": "MPM.POLITY2.T01",
+       "name": "Representation, participation and women in MP politics"
+      },
+      {
+       "id": "MPM.POLITY2.T02",
+       "name": "NGOs, SHGs and media"
+      },
+      {
+       "id": "MPM.POLITY2.T03",
+       "name": "Political thought: Kautilya, Ahilya Bai, Gandhi, Ambedkar and others"
+      },
+      {
+       "id": "MPM.POLITY2.T04",
+       "name": "MP reorganisation: 1956 and 2000"
+      },
+      {
+       "id": "MPM.POLITY2.T05",
+       "name": "Governor, CM, Council of Ministers and the Vidhan Sabha"
+      },
+      {
+       "id": "MPM.POLITY2.T06",
+       "name": "MP High Court and state commissions"
+      },
+      {
+       "id": "MPM.POLITY2.T07",
+       "name": "District administration and the Collector"
+      },
+      {
+       "id": "MPM.POLITY2.T08",
+       "name": "Panchayati Raj, urban local bodies and PESA in MP"
+      },
+      {
+       "id": "MPM.POLITY2.T09",
+       "name": "Tribal and backward-class welfare; Left-wing extremism in MP"
+      },
+      {
+       "id": "MPM.POLITY2.T10",
+       "name": "Answer-writing frameworks"
+      }
+     ]
+    },
+    {
+     "id": "MPM.SOCIO",
+     "name": "GS II-B: Sociology",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_MAINS": true
+     },
+     "topics": [
+      {
+       "id": "MPM.SOCIO.T01",
+       "name": "Basic concepts: family, kinship, marriage and social institutions"
+      },
+      {
+       "id": "MPM.SOCIO.T02",
+       "name": "Varna, jati, ashrama and purusharthas"
+      },
+      {
+       "id": "MPM.SOCIO.T03",
+       "name": "Caste in sociological thought: Ghurye, Srinivas, Dumont, Béteille and Dube"
+      },
+      {
+       "id": "MPM.SOCIO.T04",
+       "name": "Diversity, challenges, crime, tradition vs modernity and secularism"
+      },
+      {
+       "id": "MPM.SOCIO.T05",
+       "name": "Rural and urban sociology, Panchayati Raj and rural development"
+      },
+      {
+       "id": "MPM.SOCIO.T06",
+       "name": "Urbanisation, urban sociology and town planning"
+      },
+      {
+       "id": "MPM.SOCIO.T07",
+       "name": "Industrialisation, globalisation, social development and population"
+      },
+      {
+       "id": "MPM.SOCIO.T08",
+       "name": "NEP 2020, vulnerable groups, community development and NGOs"
+      },
+      {
+       "id": "MPM.SOCIO.T09",
+       "name": "Tribes, folk culture and customs of Madhya Pradesh"
+      },
+      {
+       "id": "MPM.SOCIO.T10",
+       "name": "Answer-writing frameworks"
+      }
+     ]
+    },
+    {
+     "id": "MPM.ECON1",
+     "name": "GS III-A: Indian economy",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_MAINS": true
+     },
+     "topics": [
+      {
+       "id": "MPM.ECON1.T01",
+       "name": "Features of the economy and national income concepts"
+      },
+      {
+       "id": "MPM.ECON1.T02",
+       "name": "Agriculture, farmer issues and government schemes"
+      },
+      {
+       "id": "MPM.ECON1.T03",
+       "name": "Industry, manufacturing, tourism and standardisation (BIS)"
+      },
+      {
+       "id": "MPM.ECON1.T04",
+       "name": "Fiscal policy: budget, deficits, FRBM, GST and Finance Commission"
+      },
+      {
+       "id": "MPM.ECON1.T05",
+       "name": "Monetary policy: RBI, MPC and inflation targeting"
+      },
+      {
+       "id": "MPM.ECON1.T06",
+       "name": "Financial inclusion and banking access"
+      },
+      {
+       "id": "MPM.ECON1.T07",
+       "name": "Food security, PDS, poverty and unemployment"
+      },
+      {
+       "id": "MPM.ECON1.T08",
+       "name": "Foreign trade and balance of payments"
+      },
+      {
+       "id": "MPM.ECON1.T09",
+       "name": "International financial institutions: IMF, World Bank, WTO, ADB, AIIB, NDB"
+      },
+      {
+       "id": "MPM.ECON1.T10",
+       "name": "Answer-writing frameworks"
+      }
+     ]
+    },
+    {
+     "id": "MPM.ECON2",
+     "name": "GS III-A: MP economy, development, statistics",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_MAINS": true
+     },
+     "topics": [
+      {
+       "id": "MPM.ECON2.T01",
+       "name": "MP economy: GSDP, per capita income and structure"
+      },
+      {
+       "id": "MPM.ECON2.T02",
+       "name": "Atmanirbhar MP, ODOP, industry and MSMEs"
+      },
+      {
+       "id": "MPM.ECON2.T03",
+       "name": "Agriculture, horticulture and livestock"
+      },
+      {
+       "id": "MPM.ECON2.T04",
+       "name": "Tribal economy and tourism"
+      },
+      {
+       "id": "MPM.ECON2.T05",
+       "name": "Social development: health, education and skill development"
+      },
+      {
+       "id": "MPM.ECON2.T06",
+       "name": "Natural-resource policy, welfare schemes and IPR"
+      },
+      {
+       "id": "MPM.ECON2.T07",
+       "name": "State finances: FRBM and devolution"
+      },
+      {
+       "id": "MPM.ECON2.T08",
+       "name": "Statistics I: data collection, sampling and presentation"
+      },
+      {
+       "id": "MPM.ECON2.T09",
+       "name": "Statistics II: central tendency, dispersion, correlation and probability"
+      },
+      {
+       "id": "MPM.ECON2.T10",
+       "name": "Answer-writing frameworks"
+      }
+     ]
+    },
+    {
+     "id": "MPM.SCITECH",
+     "name": "GS III-B: Science, technology, computers, maths",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_MAINS": true
+     },
+     "topics": [
+      {
+       "id": "MPM.SCITECH.T01",
+       "name": "Cell biology and genetics"
+      },
+      {
+       "id": "MPM.SCITECH.T02",
+       "name": "Human body, nutrition and health"
+      },
+      {
+       "id": "MPM.SCITECH.T03",
+       "name": "Biotechnology and its applications"
+      },
+      {
+       "id": "MPM.SCITECH.T04",
+       "name": "Ancient Indian science and astronomy"
+      },
+      {
+       "id": "MPM.SCITECH.T05",
+       "name": "Intellectual property rights in science"
+      },
+      {
+       "id": "MPM.SCITECH.T06",
+       "name": "Computers: basics, languages and the internet"
+      },
+      {
+       "id": "MPM.SCITECH.T07",
+       "name": "AI, cloud computing and cyber security"
+      },
+      {
+       "id": "MPM.SCITECH.T08",
+       "name": "Space and nuclear programmes"
+      },
+      {
+       "id": "MPM.SCITECH.T09",
+       "name": "Basic mathematics: number system, algebra and mensuration"
+      },
+      {
+       "id": "MPM.SCITECH.T10",
+       "name": "Answer-writing frameworks"
+      }
+     ]
+    },
+    {
+     "id": "MPM.HEALTH",
+     "name": "GS III-B: AYUSH, public health, environment",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_MAINS": true
+     },
+     "topics": [
+      {
+       "id": "MPM.HEALTH.T01",
+       "name": "AYUSH systems and their principles"
+      },
+      {
+       "id": "MPM.HEALTH.T02",
+       "name": "One Health approach"
+      },
+      {
+       "id": "MPM.HEALTH.T03",
+       "name": "Shodasha Sanskara (sixteen sacraments)"
+      },
+      {
+       "id": "MPM.HEALTH.T04",
+       "name": "Primary health care structure, IPHS and biomarkers"
+      },
+      {
+       "id": "MPM.HEALTH.T05",
+       "name": "National health programmes: NHM, TB elimination, immunisation"
+      },
+      {
+       "id": "MPM.HEALTH.T06",
+       "name": "ICDS, Ayushman Bharat and Swachh Bharat"
+      },
+      {
+       "id": "MPM.HEALTH.T07",
+       "name": "Traditional Indian environmental ideas, human impact and tribal conservation in MP"
+      },
+      {
+       "id": "MPM.HEALTH.T08",
+       "name": "Climate change and India’s commitments"
+      },
+      {
+       "id": "MPM.HEALTH.T09",
+       "name": "Environmental laws, waste management rules and water security"
+      },
+      {
+       "id": "MPM.HEALTH.T10",
+       "name": "Answer-writing frameworks"
+      }
+     ]
+    },
+    {
+     "id": "MPM.ETHICS",
+     "name": "GS IV-A: Philosophy, psychology, ethics",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_MAINS": true
+     },
+     "topics": [
+      {
+       "id": "MPM.ETHICS.T01",
+       "name": "Buddha, Mahavira and Shankaracharya"
+      },
+      {
+       "id": "MPM.ETHICS.T02",
+       "name": "Kabir, Vivekananda and Gandhi"
+      },
+      {
+       "id": "MPM.ETHICS.T03",
+       "name": "Western philosophers and ethical theories"
+      },
+      {
+       "id": "MPM.ETHICS.T04",
+       "name": "Moral concepts and ethics of the Bhagavad Gita"
+      },
+      {
+       "id": "MPM.ETHICS.T05",
+       "name": "Nation-building and national security"
+      },
+      {
+       "id": "MPM.ETHICS.T06",
+       "name": "Attitude, aptitude and emotional intelligence"
+      },
+      {
+       "id": "MPM.ETHICS.T07",
+       "name": "Individual differences, mental disorders, therapies and motivation"
+      },
+      {
+       "id": "MPM.ETHICS.T08",
+       "name": "Ethics and integrity in public administration, corruption and anti-corruption bodies"
+      },
+      {
+       "id": "MPM.ETHICS.T09",
+       "name": "Case-study method with a worked case"
+      },
+      {
+       "id": "MPM.ETHICS.T10",
+       "name": "Answer-writing frameworks"
+      }
+     ]
+    },
+    {
+     "id": "MPM.MGMT",
+     "name": "GS IV-B: Management, entrepreneurship, personality",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_MAINS": true
+     },
+     "topics": [
+      {
+       "id": "MPM.MGMT.T01",
+       "name": "Entrepreneurship: concepts and development"
+      },
+      {
+       "id": "MPM.MGMT.T02",
+       "name": "Startups and women entrepreneurship: schemes"
+      },
+      {
+       "id": "MPM.MGMT.T03",
+       "name": "Business organisation and management functions"
+      },
+      {
+       "id": "MPM.MGMT.T04",
+       "name": "Time management, branding and marketing"
+      },
+      {
+       "id": "MPM.MGMT.T05",
+       "name": "Public management: human resource and financial management"
+      },
+      {
+       "id": "MPM.MGMT.T06",
+       "name": "Stress, conflict and disaster management"
+      },
+      {
+       "id": "MPM.MGMT.T07",
+       "name": "Personality development, success and failure"
+      },
+      {
+       "id": "MPM.MGMT.T08",
+       "name": "Implementing government programmes; social issues"
+      },
+      {
+       "id": "MPM.MGMT.T09",
+       "name": "Case-study method with a worked case"
+      },
+      {
+       "id": "MPM.MGMT.T10",
+       "name": "Answer-writing frameworks"
+      }
+     ]
+    },
+    {
+     "id": "MPM.HINDI",
+     "name": "Papers V–VI: Hindi, grammar, essay, drafting",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MPPSC_MAINS": true
+     },
+     "topics": [
+      {
+       "id": "MPM.HINDI.T01",
+       "name": "संधि: भेद, नियम और विच्छेद"
+      },
+      {
+       "id": "MPM.HINDI.T02",
+       "name": "समास: भेद, विग्रह और पहचान"
+      },
+      {
+       "id": "MPM.HINDI.T03",
+       "name": "उपसर्ग और प्रत्यय"
+      },
+      {
+       "id": "MPM.HINDI.T04",
+       "name": "शब्द-भंडार: तत्सम-तद्भव, पर्यायवाची-विलोम, एक शब्द"
+      },
+      {
+       "id": "MPM.HINDI.T05",
+       "name": "शब्द-शुद्धि और वाक्य-शुद्धि"
+      },
+      {
+       "id": "MPM.HINDI.T06",
+       "name": "मुहावरे और लोकोक्तियाँ"
+      },
+      {
+       "id": "MPM.HINDI.T07",
+       "name": "पल्लवन, संक्षेपण, अपठित गद्यांश और अनुवाद"
+      },
+      {
+       "id": "MPM.HINDI.T08",
+       "name": "पत्र और प्रारूप लेखन (शासकीय प्रारूप)"
+      },
+      {
+       "id": "MPM.HINDI.T09",
+       "name": "निबंध लेखन: संरचना, सामग्री और रूपरेखा"
+      },
+      {
+       "id": "MPM.HINDI.T10",
+       "name": "Answer-writing frameworks (उत्तर-लेखन की रूपरेखा)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "STA",
+   "name": "Statistics",
+   "chapters": [
+    {
+     "id": "STA.DESC",
+     "name": "Descriptive Statistics",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "STATS": true
+     },
+     "topics": [
+      {
+       "id": "STA.DESC.T01",
+       "name": "Data, scales and sampling"
+      },
+      {
+       "id": "STA.DESC.T02",
+       "name": "Classification and frequency distributions"
+      },
+      {
+       "id": "STA.DESC.T03",
+       "name": "Graphical presentation"
+      },
+      {
+       "id": "STA.DESC.T04",
+       "name": "Central tendency: AM, GM, HM"
+      },
+      {
+       "id": "STA.DESC.T05",
+       "name": "Median, mode and partition values"
+      },
+      {
+       "id": "STA.DESC.T06",
+       "name": "Dispersion"
+      },
+      {
+       "id": "STA.DESC.T07",
+       "name": "Moments and Sheppard's correction"
+      },
+      {
+       "id": "STA.DESC.T08",
+       "name": "Skewness and kurtosis"
+      }
+     ]
+    },
+    {
+     "id": "STA.PROB",
+     "name": "Probability and Random Variables",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "STATS": true
+     },
+     "topics": [
+      {
+       "id": "STA.PROB.T01",
+       "name": "Sample space, σ-field, axioms"
+      },
+      {
+       "id": "STA.PROB.T02",
+       "name": "Definitions of probability and addition theorem"
+      },
+      {
+       "id": "STA.PROB.T03",
+       "name": "Conditional probability, independence, Bayes"
+      },
+      {
+       "id": "STA.PROB.T04",
+       "name": "Random variables, CDF, pmf and pdf"
+      },
+      {
+       "id": "STA.PROB.T05",
+       "name": "Joint, marginal, conditional; moments and covariance"
+      },
+      {
+       "id": "STA.PROB.T06",
+       "name": "Generating functions and cumulants"
+      },
+      {
+       "id": "STA.PROB.T07",
+       "name": "Transformations and order statistics"
+      },
+      {
+       "id": "STA.PROB.T08",
+       "name": "Inequalities"
+      },
+      {
+       "id": "STA.PROB.T09",
+       "name": "Modes of convergence"
+      },
+      {
+       "id": "STA.PROB.T10",
+       "name": "Laws of large numbers and CLT"
+      }
+     ]
+    },
+    {
+     "id": "STA.DIST",
+     "name": "Probability Distributions",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "STATS": true
+     },
+     "topics": [
+      {
+       "id": "STA.DIST.T01",
+       "name": "Bernoulli, binomial, Poisson"
+      },
+      {
+       "id": "STA.DIST.T02",
+       "name": "Geometric, negative binomial, hypergeometric, uniform, multinomial"
+      },
+      {
+       "id": "STA.DIST.T03",
+       "name": "Uniform, exponential, gamma, beta"
+      },
+      {
+       "id": "STA.DIST.T04",
+       "name": "Normal and standard normal"
+      },
+      {
+       "id": "STA.DIST.T05",
+       "name": "Cauchy, lognormal, Weibull, Laplace, bivariate normal"
+      },
+      {
+       "id": "STA.DIST.T06",
+       "name": "Limiting relations and approximations"
+      },
+      {
+       "id": "STA.DIST.T07",
+       "name": "Additive and reproductive properties"
+      },
+      {
+       "id": "STA.DIST.T08",
+       "name": "Sampling distributions: χ², t, F"
+      },
+      {
+       "id": "STA.DIST.T09",
+       "name": "Standard values and numerical shortcuts"
+      }
+     ]
+    },
+    {
+     "id": "STA.CORR",
+     "name": "Correlation and Regression",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "STATS": true
+     },
+     "topics": [
+      {
+       "id": "STA.CORR.T01",
+       "name": "Scatter diagram and Karl Pearson r"
+      },
+      {
+       "id": "STA.CORR.T02",
+       "name": "Covariance, probable error and significance"
+      },
+      {
+       "id": "STA.CORR.T03",
+       "name": "Rank correlation and concurrent deviation"
+      },
+      {
+       "id": "STA.CORR.T04",
+       "name": "Coefficient of determination and lines of regression"
+      },
+      {
+       "id": "STA.CORR.T05",
+       "name": "Regression coefficients and angle between lines"
+      },
+      {
+       "id": "STA.CORR.T06",
+       "name": "Least squares fitting"
+      },
+      {
+       "id": "STA.CORR.T07",
+       "name": "Multiple and partial correlation (three variables)"
+      },
+      {
+       "id": "STA.CORR.T08",
+       "name": "Correlation ratio and intra-class correlation"
+      },
+      {
+       "id": "STA.CORR.T09",
+       "name": "Causation, spurious correlation and traps"
+      },
+      {
+       "id": "STA.CORR.T10",
+       "name": "Quick numericals and shortcuts"
+      }
+     ]
+    },
+    {
+     "id": "STA.ESTIM",
+     "name": "Theory of Estimation",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "STATS": true
+     },
+     "topics": [
+      {
+       "id": "STA.ESTIM.T01",
+       "name": "Basic concepts"
+      },
+      {
+       "id": "STA.ESTIM.T02",
+       "name": "Unbiasedness, consistency, efficiency"
+      },
+      {
+       "id": "STA.ESTIM.T03",
+       "name": "Sufficiency and completeness"
+      },
+      {
+       "id": "STA.ESTIM.T04",
+       "name": "Exponential family and Fisher information"
+      },
+      {
+       "id": "STA.ESTIM.T05",
+       "name": "Cramér–Rao bound, MVUE, Rao–Blackwell, Lehmann–Scheffé, BLUE"
+      },
+      {
+       "id": "STA.ESTIM.T06",
+       "name": "Method of moments and maximum likelihood"
+      },
+      {
+       "id": "STA.ESTIM.T07",
+       "name": "Minimum chi-square and least squares"
+      },
+      {
+       "id": "STA.ESTIM.T08",
+       "name": "Bayesian estimation basics"
+      },
+      {
+       "id": "STA.ESTIM.T09",
+       "name": "Interval estimation"
+      }
+     ]
+    },
+    {
+     "id": "STA.TEST",
+     "name": "Testing of Hypotheses",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "STATS": true
+     },
+     "topics": [
+      {
+       "id": "STA.TEST.T01",
+       "name": "Framework and terminology"
+      },
+      {
+       "id": "STA.TEST.T02",
+       "name": "Errors, size, power, p-value"
+      },
+      {
+       "id": "STA.TEST.T03",
+       "name": "Neyman–Pearson lemma, MP and UMP tests"
+      },
+      {
+       "id": "STA.TEST.T04",
+       "name": "Likelihood ratio test (LRT)"
+      },
+      {
+       "id": "STA.TEST.T05",
+       "name": "Large-sample tests (n ≥ 30)"
+      },
+      {
+       "id": "STA.TEST.T06",
+       "name": "Small-sample (normal-theory) tests"
+      },
+      {
+       "id": "STA.TEST.T07",
+       "name": "Chi-square tests (counts)"
+      },
+      {
+       "id": "STA.TEST.T08",
+       "name": "Tests for correlation"
+      },
+      {
+       "id": "STA.TEST.T09",
+       "name": "Non-parametric tests"
+      },
+      {
+       "id": "STA.TEST.T10",
+       "name": "Sequential probability ratio test (SPRT)"
+      }
+     ]
+    },
+    {
+     "id": "STA.SAMPLING",
+     "name": "Sampling Theory and Surveys",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "STATS": true
+     },
+     "topics": [
+      {
+       "id": "STA.SAMPLING.T01",
+       "name": "Basics: population, frame, errors"
+      },
+      {
+       "id": "STA.SAMPLING.T02",
+       "name": "Probability vs non-probability sampling"
+      },
+      {
+       "id": "STA.SAMPLING.T03",
+       "name": "Simple random sampling (SRSWR and SRSWOR)"
+      },
+      {
+       "id": "STA.SAMPLING.T04",
+       "name": "Sample size and proportions"
+      },
+      {
+       "id": "STA.SAMPLING.T05",
+       "name": "Stratified random sampling"
+      },
+      {
+       "id": "STA.SAMPLING.T06",
+       "name": "Systematic sampling"
+      },
+      {
+       "id": "STA.SAMPLING.T07",
+       "name": "Cluster and two-stage sampling"
+      },
+      {
+       "id": "STA.SAMPLING.T08",
+       "name": "Ratio and regression estimators"
+      },
+      {
+       "id": "STA.SAMPLING.T09",
+       "name": "PPS sampling and unequal probability estimators"
+      },
+      {
+       "id": "STA.SAMPLING.T10",
+       "name": "Double sampling, randomised response, Indian surveys"
+      }
+     ]
+    },
+    {
+     "id": "STA.DOE",
+     "name": "ANOVA and Design of Experiments",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "STATS": true
+     },
+     "topics": [
+      {
+       "id": "STA.DOE.T01",
+       "name": "ANOVA: assumptions, fixed vs random"
+      },
+      {
+       "id": "STA.DOE.T02",
+       "name": "One-way classification"
+      },
+      {
+       "id": "STA.DOE.T03",
+       "name": "Two-way classification"
+      },
+      {
+       "id": "STA.DOE.T04",
+       "name": "Principles of design; CRD"
+      },
+      {
+       "id": "STA.DOE.T05",
+       "name": "RBD and LSD"
+      },
+      {
+       "id": "STA.DOE.T06",
+       "name": "Efficiency and missing plot technique"
+      },
+      {
+       "id": "STA.DOE.T07",
+       "name": "Multiple comparisons"
+      },
+      {
+       "id": "STA.DOE.T08",
+       "name": "Factorial experiments: 2² and 2³"
+      },
+      {
+       "id": "STA.DOE.T09",
+       "name": "Confounding and split-plot"
+      },
+      {
+       "id": "STA.DOE.T10",
+       "name": "BIBD and ANCOVA"
+      }
+     ]
+    },
+    {
+     "id": "STA.TSINDEX",
+     "name": "Time Series, Index Numbers, Official Stats",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "STATS": true
+     },
+     "topics": [
+      {
+       "id": "STA.TSINDEX.T01",
+       "name": "Components and trend measurement"
+      },
+      {
+       "id": "STA.TSINDEX.T02",
+       "name": "Least squares and curve fitting"
+      },
+      {
+       "id": "STA.TSINDEX.T03",
+       "name": "Seasonal indices"
+      },
+      {
+       "id": "STA.TSINDEX.T04",
+       "name": "Stationarity, autocorrelation and ARIMA"
+      },
+      {
+       "id": "STA.TSINDEX.T05",
+       "name": "Exponential smoothing"
+      },
+      {
+       "id": "STA.TSINDEX.T06",
+       "name": "Index numbers: aggregative formulas"
+      },
+      {
+       "id": "STA.TSINDEX.T07",
+       "name": "Tests for index numbers"
+      },
+      {
+       "id": "STA.TSINDEX.T08",
+       "name": "Base shifts, splicing, deflating and cost of living"
+      },
+      {
+       "id": "STA.TSINDEX.T09",
+       "name": "Indian official indices"
+      },
+      {
+       "id": "STA.TSINDEX.T10",
+       "name": "Official statistics system"
+      }
+     ]
+    },
+    {
+     "id": "STA.LINMOD",
+     "name": "Linear Models, Multivariate, Econometrics",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "STATS": true
+     },
+     "topics": [
+      {
+       "id": "STA.LINMOD.T01",
+       "name": "Linear model and OLS"
+      },
+      {
+       "id": "STA.LINMOD.T02",
+       "name": "Gauss–Markov theorem and estimable functions"
+      },
+      {
+       "id": "STA.LINMOD.T03",
+       "name": "Hat matrix and goodness of fit"
+      },
+      {
+       "id": "STA.LINMOD.T04",
+       "name": "Inference and GLS (Aitken)"
+      },
+      {
+       "id": "STA.LINMOD.T05",
+       "name": "Multicollinearity"
+      },
+      {
+       "id": "STA.LINMOD.T06",
+       "name": "Heteroscedasticity and autocorrelation"
+      },
+      {
+       "id": "STA.LINMOD.T07",
+       "name": "Specification errors, dummy variables and lags"
+      },
+      {
+       "id": "STA.LINMOD.T08",
+       "name": "Simultaneous equations and instrumental variables"
+      },
+      {
+       "id": "STA.LINMOD.T09",
+       "name": "Multivariate normal, Wishart, Hotelling T² and Mahalanobis D²"
+      },
+      {
+       "id": "STA.LINMOD.T10",
+       "name": "PCA, factor analysis, discriminant analysis and canonical correlation"
+      }
+     ]
+    },
+    {
+     "id": "STA.SPORDE",
+     "name": "Stochastic Processes, OR, Demography, SQC",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "STATS": true
+     },
+     "topics": [
+      {
+       "id": "STA.SPORDE.T01",
+       "name": "Markov chains and stationary distribution"
+      },
+      {
+       "id": "STA.SPORDE.T02",
+       "name": "Random walk, Poisson process, birth–death, branching"
+      },
+      {
+       "id": "STA.SPORDE.T03",
+       "name": "Queueing theory"
+      },
+      {
+       "id": "STA.SPORDE.T04",
+       "name": "LPP: formulation and simplex"
+      },
+      {
+       "id": "STA.SPORDE.T05",
+       "name": "Duality, transportation, assignment"
+      },
+      {
+       "id": "STA.SPORDE.T06",
+       "name": "Game theory, inventory, CPM/PERT, replacement"
+      },
+      {
+       "id": "STA.SPORDE.T07",
+       "name": "Demography and vital statistics"
+      },
+      {
+       "id": "STA.SPORDE.T08",
+       "name": "Life table"
+      },
+      {
+       "id": "STA.SPORDE.T09",
+       "name": "SQC: control charts"
+      },
+      {
+       "id": "STA.SPORDE.T10",
+       "name": "SQC: acceptance sampling"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MTH",
+   "name": "Maths Foundations",
+   "chapters": [
+    {
+     "id": "MTH.NUMTH",
+     "name": "Logic, Proofs and Number Theory",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MATH_CORE": true
+     },
+     "topics": [
+      {
+       "id": "MTH.NUMTH.T01",
+       "name": "Propositional and predicate logic"
+      },
+      {
+       "id": "MTH.NUMTH.T02",
+       "name": "Proof methods"
+      },
+      {
+       "id": "MTH.NUMTH.T03",
+       "name": "Sets, functions, relations"
+      },
+      {
+       "id": "MTH.NUMTH.T04",
+       "name": "Cardinality"
+      },
+      {
+       "id": "MTH.NUMTH.T05",
+       "name": "Divisibility and Euclid's algorithm"
+      },
+      {
+       "id": "MTH.NUMTH.T06",
+       "name": "Primes"
+      },
+      {
+       "id": "MTH.NUMTH.T07",
+       "name": "Modular arithmetic"
+      },
+      {
+       "id": "MTH.NUMTH.T08",
+       "name": "Fermat, Euler, Wilson, CRT"
+      },
+      {
+       "id": "MTH.NUMTH.T09",
+       "name": "RSA, hashing and Legendre"
+      },
+      {
+       "id": "MTH.NUMTH.T10",
+       "name": "Floor, ceiling, bits and two's complement"
+      }
+     ]
+    },
+    {
+     "id": "MTH.COMBIN",
+     "name": "Combinatorics, Recurrences, Asymptotics",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MATH_CORE": true
+     },
+     "topics": [
+      {
+       "id": "MTH.COMBIN.T01",
+       "name": "Counting principles and arrangements"
+      },
+      {
+       "id": "MTH.COMBIN.T02",
+       "name": "Binomial theorem and identities"
+      },
+      {
+       "id": "MTH.COMBIN.T03",
+       "name": "Inclusion–exclusion and derangements"
+      },
+      {
+       "id": "MTH.COMBIN.T04",
+       "name": "Catalan, Stirling, Bell and Fibonacci numbers"
+      },
+      {
+       "id": "MTH.COMBIN.T05",
+       "name": "Generating functions"
+      },
+      {
+       "id": "MTH.COMBIN.T06",
+       "name": "Linear recurrences"
+      },
+      {
+       "id": "MTH.COMBIN.T07",
+       "name": "Divide-and-conquer recurrences"
+      },
+      {
+       "id": "MTH.COMBIN.T08",
+       "name": "Asymptotics, growth, Stirling, harmonic"
+      },
+      {
+       "id": "MTH.COMBIN.T09",
+       "name": "Amortised analysis"
+      },
+      {
+       "id": "MTH.COMBIN.T10",
+       "name": "Probabilistic analysis"
+      }
+     ]
+    },
+    {
+     "id": "MTH.LINALG1",
+     "name": "Linear Algebra I",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MATH_CORE": true
+     },
+     "topics": [
+      {
+       "id": "MTH.LINALG1.T01",
+       "name": "Vectors, dot product, geometry"
+      },
+      {
+       "id": "MTH.LINALG1.T02",
+       "name": "Matrix operations and properties"
+      },
+      {
+       "id": "MTH.LINALG1.T03",
+       "name": "Special matrices"
+      },
+      {
+       "id": "MTH.LINALG1.T04",
+       "name": "Linear systems Ax = b"
+      },
+      {
+       "id": "MTH.LINALG1.T05",
+       "name": "Elimination cost and LU decomposition"
+      },
+      {
+       "id": "MTH.LINALG1.T06",
+       "name": "Vector spaces, span, independence, basis"
+      },
+      {
+       "id": "MTH.LINALG1.T07",
+       "name": "Rank, four fundamental subspaces, rank–nullity"
+      },
+      {
+       "id": "MTH.LINALG1.T08",
+       "name": "Linear maps, matrices, change of basis"
+      },
+      {
+       "id": "MTH.LINALG1.T09",
+       "name": "Determinants and trace"
+      },
+      {
+       "id": "MTH.LINALG1.T10",
+       "name": "Inverse by adjugate and Cramer's rule"
+      }
+     ]
+    },
+    {
+     "id": "MTH.LINALG2",
+     "name": "Linear Algebra II",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MATH_CORE": true
+     },
+     "topics": [
+      {
+       "id": "MTH.LINALG2.T01",
+       "name": "Eigenvalues and eigenvectors"
+      },
+      {
+       "id": "MTH.LINALG2.T02",
+       "name": "Multiplicity and diagonalisation"
+      },
+      {
+       "id": "MTH.LINALG2.T03",
+       "name": "Symmetric matrices and the spectral theorem"
+      },
+      {
+       "id": "MTH.LINALG2.T04",
+       "name": "Positive (semi)definite matrices"
+      },
+      {
+       "id": "MTH.LINALG2.T05",
+       "name": "Orthogonality, QR, projections, least squares"
+      },
+      {
+       "id": "MTH.LINALG2.T06",
+       "name": "Singular value decomposition"
+      },
+      {
+       "id": "MTH.LINALG2.T07",
+       "name": "PCA via SVD and eigendecomposition"
+      },
+      {
+       "id": "MTH.LINALG2.T08",
+       "name": "Norms and condition number"
+      },
+      {
+       "id": "MTH.LINALG2.T09",
+       "name": "Power iteration, PageRank, Markov matrices"
+      },
+      {
+       "id": "MTH.LINALG2.T10",
+       "name": "Matrix calculus and Kronecker products"
+      }
+     ]
+    },
+    {
+     "id": "MTH.CALC",
+     "name": "Single-Variable Calculus and Series",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MATH_CORE": true
+     },
+     "topics": [
+      {
+       "id": "MTH.CALC.T01",
+       "name": "Limits"
+      },
+      {
+       "id": "MTH.CALC.T02",
+       "name": "Continuity and the IVT"
+      },
+      {
+       "id": "MTH.CALC.T03",
+       "name": "Derivative: definition and rules"
+      },
+      {
+       "id": "MTH.CALC.T04",
+       "name": "Standard derivatives; implicit and logarithmic differentiation"
+      },
+      {
+       "id": "MTH.CALC.T05",
+       "name": "MVT, monotonicity, extrema, convexity"
+      },
+      {
+       "id": "MTH.CALC.T06",
+       "name": "Taylor and Maclaurin series"
+      },
+      {
+       "id": "MTH.CALC.T07",
+       "name": "Integration techniques"
+      },
+      {
+       "id": "MTH.CALC.T08",
+       "name": "Definite integral, FTC, improper integrals, Γ"
+      },
+      {
+       "id": "MTH.CALC.T09",
+       "name": "Sequences and series"
+      },
+      {
+       "id": "MTH.CALC.T10",
+       "name": "Power series and uses in ML"
+      }
+     ]
+    },
+    {
+     "id": "MTH.OPTIM",
+     "name": "Multivariable Calculus and Optimisation",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MATH_CORE": true
+     },
+     "topics": [
+      {
+       "id": "MTH.OPTIM.T01",
+       "name": "Partial derivatives, gradient, directional derivative"
+      },
+      {
+       "id": "MTH.OPTIM.T02",
+       "name": "Jacobian, Hessian, Taylor expansion"
+      },
+      {
+       "id": "MTH.OPTIM.T03",
+       "name": "Chain rule and backpropagation"
+      },
+      {
+       "id": "MTH.OPTIM.T04",
+       "name": "Critical points and the second-order test"
+      },
+      {
+       "id": "MTH.OPTIM.T05",
+       "name": "Multiple integrals and change of variables"
+      },
+      {
+       "id": "MTH.OPTIM.T06",
+       "name": "Convex sets and functions"
+      },
+      {
+       "id": "MTH.OPTIM.T07",
+       "name": "Constrained optimisation: Lagrange, KKT, duality"
+      },
+      {
+       "id": "MTH.OPTIM.T08",
+       "name": "Gradient descent, SGD and convergence"
+      },
+      {
+       "id": "MTH.OPTIM.T09",
+       "name": "Momentum, adaptive methods, Newton, line search"
+      },
+      {
+       "id": "MTH.OPTIM.T10",
+       "name": "Regularisation, LP and non-convex landscapes"
+      }
+     ]
+    },
+    {
+     "id": "MTH.PROBML",
+     "name": "Probability and Bayesian Inference for ML",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MATH_CORE": true
+     },
+     "topics": [
+      {
+       "id": "MTH.PROBML.T01",
+       "name": "Random vectors and covariance"
+      },
+      {
+       "id": "MTH.PROBML.T02",
+       "name": "Multivariate Gaussian"
+      },
+      {
+       "id": "MTH.PROBML.T03",
+       "name": "Bayes, MLE and MAP"
+      },
+      {
+       "id": "MTH.PROBML.T04",
+       "name": "Conjugate priors and Bayesian regression"
+      },
+      {
+       "id": "MTH.PROBML.T05",
+       "name": "Naive Bayes, latent variables, EM"
+      },
+      {
+       "id": "MTH.PROBML.T06",
+       "name": "Markov chains and MCMC"
+      },
+      {
+       "id": "MTH.PROBML.T07",
+       "name": "Variational inference and sampling"
+      },
+      {
+       "id": "MTH.PROBML.T08",
+       "name": "Concentration inequalities, LLN and CLT"
+      },
+      {
+       "id": "MTH.PROBML.T09",
+       "name": "Numerical stability and calibration"
+      }
+     ]
+    },
+    {
+     "id": "MTH.INFO",
+     "name": "Information Theory",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MATH_CORE": true
+     },
+     "topics": [
+      {
+       "id": "MTH.INFO.T01",
+       "name": "Self-information and entropy"
+      },
+      {
+       "id": "MTH.INFO.T02",
+       "name": "Joint, conditional entropy, chain rule"
+      },
+      {
+       "id": "MTH.INFO.T03",
+       "name": "Mutual information"
+      },
+      {
+       "id": "MTH.INFO.T04",
+       "name": "KL divergence"
+      },
+      {
+       "id": "MTH.INFO.T05",
+       "name": "Cross-entropy and MLE"
+      },
+      {
+       "id": "MTH.INFO.T06",
+       "name": "Jensen–Shannon, data processing"
+      },
+      {
+       "id": "MTH.INFO.T07",
+       "name": "Source coding and Huffman"
+      },
+      {
+       "id": "MTH.INFO.T08",
+       "name": "Channel capacity"
+      },
+      {
+       "id": "MTH.INFO.T09",
+       "name": "ML applications"
+      },
+      {
+       "id": "MTH.INFO.T10",
+       "name": "Quantum preview"
+      }
+     ]
+    },
+    {
+     "id": "MTH.STATLEARN",
+     "name": "Statistical Learning and DS Statistics",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MATH_CORE": true
+     },
+     "topics": [
+      {
+       "id": "MTH.STATLEARN.T01",
+       "name": "Supervised learning setup"
+      },
+      {
+       "id": "MTH.STATLEARN.T02",
+       "name": "Bias–variance, over/underfitting, capacity"
+      },
+      {
+       "id": "MTH.STATLEARN.T03",
+       "name": "VC dimension and PAC learning"
+      },
+      {
+       "id": "MTH.STATLEARN.T04",
+       "name": "Regularisation: ridge, lasso, elastic net"
+      },
+      {
+       "id": "MTH.STATLEARN.T05",
+       "name": "Validation: cross-validation and bootstrap"
+      },
+      {
+       "id": "MTH.STATLEARN.T06",
+       "name": "Ensembles: bagging, random forests, boosting"
+      },
+      {
+       "id": "MTH.STATLEARN.T07",
+       "name": "Evaluation metrics and class imbalance"
+      },
+      {
+       "id": "MTH.STATLEARN.T08",
+       "name": "Logistic regression and kernel methods"
+      },
+      {
+       "id": "MTH.STATLEARN.T09",
+       "name": "Curse of dimensionality and leakage"
+      },
+      {
+       "id": "MTH.STATLEARN.T10",
+       "name": "A/B testing, multiple testing, causality"
+      }
+     ]
+    },
+    {
+     "id": "MTH.FOURIER",
+     "name": "Complex Numbers, Fourier, Signals",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MATH_CORE": true
+     },
+     "topics": [
+      {
+       "id": "MTH.FOURIER.T01",
+       "name": "Complex numbers: algebra"
+      },
+      {
+       "id": "MTH.FOURIER.T02",
+       "name": "Polar form, Euler, De Moivre"
+      },
+      {
+       "id": "MTH.FOURIER.T03",
+       "name": "Roots of unity"
+      },
+      {
+       "id": "MTH.FOURIER.T04",
+       "name": "Inner product on ℂⁿ, Hermitian and unitary (preview)"
+      },
+      {
+       "id": "MTH.FOURIER.T05",
+       "name": "Fourier series"
+      },
+      {
+       "id": "MTH.FOURIER.T06",
+       "name": "Fourier transform and properties"
+      },
+      {
+       "id": "MTH.FOURIER.T07",
+       "name": "DFT and FFT"
+      },
+      {
+       "id": "MTH.FOURIER.T08",
+       "name": "Convolution and FFT multiplication"
+      },
+      {
+       "id": "MTH.FOURIER.T09",
+       "name": "Sampling, aliasing and filters"
+      },
+      {
+       "id": "MTH.FOURIER.T10",
+       "name": "Applications: CNNs, positional encodings, QFT"
+      }
+     ]
+    },
+    {
+     "id": "MTH.NUMER",
+     "name": "Numerical Methods",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MATH_CORE": true
+     },
+     "topics": [
+      {
+       "id": "MTH.NUMER.T01",
+       "name": "Floating point (IEEE 754)"
+      },
+      {
+       "id": "MTH.NUMER.T02",
+       "name": "Errors, conditioning, stability"
+      },
+      {
+       "id": "MTH.NUMER.T03",
+       "name": "Root finding"
+      },
+      {
+       "id": "MTH.NUMER.T04",
+       "name": "Interpolation"
+      },
+      {
+       "id": "MTH.NUMER.T05",
+       "name": "Numerical differentiation"
+      },
+      {
+       "id": "MTH.NUMER.T06",
+       "name": "Numerical integration"
+      },
+      {
+       "id": "MTH.NUMER.T07",
+       "name": "Solving linear systems Ax = b"
+      },
+      {
+       "id": "MTH.NUMER.T08",
+       "name": "Eigenvalue algorithms"
+      },
+      {
+       "id": "MTH.NUMER.T09",
+       "name": "ODEs and Monte Carlo integration"
+      },
+      {
+       "id": "MTH.NUMER.T10",
+       "name": "Automatic differentiation and mixed precision"
+      }
+     ]
+    },
+    {
+     "id": "MTH.GRAPHS",
+     "name": "Graph Theory",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MATH_CORE": true
+     },
+     "topics": [
+      {
+       "id": "MTH.GRAPHS.T01",
+       "name": "Definitions, degree and representations"
+      },
+      {
+       "id": "MTH.GRAPHS.T02",
+       "name": "Paths, connectivity, components"
+      },
+      {
+       "id": "MTH.GRAPHS.T03",
+       "name": "Trees and spanning trees"
+      },
+      {
+       "id": "MTH.GRAPHS.T04",
+       "name": "Minimum spanning tree"
+      },
+      {
+       "id": "MTH.GRAPHS.T05",
+       "name": "Shortest paths"
+      },
+      {
+       "id": "MTH.GRAPHS.T06",
+       "name": "DAGs and topological order"
+      },
+      {
+       "id": "MTH.GRAPHS.T07",
+       "name": "Bipartite graphs and matching"
+      },
+      {
+       "id": "MTH.GRAPHS.T08",
+       "name": "Network flow"
+      },
+      {
+       "id": "MTH.GRAPHS.T09",
+       "name": "Euler, Hamilton, planarity, colouring"
+      },
+      {
+       "id": "MTH.GRAPHS.T10",
+       "name": "Spectral graph theory, PageRank, GNNs, complexity"
+      }
+     ]
+    },
+    {
+     "id": "MTH.QUANTUM",
+     "name": "Mathematics of Quantum Computing",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "MATH_CORE": true
+     },
+     "topics": [
+      {
+       "id": "MTH.QUANTUM.T01",
+       "name": "Hilbert space and Dirac notation"
+      },
+      {
+       "id": "MTH.QUANTUM.T02",
+       "name": "Qubit, phase and the Bloch sphere"
+      },
+      {
+       "id": "MTH.QUANTUM.T03",
+       "name": "Measurement and observables"
+      },
+      {
+       "id": "MTH.QUANTUM.T04",
+       "name": "Unitary evolution and single-qubit gates"
+      },
+      {
+       "id": "MTH.QUANTUM.T05",
+       "name": "Tensor products and multi-qubit states"
+      },
+      {
+       "id": "MTH.QUANTUM.T06",
+       "name": "CNOT, entanglement, no-cloning, protocols"
+      },
+      {
+       "id": "MTH.QUANTUM.T07",
+       "name": "Density matrices, mixed states, partial trace"
+      },
+      {
+       "id": "MTH.QUANTUM.T08",
+       "name": "Quantum algorithms"
+      },
+      {
+       "id": "MTH.QUANTUM.T09",
+       "name": "Complexity, noise and error correction"
+      },
+      {
+       "id": "MTH.QUANTUM.T10",
+       "name": "Variational algorithms and the QML link"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "QNT",
+   "name": "Quantitative Aptitude",
+   "chapters": [
+    {
+     "id": "QNT.ARITH1",
+     "name": "Arithmetic I",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "QUANT": true
+     },
+     "topics": [
+      {
+       "id": "QNT.ARITH1.T01",
+       "name": "Number system and divisibility"
+      },
+      {
+       "id": "QNT.ARITH1.T02",
+       "name": "Factors, HCF and LCM"
+      },
+      {
+       "id": "QNT.ARITH1.T03",
+       "name": "Remainders and unit digits"
+      },
+      {
+       "id": "QNT.ARITH1.T04",
+       "name": "Simplification: BODMAS and approximation"
+      },
+      {
+       "id": "QNT.ARITH1.T05",
+       "name": "Surds, indices, squares, cubes and roots"
+      },
+      {
+       "id": "QNT.ARITH1.T06",
+       "name": "Percentages"
+      },
+      {
+       "id": "QNT.ARITH1.T07",
+       "name": "Ratio, proportion and partnership"
+      },
+      {
+       "id": "QNT.ARITH1.T08",
+       "name": "Averages"
+      },
+      {
+       "id": "QNT.ARITH1.T09",
+       "name": "Ages"
+      },
+      {
+       "id": "QNT.ARITH1.T10",
+       "name": "Mixtures and alligation"
+      }
+     ]
+    },
+    {
+     "id": "QNT.ARITH2",
+     "name": "Arithmetic II",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "QUANT": true
+     },
+     "topics": [
+      {
+       "id": "QNT.ARITH2.T01",
+       "name": "Profit and loss: core"
+      },
+      {
+       "id": "QNT.ARITH2.T02",
+       "name": "Marked price and discount"
+      },
+      {
+       "id": "QNT.ARITH2.T03",
+       "name": "Simple interest"
+      },
+      {
+       "id": "QNT.ARITH2.T04",
+       "name": "Compound interest"
+      },
+      {
+       "id": "QNT.ARITH2.T05",
+       "name": "Time and work"
+      },
+      {
+       "id": "QNT.ARITH2.T06",
+       "name": "Pipes, cisterns, wages"
+      },
+      {
+       "id": "QNT.ARITH2.T07",
+       "name": "Speed, time, distance"
+      },
+      {
+       "id": "QNT.ARITH2.T08",
+       "name": "Trains"
+      },
+      {
+       "id": "QNT.ARITH2.T09",
+       "name": "Boats, races, circular tracks"
+      },
+      {
+       "id": "QNT.ARITH2.T10",
+       "name": "Clocks and calendars"
+      }
+     ]
+    },
+    {
+     "id": "QNT.ALGEBRA",
+     "name": "Algebra, Equations, Sequences",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "QUANT": true
+     },
+     "topics": [
+      {
+       "id": "QNT.ALGEBRA.T01",
+       "name": "Algebraic identities"
+      },
+      {
+       "id": "QNT.ALGEBRA.T02",
+       "name": "x + 1/x tricks"
+      },
+      {
+       "id": "QNT.ALGEBRA.T03",
+       "name": "Polynomials: remainder and factor theorem"
+      },
+      {
+       "id": "QNT.ALGEBRA.T04",
+       "name": "Linear equations and value putting"
+      },
+      {
+       "id": "QNT.ALGEBRA.T05",
+       "name": "Quadratic equations"
+      },
+      {
+       "id": "QNT.ALGEBRA.T06",
+       "name": "Bank style: compare x and y"
+      },
+      {
+       "id": "QNT.ALGEBRA.T07",
+       "name": "Inequalities and modulus"
+      },
+      {
+       "id": "QNT.ALGEBRA.T08",
+       "name": "AP, GP, HP"
+      },
+      {
+       "id": "QNT.ALGEBRA.T09",
+       "name": "Logarithms, surds and indices"
+      },
+      {
+       "id": "QNT.ALGEBRA.T10",
+       "name": "Functions and coordinate geometry"
+      }
+     ]
+    },
+    {
+     "id": "QNT.GEOM",
+     "name": "Geometry, Trigonometry, Mensuration",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "QUANT": true
+     },
+     "topics": [
+      {
+       "id": "QNT.GEOM.T01",
+       "name": "Lines and angles"
+      },
+      {
+       "id": "QNT.GEOM.T02",
+       "name": "Triangles: congruence, similarity, theorems"
+      },
+      {
+       "id": "QNT.GEOM.T03",
+       "name": "Triangle centres and area formulas"
+      },
+      {
+       "id": "QNT.GEOM.T04",
+       "name": "Quadrilaterals and polygons"
+      },
+      {
+       "id": "QNT.GEOM.T05",
+       "name": "Circles"
+      },
+      {
+       "id": "QNT.GEOM.T06",
+       "name": "Trigonometry: ratios and identities"
+      },
+      {
+       "id": "QNT.GEOM.T07",
+       "name": "Heights and distances"
+      },
+      {
+       "id": "QNT.GEOM.T08",
+       "name": "2D mensuration"
+      },
+      {
+       "id": "QNT.GEOM.T09",
+       "name": "3D mensuration"
+      },
+      {
+       "id": "QNT.GEOM.T10",
+       "name": "Effect of percentage change in dimensions"
+      }
+     ]
+    },
+    {
+     "id": "QNT.DI",
+     "name": "Data Interpretation and Sufficiency",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "QUANT": true
+     },
+     "topics": [
+      {
+       "id": "QNT.DI.T01",
+       "name": "Types of DI and reading strategy"
+      },
+      {
+       "id": "QNT.DI.T02",
+       "name": "Percentages and calculation shortcuts"
+      },
+      {
+       "id": "QNT.DI.T03",
+       "name": "Change, growth and CAGR"
+      },
+      {
+       "id": "QNT.DI.T04",
+       "name": "Ratios, averages and weighted averages"
+      },
+      {
+       "id": "QNT.DI.T05",
+       "name": "Pie charts and angles"
+      },
+      {
+       "id": "QNT.DI.T06",
+       "name": "Data sufficiency"
+      },
+      {
+       "id": "QNT.DI.T07",
+       "name": "Quantity comparison"
+      },
+      {
+       "id": "QNT.DI.T08",
+       "name": "Approximation and simplification"
+      },
+      {
+       "id": "QNT.DI.T09",
+       "name": "Number series"
+      }
+     ]
+    },
+    {
+     "id": "QNT.ADVQ",
+     "name": "Permutations, Probability, Advanced",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "QUANT": true
+     },
+     "topics": [
+      {
+       "id": "QNT.ADVQ.T01",
+       "name": "Counting principles"
+      },
+      {
+       "id": "QNT.ADVQ.T02",
+       "name": "Permutations and arrangements"
+      },
+      {
+       "id": "QNT.ADVQ.T03",
+       "name": "Circular arrangements"
+      },
+      {
+       "id": "QNT.ADVQ.T04",
+       "name": "Combinations and selections"
+      },
+      {
+       "id": "QNT.ADVQ.T05",
+       "name": "Distribution of objects"
+      },
+      {
+       "id": "QNT.ADVQ.T06",
+       "name": "Geometry, grid counting and puzzle-style quant"
+      },
+      {
+       "id": "QNT.ADVQ.T07",
+       "name": "Probability basics"
+      },
+      {
+       "id": "QNT.ADVQ.T08",
+       "name": "Conditional probability, Bayes, odds and expected value"
+      },
+      {
+       "id": "QNT.ADVQ.T09",
+       "name": "Set theory and Venn diagrams"
+      },
+      {
+       "id": "QNT.ADVQ.T10",
+       "name": "Speed maths and mental calculation for OAs"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SQL",
+   "name": "SQL",
+   "chapters": [
+    {
+     "id": "SQL.CORE",
+     "name": "Relational core and SELECT",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "SQL": true
+     },
+     "topics": [
+      {
+       "id": "SQL.CORE.T01",
+       "name": "Relational model: relations, tuples, keys, bag vs set"
+      },
+      {
+       "id": "SQL.CORE.T02",
+       "name": "Logical processing order vs written order"
+      },
+      {
+       "id": "SQL.CORE.T03",
+       "name": "SELECT, FROM, WHERE and aliases"
+      },
+      {
+       "id": "SQL.CORE.T04",
+       "name": "DISTINCT and ORDER BY (NULL ordering, ordinals, collation)"
+      },
+      {
+       "id": "SQL.CORE.T05",
+       "name": "LIMIT, OFFSET, FETCH and keyset pagination"
+      },
+      {
+       "id": "SQL.CORE.T06",
+       "name": "NULL and three-valued logic"
+      },
+      {
+       "id": "SQL.CORE.T07",
+       "name": "Predicates: IN, BETWEEN, LIKE and escaping"
+      },
+      {
+       "id": "SQL.CORE.T08",
+       "name": "CASE expressions: searched vs simple, evaluation"
+      },
+      {
+       "id": "SQL.CORE.T09",
+       "name": "Operators, types, casting and integer division"
+      },
+      {
+       "id": "SQL.CORE.T10",
+       "name": "Relational algebra mapping (σ, π, ⋈, ρ)"
+      }
+     ]
+    },
+    {
+     "id": "SQL.JOINS",
+     "name": "Joins and set operations",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "SQL": true
+     },
+     "topics": [
+      {
+       "id": "SQL.JOINS.T01",
+       "name": "The join model and inner join"
+      },
+      {
+       "id": "SQL.JOINS.T02",
+       "name": "Outer joins and ON versus WHERE"
+      },
+      {
+       "id": "SQL.JOINS.T03",
+       "name": "CROSS, self, NATURAL and USING joins"
+      },
+      {
+       "id": "SQL.JOINS.T04",
+       "name": "Non-equi and range joins; NULL keys never match"
+      },
+      {
+       "id": "SQL.JOINS.T05",
+       "name": "Semi-joins and anti-joins"
+      },
+      {
+       "id": "SQL.JOINS.T06",
+       "name": "Fan-out and duplicate-key diagnosis"
+      },
+      {
+       "id": "SQL.JOINS.T07",
+       "name": "LATERAL and CROSS APPLY"
+      },
+      {
+       "id": "SQL.JOINS.T08",
+       "name": "UNION, INTERSECT, EXCEPT and column alignment"
+      },
+      {
+       "id": "SQL.JOINS.T09",
+       "name": "Join cardinality and row-count reasoning"
+      }
+     ]
+    },
+    {
+     "id": "SQL.AGG",
+     "name": "Aggregation and grouping",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "SQL": true
+     },
+     "topics": [
+      {
+       "id": "SQL.AGG.T01",
+       "name": "Aggregate functions and NULLs"
+      },
+      {
+       "id": "SQL.AGG.T02",
+       "name": "AVG, integer division and numeric types"
+      },
+      {
+       "id": "SQL.AGG.T03",
+       "name": "GROUP BY rules and functional dependency"
+      },
+      {
+       "id": "SQL.AGG.T04",
+       "name": "WHERE versus HAVING and evaluation order"
+      },
+      {
+       "id": "SQL.AGG.T05",
+       "name": "Conditional aggregation and FILTER"
+      },
+      {
+       "id": "SQL.AGG.T06",
+       "name": "Pivot and unpivot"
+      },
+      {
+       "id": "SQL.AGG.T07",
+       "name": "GROUPING SETS, ROLLUP, CUBE and GROUPING()"
+      },
+      {
+       "id": "SQL.AGG.T08",
+       "name": "String and array aggregation, and statistical aggregates"
+      },
+      {
+       "id": "SQL.AGG.T09",
+       "name": "Grain, ratios and averages of averages"
+      },
+      {
+       "id": "SQL.AGG.T10",
+       "name": "Aggregating after a join: fan-out and double counting"
+      }
+     ]
+    },
+    {
+     "id": "SQL.SUB",
+     "name": "Subqueries and CTEs",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "SQL": true
+     },
+     "topics": [
+      {
+       "id": "SQL.SUB.T01",
+       "name": "Subquery forms: scalar, row, table"
+      },
+      {
+       "id": "SQL.SUB.T02",
+       "name": "Derived tables and LATERAL"
+      },
+      {
+       "id": "SQL.SUB.T03",
+       "name": "Correlated subqueries: cost and decorrelation"
+      },
+      {
+       "id": "SQL.SUB.T04",
+       "name": "EXISTS vs IN vs JOIN"
+      },
+      {
+       "id": "SQL.SUB.T05",
+       "name": "ANY, ALL, empty sets and NULLs"
+      },
+      {
+       "id": "SQL.SUB.T06",
+       "name": "CTEs (WITH): readability and scope"
+      },
+      {
+       "id": "SQL.SUB.T07",
+       "name": "Materialisation and optimisation fences"
+      },
+      {
+       "id": "SQL.SUB.T08",
+       "name": "Recursive CTEs: anatomy, termination, cycles"
+      },
+      {
+       "id": "SQL.SUB.T09",
+       "name": "Recursive patterns: hierarchies and series"
+      },
+      {
+       "id": "SQL.SUB.T10",
+       "name": "Nth highest salary and views vs CTEs vs temp tables"
+      }
+     ]
+    },
+    {
+     "id": "SQL.WIN",
+     "name": "Window functions",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "SQL": true
+     },
+     "topics": [
+      {
+       "id": "SQL.WIN.T01",
+       "name": "Window functions versus GROUP BY: the rows are kept"
+      },
+      {
+       "id": "SQL.WIN.T02",
+       "name": "OVER, PARTITION BY and ORDER BY: anatomy of a window"
+      },
+      {
+       "id": "SQL.WIN.T03",
+       "name": "Ranking: ROW_NUMBER, RANK, DENSE_RANK, NTILE, PERCENT_RANK, CUME_DIST"
+      },
+      {
+       "id": "SQL.WIN.T04",
+       "name": "LAG, LEAD, FIRST_VALUE, LAST_VALUE, NTH_VALUE"
+      },
+      {
+       "id": "SQL.WIN.T05",
+       "name": "Frames: ROWS, RANGE, GROUPS and the default frame"
+      },
+      {
+       "id": "SQL.WIN.T06",
+       "name": "Running totals, moving averages, percent of total, differences"
+      },
+      {
+       "id": "SQL.WIN.T07",
+       "name": "Top-N per group and filtering on window results (subquery, CTE, QUALIFY)"
+      },
+      {
+       "id": "SQL.WIN.T08",
+       "name": "Named WINDOW clause, evaluation order and cost"
+      },
+      {
+       "id": "SQL.WIN.T09",
+       "name": "Interview patterns and dialect differences"
+      }
+     ]
+    },
+    {
+     "id": "SQL.DDL",
+     "name": "DDL, DML and transactions",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "SQL": true
+     },
+     "topics": [
+      {
+       "id": "SQL.DDL.T01",
+       "name": "CREATE, ALTER, DROP and choosing data types"
+      },
+      {
+       "id": "SQL.DDL.T02",
+       "name": "Constraints: PK, FK, UNIQUE, CHECK, NOT NULL, DEFAULT, generated columns"
+      },
+      {
+       "id": "SQL.DDL.T03",
+       "name": "INSERT…SELECT, UPDATE…FROM, DELETE vs TRUNCATE vs DROP"
+      },
+      {
+       "id": "SQL.DDL.T04",
+       "name": "Upsert, MERGE and RETURNING"
+      },
+      {
+       "id": "SQL.DDL.T05",
+       "name": "Transactions and ACID"
+      },
+      {
+       "id": "SQL.DDL.T06",
+       "name": "Concurrency anomalies"
+      },
+      {
+       "id": "SQL.DDL.T07",
+       "name": "Isolation levels and PostgreSQL MVCC"
+      },
+      {
+       "id": "SQL.DDL.T08",
+       "name": "Locking, SELECT … FOR UPDATE and deadlocks"
+      },
+      {
+       "id": "SQL.DDL.T09",
+       "name": "DCL, views and materialised views"
+      }
+     ]
+    },
+    {
+     "id": "SQL.PERF",
+     "name": "Indexes and query performance",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "SQL": true
+     },
+     "topics": [
+      {
+       "id": "SQL.PERF.T01",
+       "name": "Query execution, cost-based optimisation and statistics"
+      },
+      {
+       "id": "SQL.PERF.T02",
+       "name": "Reading EXPLAIN and EXPLAIN ANALYZE"
+      },
+      {
+       "id": "SQL.PERF.T03",
+       "name": "B-tree indexes: structure and what they support"
+      },
+      {
+       "id": "SQL.PERF.T04",
+       "name": "Composite, covering and index column order"
+      },
+      {
+       "id": "SQL.PERF.T05",
+       "name": "Sargability, expression and partial indexes"
+      },
+      {
+       "id": "SQL.PERF.T06",
+       "name": "Selectivity and when the planner ignores an index"
+      },
+      {
+       "id": "SQL.PERF.T07",
+       "name": "Other index types: hash, GIN, GiST, BRIN"
+      },
+      {
+       "id": "SQL.PERF.T08",
+       "name": "Join algorithms and when each wins"
+      },
+      {
+       "id": "SQL.PERF.T09",
+       "name": "Write cost, partitioning and columnar storage"
+      },
+      {
+       "id": "SQL.PERF.T10",
+       "name": "N+1 queries and pagination cost"
+      }
+     ]
+    },
+    {
+     "id": "SQL.MODEL",
+     "name": "Data modelling for analytics",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "SQL": true
+     },
+     "topics": [
+      {
+       "id": "SQL.MODEL.T01",
+       "name": "ER modelling, cardinalities and keys"
+      },
+      {
+       "id": "SQL.MODEL.T02",
+       "name": "Normal forms 1NF to BCNF"
+      },
+      {
+       "id": "SQL.MODEL.T03",
+       "name": "Denormalisation and OLTP vs OLAP"
+      },
+      {
+       "id": "SQL.MODEL.T04",
+       "name": "Dimensional modelling: fact tables, grain and measures"
+      },
+      {
+       "id": "SQL.MODEL.T05",
+       "name": "Dimensions, star vs snowflake and the date dimension"
+      },
+      {
+       "id": "SQL.MODEL.T06",
+       "name": "Slowly changing dimensions (SCD types 0 to 3)"
+      },
+      {
+       "id": "SQL.MODEL.T07",
+       "name": "Bridge tables and many-to-many relationships"
+      },
+      {
+       "id": "SQL.MODEL.T08",
+       "name": "Data vault, one big table and ETL vs ELT"
+      },
+      {
+       "id": "SQL.MODEL.T09",
+       "name": "Idempotent incremental loads: watermark and MERGE"
+      },
+      {
+       "id": "SQL.MODEL.T10",
+       "name": "Data quality checks in SQL"
+      }
+     ]
+    },
+    {
+     "id": "SQL.TYPES",
+     "name": "Dates, strings, JSON and dialects",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "SQL": true
+     },
+     "topics": [
+      {
+       "id": "SQL.TYPES.T01",
+       "name": "Date and time types, and time zones"
+      },
+      {
+       "id": "SQL.TYPES.T02",
+       "name": "date_trunc, EXTRACT, week and month boundaries, ISO weeks"
+      },
+      {
+       "id": "SQL.TYPES.T03",
+       "name": "Intervals and date arithmetic"
+      },
+      {
+       "id": "SQL.TYPES.T04",
+       "name": "Generating a calendar (date spine) to fill gaps"
+      },
+      {
+       "id": "SQL.TYPES.T05",
+       "name": "String functions"
+      },
+      {
+       "id": "SQL.TYPES.T06",
+       "name": "Pattern matching: LIKE versus regular expressions"
+      },
+      {
+       "id": "SQL.TYPES.T07",
+       "name": "Casting, safe casts, numeric precision and rounding"
+      },
+      {
+       "id": "SQL.TYPES.T08",
+       "name": "JSON and JSONB"
+      },
+      {
+       "id": "SQL.TYPES.T09",
+       "name": "Arrays and UNNEST"
+      },
+      {
+       "id": "SQL.TYPES.T10",
+       "name": "Dialect differences that interviews test"
+      }
+     ]
+    },
+    {
+     "id": "SQL.PATTERNS",
+     "name": "Analytics and interview patterns",
+     "class": 12,
+     "exams": {
+      "JEE_MAIN": false,
+      "NEET_UG": false,
+      "IAT": false,
+      "SQL": true
+     },
+     "topics": [
+      {
+       "id": "SQL.PATTERNS.T01",
+       "name": "Top-N per group and the Nth highest"
+      },
+      {
+       "id": "SQL.PATTERNS.T02",
+       "name": "Deduplication: keep the latest row per key"
+      },
+      {
+       "id": "SQL.PATTERNS.T03",
+       "name": "Gaps and islands: streaks and consecutive days"
+      },
+      {
+       "id": "SQL.PATTERNS.T04",
+       "name": "Sessionisation: inactivity gap with LAG and a running sum"
+      },
+      {
+       "id": "SQL.PATTERNS.T05",
+       "name": "Running totals, moving averages, MoM and YoY growth"
+      },
+      {
+       "id": "SQL.PATTERNS.T06",
+       "name": "Funnels and conversion rates"
+      },
+      {
+       "id": "SQL.PATTERNS.T07",
+       "name": "Cohort retention matrix"
+      },
+      {
+       "id": "SQL.PATTERNS.T08",
+       "name": "DAU, MAU and rolling distinct users"
+      },
+      {
+       "id": "SQL.PATTERNS.T09",
+       "name": "Median and percentiles"
+      },
+      {
+       "id": "SQL.PATTERNS.T10",
+       "name": "Pairs, mutual relationships and X-but-not-Y customers"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

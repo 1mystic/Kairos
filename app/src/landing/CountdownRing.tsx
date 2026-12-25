@@ -9,12 +9,6 @@ export function CountdownRing() {
   return (
     <div ref={ref} className="ld-ring" data-shown={shown} role="img" aria-label="Countdown dial: 97 days to JEE Main">
       <svg viewBox="0 0 320 320" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="ld-ring-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" style={{ stopColor: 'var(--primary)' }} />
-            <stop offset="1" style={{ stopColor: 'var(--accent)' }} />
-          </linearGradient>
-        </defs>
         <circle cx="160" cy="160" r={R} fill="none" className="ld-ring-track" strokeWidth="14" />
         <circle
           className="ld-ring-arc"
@@ -22,7 +16,7 @@ export function CountdownRing() {
           cy="160"
           r={R}
           fill="none"
-          stroke="url(#ld-ring-grad)"
+          stroke="var(--primary)"
           strokeWidth="14"
           strokeLinecap="round"
           strokeDasharray={C}

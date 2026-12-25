@@ -68,13 +68,12 @@ export function TodayCard({ view }: { view: PlanView }) {
     <Card tone="primary" as="section" aria-labelledby="today-h">
       <div className="stack gap-loose">
         <div className="pl-hero">
-          <div className="stack gap-s1">
-            <h2 id="today-h" className="text-small font-semibold text-slate">Today</h2>
-            <span className="text-display font-bold tabular">{ctx.daysLeft}</span>
+          <h2 id="today-h" className="stack gap-s1">
+            <span className="text-display font-display tabular">{ctx.daysLeft}</span>
             <span className="text-body">
               {ctx.daysLeft === 1 ? 'day' : 'days'} to {examLabel(ctx.exam.exam)} ({prettyDate(ctx.exam.date).slice(0, -5)})
             </span>
-          </div>
+          </h2>
           <div className="stack gap-base">
             <div className="row gap-tight">
               <StatusChip status={pace.status} />

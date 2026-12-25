@@ -21,6 +21,13 @@ export const TYPE_WORDS: Record<QuestionType, string> = {
   MSQ: 'multiple correct',
   NVQ: 'numerical',
   INT: 'integer',
+  MATCH: 'match the following',
+  ASSERT_REASON: 'assertion and reason',
+  TF: 'true or false',
+  FILL: 'fill in the blank',
+  ORDER: 'put in order',
+  PAIRS: 'match the pairs',
+  WRITE: 'written answer',
 } as Record<QuestionType, string>;
 
 export const WEAK_TILT = 0.27; // core clamps to 26-29%, inside the 25-30% product rule

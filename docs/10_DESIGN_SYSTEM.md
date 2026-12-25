@@ -1,28 +1,31 @@
-# 10 · Design system (flat)
+# 10 · Design system
 
-Owner brief (2026-11-08): net, modern, clean, beautiful learner SaaS. **Flat.** Source of truth for values: `brand/tokens.css` (copied to `app/src/styles/tokens.css`), Tailwind wiring in `app/src/index.css` (`@theme`), components in `app/src/components/ui.tsx`. Raw colours live **only** in `tokens.css`.
+Owner brief (2026-11-08): net, modern, clean, beautiful learner SaaS. Restyled 2026-12-25 to a quiet reading-room look: warm paper, library green, serif titles, hairline cards. Source of truth for values: `brand/tokens.css` (copied to `app/src/styles/tokens.css`), Tailwind wiring in `app/src/index.css` (`@theme`), components in `app/src/components/ui.tsx`. Raw colours live **only** in `tokens.css`.
 
 ## rules
-1. **No borders, outlines or box-shadows. No gradients** (one exception: the landing countdown ring, indigo to saffron). Exceptions: the CBT exam UI (`src/cbt`, NTA look) and the 2px focus ring (`:focus-visible`, `index.css` and `.opt:focus-within`).
-2. Separation = **tint layers + space + type**: `paper` (page) > `surface` (white / raised) > `surface-2` (cards) > `surface-3` (fields on page, hover, tracks) ; `primary-50` for hero/selected; `accent-50` for notices. 1px `--line` rules only via `<Divider/>` / `.rule`, sparingly.
-3. **3 colours**: neutrals + indigo `#3A3FD9` (dark `#7B80FF`) + saffron `#F5A524`. No green/red. Status = words + icon + indigo/saffron. Text on saffron tint uses `accent-ink`.
-4. Inputs are filled tinted fields (`--field`: surface-2 on the page, surface inside cards/sheets). Error = accent-50 fill + icon + accent-ink text. Never red.
+1. **Edges are hairlines from tokens.** Cards, inputs and tables use `--hair` / `--hair-2`; `--shadow-lift` on hover and `--shadow-pop` on overlays are the only shadows. No gradients. Exceptions: the CBT exam UI (`src/cbt`, NTA look) and the 2px focus ring.
+2. Layers: `paper` (page) > `surface-2` (cards, hairline) > `surface` (fields, overlays); `soft` for wells and hover, `surface-3` for tracks and chips. **No card inside a card.** At most one filled `sage` panel (`Card tone="primary"`) per page.
+3. **Colours**: warm neutrals + library green `#4B6351` (dark `#A3C2A9`) + ochre `#B17A24`. Status = good / ochre / bad, always with words or an icon.
+4. Inputs are white fields with a `--hair-2` edge. Error = red edge + icon + message.
 5. Tap targets >= 44px. Motion 150-200ms ease-out, transform/opacity only; `prefers-reduced-motion` collapses it.
-6. Everything comes from tokens (enforced, see below). No page-specific spacing: use the primitives.
+6. **No em dashes and no eyebrow labels.** Use a comma, colon or new sentence. Nothing small sits above a heading to introduce it; put the fact in the heading or below it. Both are linted.
+7. **Diagrams**: a label never touches another label, a line or the edge of its box. Imported figures are corrected in `RETOUCH` (`pipeline/promptuarium/figure.py`).
+8. Everything comes from tokens (enforced, see below). No page-specific spacing: use the primitives.
 
 ## tokens
 | group | tokens |
 |---|---|
-| colour | `ink paper surface surface-2 surface-3 slate line primary primary-hover primary-active primary-50 accent accent-ink accent-50 scrim img-backing` (+ `--cbt-*`, untouched) |
+| colour | `ink slate paper surface surface-2 surface-3 soft bar side line line-2 primary primary-hover primary-active primary-50 sage accent accent-ink accent-50 good* bad* scrim img-backing` (+ `--cbt-*`, untouched) |
+| edges | `--hair` `--hair-2` `--hair-clear` `--hair-primary/good/bad/accent` `--shadow-lift` `--shadow-pop` |
 | spacing (rem) | `--space-1..8` = 4 8 12 16 24 32 48 64 px. Tailwind: `p-s4 gap-s3 mt-s6` ... (`s1..s8`). **Numeric `p-4` / `gap-3` are banned.** |
 | layout | `--gutter` 16 / 24 (md) / 32 (lg); `--card-pad` 16 / 24 (md); `--gap-card` 32 (between blocks on a page); `--gap-grid` 24 (between cards in one row/grid); `--sticky-top` (sticky navs/panes/bars: topbar + 16 on phones, 24 from lg); `--gap-section` 48, 64 from lg (landing sections); `--w-app` 1120 (1280 at 2xl, 1360 at 3xl); `--w-landing` 1120 (1360 at 3xl); `--w-reading` 720; `--w-form` 440; `--measure` 68ch |
-| radius | `--radius-card` 16, `--radius-btn` 12 (buttons, inputs), `--radius-pill` |
-| type | Plus Jakarta Sans Variable. `text-display` clamp(32px, 4vw+8px, 48px) / `text-h1` 28 / `text-h2` 22 / `text-h3` 18 / `text-body` 16 / `text-small` 14 / `text-caption` 12. Weights 400/500/600/700. Headings tracking -0.02em, `tabular` for numbers. Banned: `text-xs..text-9xl`. |
+| radius | `--radius-card` 10, `--radius-btn` 8 (buttons, inputs, rows), `--radius-tag` 6, `--radius-pill` (tracks, dots) |
+| type | Gelasio (`--font-display`: page titles 400, hero and sage-panel titles, question stems `.q-stem`), Inter (UI, body), JetBrains Mono (code), Noto Sans Devanagari. `text-display` / `text-h1` 28 / `text-h2` 22 / `text-h3` 18 / `text-body` 16 / `text-small` 14 / `text-caption` 13; page title `--fs-title`. `tabular` for numbers. Banned: `text-xs..text-9xl`. |
 | safe areas | `--safe-t/b/l/r` = `env(safe-area-inset-*)`, used by topbar, tab bar, landing header |
 
 ### breakpoints (defined once)
 `xs 480 · sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536 · 3xl 1920` (Tailwind `xs:` ... `3xl:`; CSS media queries use the same literals).
-- `< lg`: top bar + bottom tab bar (Home, Practice, Mocks, Settings). `lg-xl`: slim icon sidebar (72px, `title`/`aria-label` on items). `>= xl`: labelled 240px sidebar with "soon" pills. Items not built are muted, not links.
+- `< lg`: top bar + bottom tab bar (Home, Practice, Mocks, Settings). `lg-xl`: slim icon sidebar (72px, `title`/`aria-label` on items). `>= xl`: labelled 264px sidebar with "soon" pills. Items not built are muted, not links.
 - Large screens: `--w-app` grows modestly (1120 > 1280 > 1360), text measure stays <= 68ch (`max-w-measure`), root font scales to 17px at >= 1920 and 19px at >= 2560 (all rem tokens follow, so spacing and type scale together). Landing max width 1120 > 1360 at 3xl.
 - Phones: tab bar and header respect safe-area insets; landscape phones use the tab bar (width < 1024). Check at 320.
 
@@ -58,7 +61,7 @@ Owner feedback (2026-11-08): spacing, visual equivalence and symmetry were lacki
 
 ## Interaction model (one for every clickable thing)
 `rest -> hover -> active -> focus-visible -> disabled`, defined once in `index.css` ("THE interaction model") and tokens `--primary-hover --primary-active --tint-active`.
-- **hover** = one tint step up: neutral controls and rows `surface-2 -> surface-3`; selectable/navigational tiles, ghost buttons, menu items `-> primary-50`; filled primary `-> primary-hover`; text links `-> primary-hover` + thicker underline. Only inside `@media (hover: hover)` (touch never sticks; enforced by the test).
+- **hover** = one tint step up: neutral controls and rows `-> soft` or a green hairline; selectable/navigational tiles, ghost buttons, menu items `-> primary-50`; filled primary `-> primary-hover`; text links `-> primary-hover` + thicker underline. Only inside `@media (hover: hover)` (touch never sticks; enforced by the test).
 - **active** = one step darker (`--tint-active` = surface-3 + 8% ink; primary `--primary-active`; primary-50 + 16% primary), buttons and tiles also scale .98/.99.
 - **focus-visible** = the global 2px primary ring (unchanged).
 - **disabled** = 55% opacity and inert (`pointer-events: none`), no special cursor.
@@ -66,10 +69,10 @@ Owner feedback (2026-11-08): spacing, visual equivalence and symmetry were lacki
 - Classes: `.btn*` (Button, LinkButton, IconButton), `.tile`, `.tab`, `.nav-item`, `.tabbar-item`, `.menu-item`, `.pill-btn` (chips that are buttons, `aria-pressed`/`aria-checked`), `.check-row` (checkbox/radio rows), `.link-row` (list rows that are links), `.text-link` (inline text-button), `.brand`, `.u-step`, `.u-exam-opt`, `.sel-opt`, summary/details (`.ld-qa`). A raw `<button>` in page files must carry one of these (test).
 
 ## Select (custom dropdown)
-`Select` / `SelectField` keep the native API (`value`, `defaultValue`, `onChange(e)` with `e.target.value`, `<option>`/`<optgroup>` children, `invalid`, `aria-*`). A visually hidden native `<select>` stays the source of truth (forms, label association, tests, `userEvent.selectOptions`); the visible control is a flat tinted `role=combobox` button plus a `role=listbox` popover: arrows, Home/End, type-ahead, Enter/Space, Esc (stops propagation so it does not close a modal), Tab, outside click, scrolls at 18rem, flips above when < 300px below and more room above, 44px rows, selected row = primary-50 + check, hover row = tint step. **Decision: no native fallback on touch**: one look and one behaviour everywhere; rows are 44px and the list scrolls, so it is as usable as the OS picker and keeps the product flat. Never write a raw `<select>` (test), except the exam runner.
+`Select` / `SelectField` keep the native API (`value`, `defaultValue`, `onChange(e)` with `e.target.value`, `<option>`/`<optgroup>` children, `invalid`, `aria-*`). A visually hidden native `<select>` stays the source of truth (forms, label association, tests, `userEvent.selectOptions`); the visible control is a hairline `role=combobox` button plus a `role=listbox` popover: arrows, Home/End, type-ahead, Enter/Space, Esc (stops propagation so it does not close a modal), Tab, outside click, scrolls at 18rem, flips above when < 300px below and more room above, 44px rows, selected row = primary-50 + check, hover row = tint step. **Decision: no native fallback on touch**: one look and one behaviour everywhere; rows are 44px and the list scrolls, so it is as usable as the OS picker. Never write a raw `<select>` (test), except the exam runner.
 
 ## Sidebar brand
-Desktop sidebar starts with `.brand`: mark (icon rail >= 1024) or mark + "Kairos" + tagline (labelled >= 1280), links to `/`, 64px tall = the top-bar height, `surface-3` tint on the `surface-2` rail. Wordmarks are live text (`Brand`), never the raster logo on tints (it was invisible in dark mode).
+Desktop sidebar starts with `.brand`: mark (icon rail >= 1024) or mark + "Kairos" + tagline (labelled >= 1280), links to `/`, 64px tall = the top-bar height. Wordmarks are live text (`Brand`), never the raster logo on tints (it was invisible in dark mode).
 
 ## For feature agents (onboarding, plan, analysis, diagnostic, practice, mocks)
 Checklist before you ship a screen:
@@ -87,23 +90,22 @@ Checklist before you ship a screen:
 - Vertical rhythm: blocks in a `Page` are 32px apart; cards in a row 24px; card internals 16px.
 
 ## enforcement
-`app/src/styles/consistency.test.ts` scans `src/**/*.{tsx,css}` (not tests, `tokens.css`, `cbt/`, `landing/PaletteDemo.tsx`, `landing/cbtDemo.css`) and fails on: hex colours, `border`/`divide`/`shadow`/`ring`/`outline` utilities or CSS, gradients, arbitrary Tailwind values (`p-[13px]`), numeric spacing utilities, `text-sm`-style sizes, raw px/rem in CSS margin/padding/gap/font-size. `app/e2e/responsive.spec.ts` fails on horizontal overflow for public pages at 320-2560.
+`app/src/styles/consistency.test.ts` scans `src/**/*.{tsx,css}` (not tests, `tokens.css`, `cbt/`, `landing/PaletteDemo.tsx`, `landing/cbtDemo.css`) and fails on: hex colours, borders or shadows that bypass the `--hair*` / `--shadow-*` tokens, `ring`/`outline` utilities, gradients, em dashes, eyebrow labels, arbitrary Tailwind values (`p-[13px]`), numeric spacing utilities, `text-sm`-style sizes, raw px/rem in CSS margin/padding/gap/font-size. `app/e2e/responsive.spec.ts` fails on horizontal overflow for public pages at 320-2560.
 
 ## do / don't
-- Do separate with tint layers; do use `Divider` only when whitespace is not enough; do pair status colour with a word and icon.
-- Don't add a border "just for contrast"; pick the next tint. Don't add `shadow`. Don't hard-code px, hex or one-off margins. Don't use red/green.
+- Do separate with hairline cards and space; do use `Divider` only when whitespace is not enough; do pair status colour with a word and icon.
+- Don't write a raw border or shadow: use `--hair*` and `--shadow-lift/pop`. Don't nest a hairline card in a card. Don't hard-code px, hex or one-off margins.
 - Diagram images keep a white backing (`--img-backing`) in dark mode (deliberate, borderless).
 
 
 ## Semantic status colours (owner update)
-Brand palette stays neutrals + indigo + saffron. **Green (good) and red (bad) are now allowed for status** to communicate meaning faster: correct/wrong answers, success/error states, on-track/behind, saved/failed, improved/declined, destructive buttons. Always pair colour with an icon or words; text on tinted backgrounds uses `--good-ink`/`--bad-ink`; solid buttons use `btn-success`/`btn-danger` with `--on-good`/`--on-bad`. Tokens: `brand/tokens.css` (`--good*`, `--bad*`, light + dark); classes: `app/src/styles/semantic.css`; Tailwind utilities `bg-good-50`, `text-good-ink`, `bg-bad`, `text-on-bad`, etc. Flat rules still apply (no borders, shadows, gradients). Do not use green/red for decoration or for brand/interactive elements (those stay indigo).
+Brand palette is warm neutrals + library green + ochre. **Good (green) and bad (brick) mark status** to communicate meaning faster: correct/wrong answers, success/error states, on-track/behind, saved/failed, improved/declined, destructive buttons. Always pair colour with an icon or words; text on tinted backgrounds uses `--good-ink`/`--bad-ink`; solid buttons use `btn-success`/`btn-danger` with `--on-good`/`--on-bad`. Tokens: `brand/tokens.css` (`--good*`, `--bad*`, light + dark); classes: `app/src/styles/semantic.css`; Tailwind utilities `bg-good-50`, `text-good-ink`, `bg-bad`, `text-on-bad`, etc. Do not use status colours for decoration.
 
 
 ## Colour contrast (WCAG 2.2)
 Audited with `python3 scripts/contrast_audit.py brand/tokens.css` (pure math over every text/background pair in both themes; re-run after ANY token change).
 - **Text: every pair passes AA (≥4.5:1) in light and dark**, secondary text (`slate`) reaches ≥7:1 on `paper`/`surface` (AAA) and ≥5.5:1 on the raised tints; `ink` on every surface is ≥12:1.
 - Status text uses the `-ink` variants (`good-ink`, `bad-ink`, `accent-ink`) on their tints (≥4.5:1); filled buttons use `on-primary` / `on-good` / `on-bad` (≥4.5:1 incl. hover and pressed).
-- Dark-mode primary (`#A3A7FF`) is lighter than before so indigo text/links pass on every raised surface.
 - Placeholder text is NOT faded (no opacity) so it keeps its contrast; disabled/inactive controls are exempt from WCAG and may be faded.
-- **Known, accepted limits (non-text, WCAG 1.4.11):** the borderless tint steps (card vs page, field vs card, track vs surface) are 1.1–1.5:1 by design (flat system, no borders). Fields are identified by their label, text and the 2px focus ring (≥3:1 on all surfaces), not by their edge. Saffron fills on light backgrounds (1.8:1) are decorative/paired with text; meaningful graphics use `accent-ink`.
+- **Known, accepted limits (non-text, WCAG 1.4.11):** hairlines and tint steps (card vs page, field vs card, track vs surface) are quiet by design. Fields are identified by their label, text and the 2px focus ring (≥3:1 on all surfaces), not by their edge. Ochre fills are paired with text; meaningful graphics use `accent-ink`.
 - The CBT exam screen keeps its NTA palette (`--cbt-*`), outside this audit.

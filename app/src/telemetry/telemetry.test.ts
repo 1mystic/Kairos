@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CAPS, addCounts, sessionCounts, localDay, normalize, shouldFlush, takeBatch, type Counts } from './logic';
+import { CAPS, addCounts, dayInWindow, sessionCounts, localDay, normalize, shouldFlush, takeBatch, type Counts } from './logic';
 import { Telemetry, TELEMETRY_KEY, type StatsAdapter } from './telemetry';
 
 function setup(opts: { uid?: string | null; online?: boolean; seen?: boolean } = {}) {
@@ -133,5 +133,57 @@ describe('per-exam session counter', () => {
     expect(sessionCounts({ exam: 'GATE_DA', answered: 5, correct: 3 })).toEqual({ sessions: 1, questions: 5, correct: 3, sessions_GATE_DA: 1 });
     expect(sessionCounts({ exam: 'SOME_OTHER', answered: 5, correct: 3 })).toEqual({ sessions: 1, questions: 5, correct: 3 });
     expect(sessionCounts({ exam: 'IAT', answered: 1, correct: 1 })).toMatchObject({ sessions_IAT: 1 });
+  });
+});
+
+describe('per-exam counters for the newer exams', () => {
+  it('BHEL_IT and MPPSC_PRE have their own capped counters', () => {
+    expect(sessionCounts({ exam: 'BHEL_IT', answered: 4, correct: 2 })).toEqual({ sessions: 1, questions: 4, correct: 2, sessions_BHEL_IT: 1 });
+    expect(sessionCounts({ exam: 'MPPSC_PRE', answered: 4, correct: 2 })).toMatchObject({ sessions_MPPSC_PRE: 1 });
+    expect(sessionCounts({ exam: 'MPPSC_MAINS', answered: 4, correct: 2 })).not.toHaveProperty('sessions_MPPSC_MAINS');
+    expect(CAPS.sessions_BHEL_IT).toBe(50);
+    expect(CAPS.sessions_MPPSC_PRE).toBe(50);
+    expect(normalize({ sessions_BHEL_IT: 2, sessions_MPPSC_PRE: 1 })).toEqual({ sessions_BHEL_IT: 2, sessions_MPPSC_PRE: 1 });
+  });
+});
+
+describe('stats day window (firestore.rules accept only days near now)', () => {
+  beforeEach(() => vi.useFakeTimers({ now: new Date(2026, 10, 8, 10, 0) }));
+  afterEach(() => vi.useRealTimers());
+
+  it('dayInWindow: today and yesterday only', () => {
+    expect(dayInWindow('2026-11-08', '2026-11-08')).toBe(true);
+    expect(dayInWindow('2026-11-07', '2026-11-08')).toBe(true);
+    expect(dayInWindow('2026-11-06', '2026-11-08')).toBe(false);
+    expect(dayInWindow('2026-11-09', '2026-11-08')).toBe(false);
+    expect(dayInWindow('junk', '2026-11-08')).toBe(false);
+  });
+
+  it('drops an old pending day instead of retrying it forever, and still sends newer days', async () => {
+    const a = setup();
+    a.t.bump({ sessions: 1 });
+    vi.setSystemTime(new Date(2026, 10, 12, 10, 0)); // 4 days offline
+    a.t.bump({ sessions: 2 });
+    await a.t.flush('timer');
+    expect(a.calls.filter((c) => c.kind === 'counts').map((c) => c.day)).toEqual(['2026-11-12']);
+    expect(a.t.hasPending()).toBe(false);
+  });
+
+  it('a denied send of an in-window day still keeps it for retry', async () => {
+    const a = setup();
+    a.t.bump({ sessions: 1 });
+    a.state.failCounts = true;
+    await a.t.flush('hide');
+    expect(a.t.pending()['2026-11-08']).toEqual({ sessions: 1 });
+  });
+
+  it('prunes a stale day that was loaded from storage after a restart', async () => {
+    const a = setup();
+    a.store.set(TELEMETRY_KEY, JSON.stringify({ uid: 'u1', pending: { '2026-10-01': { sessions: 3 } }, lastFlushDay: null, activeDay: null }));
+    const t = new Telemetry({ adapter: a.adapter, storage: a.storage, now: () => new Date(), getUid: () => 'u1', isOnline: () => true });
+    expect(t.hasPending()).toBe(true);
+    await t.flush('hide');
+    expect(a.calls.filter((c) => c.kind === 'counts')).toEqual([]);
+    expect(t.hasPending()).toBe(false);
   });
 });

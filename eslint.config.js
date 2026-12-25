@@ -4,7 +4,7 @@ import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**', 'pipeline/**', 'worker/**'] },
+  { ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**', 'pipeline/**', 'worker/**', 'app/public/**' /* prebuilt static files served as they are */] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   { languageOptions: { globals: { ...globals.node } } },

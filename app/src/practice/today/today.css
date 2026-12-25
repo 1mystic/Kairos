@@ -1,6 +1,6 @@
 /* "Today's session" card on Home: the same card surface and text colours as the other dashboard cards,
    so it sits in the grid like its neighbours. Cells are a deeper shade of the card; topic cells are links and carry
-   a light translucent accent by kind (weak = saffron, warm-up = green, review = brand, mixed = none).
+   a light translucent accent by kind (weak = ochre, warm-up = green, review = brand, mixed = none).
    Flat: no borders, shadows or gradients; tokens only.
    Contrast (WCAG, scripts/contrast_audit.py math), text = ink, light / dark:
      card (surface-2)                    16.0 / 13.2

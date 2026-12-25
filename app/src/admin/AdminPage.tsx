@@ -44,7 +44,7 @@ function NotAdmin({ uid }: { uid: string | null }) {
           <div className="stack gap-loose">
             <EmptyState title="This area is for Kairos admins">Your account is not an admin yet.</EmptyState>
             <div className="stack gap-tight">
-              <span className="text-caption font-semibold uppercase tracking-wide text-slate">Your UID</span>
+              <span className="text-small text-slate">Your UID</span>
               <div className="row gap-base">
                 <code className="tabular min-w-0 break-all" data-testid="uid">{uid}</code>
                 <Button variant="secondary" size="sm" onClick={() => void copy()}>{copied ? 'Copied' : 'Copy'}</Button>

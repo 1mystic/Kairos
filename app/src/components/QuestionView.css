@@ -1,19 +1,31 @@
-/* Question content: math overflow + image cards. Flat: tint fills only. */
+/* Question content: math overflow, image cards, tables, code. The question itself is set in the serif. */
+.q-stem { font: 400 var(--fs-stem)/1.45 var(--font-display); text-wrap: pretty; }
+.q-stem .kc-table, .q-stem .kc-code { font-family: var(--font-ui); }
+.q-stem .kc-code { font-family: var(--font-mono); font-size: var(--fs-small); }
 .kc { overflow-wrap: anywhere; }
 .kc .kc-p { margin: 0 0 var(--space-2); }
 .kc .kc-p:last-child { margin-bottom: 0; }
 .kc ul { margin: var(--space-1) 0 var(--space-2) var(--space-5); list-style: disc; }
-.kc code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; background: var(--primary-50); padding: 0 var(--space-1); border-radius: var(--space-1); }
+.kc code { font-family: var(--font-mono); font-size: 0.875em; background: var(--soft); padding: 0 var(--space-1); border-radius: var(--space-1); }
 .kc .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: var(--space-1) 0; }
 .kc .katex { max-width: 100%; }
 /* diagrams are drawn on white: keep a white backing card in dark mode too, never invert (deliberate exception, borderless) */
 .kc .kc-fig { display: block; margin: var(--space-2) 0; padding: var(--space-2); background: var(--img-backing); border-radius: var(--radius-btn); max-width: 100%; width: fit-content; }
 .kc .kc-fig img { display: block; max-width: 100%; height: auto; }
-.kc .kc-code { margin: var(--space-2) 0; padding: var(--space-2) var(--space-3); background: var(--primary-50); border-radius: var(--radius-btn); overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; line-height: 1.5; white-space: pre; }
+.kc .kc-code { margin: var(--space-2) 0; padding: var(--space-2) var(--space-3); background: var(--soft); border-radius: var(--radius-btn); overflow-x: auto; font-family: var(--font-mono); font-size: 0.9em; line-height: 1.5; white-space: pre; }
 .kc .kc-code code { background: none; padding: 0; font-size: inherit; }
 .kc .kc-table-wrap { overflow-x: auto; max-width: 100%; margin: var(--space-2) 0; }
 .kc .kc-table { border-spacing: 0; font-size: 0.95em; }
-.kc .kc-table th { background: var(--surface-2); }
-.kc .kc-table tr:nth-child(even) td { background: var(--surface-2); }
-.kc .kc-table th, .kc .kc-table td { padding: var(--space-1) var(--space-3); text-align: left; }
-.kc .kc-table th { background: var(--primary-50); font-weight: 600; }
+.kc .kc-table th, .kc .kc-table td { padding: var(--space-2) var(--space-3); border-bottom: var(--hair); text-align: left; }
+.kc .kc-table th { background: var(--soft); font-weight: 600; }
+/* match the pairs: items with their letters on the left, the choices on the right (stacked on phones) */
+.pairs { display: grid; gap: var(--space-5); }
+.pair-row { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) 0; border-top: var(--hair); }
+.pair-row.opt-right, .pair-row.opt-wrong { padding-inline: var(--space-3); border-radius: var(--radius-btn); }
+.pair-row.opt-right { background: var(--good-50); }
+.pair-row.opt-wrong { background: var(--bad-50); }
+.pair-key { min-width: 44px; min-height: 44px; border: var(--hair-2); border-radius: var(--radius-btn); background: var(--surface-2); color: var(--ink); font: 500 var(--fs-small)/1 var(--font-ui); transition: background-color var(--dur) var(--ease); }
+.pair-key[aria-checked='true'] { background: var(--primary); border: var(--hair-primary); color: var(--on-primary); }
+.pair-key:disabled:not([aria-checked='true']) { opacity: 0.55; }
+@media (hover: hover) { .pair-key:not(:disabled):not([aria-checked='true']):hover { border-color: var(--primary); } }
+@media (min-width: 768px) { .pairs { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }

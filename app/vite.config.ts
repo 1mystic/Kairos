@@ -13,11 +13,11 @@ export default defineConfig({
         // and every lazy route chunk (pdf.js, analysis, admin, upload...) are cached at runtime the first time they are used,
         // so a new visitor does not download code for screens they may never open (Hosting transfer is limited on Spark).
         globPatterns: ['index.html', 'registerSW.js', 'manifest.webmanifest', 'assets/index-*.{js,css}', 'icons/*.png', '*.svg'],
-        globIgnores: ['bank/**', 'img/**'],
+        globIgnores: ['bank/**', 'notes-data/**', 'img/**'],
         // SPA fallback: any navigation is answered offline with the precached index.html (the app shell), EXCEPT
         // bank / image files and Firebase's reserved /__/ paths (the Auth popup/redirect handler must hit the network).
         navigateFallback: 'index.html',
-        navigateFallbackDenylist: [/^\/bank\//, /^\/dryrun\//, /^\/img\//, /^\/__\//, /^\/robots\.txt$/, /^\/sitemap\.xml$/],
+        navigateFallbackDenylist: [/^\/bank\//, /^\/notes-data\//, /^\/dryrun\//, /^\/img\//, /^\/__\//, /^\/robots\.txt$/, /^\/sitemap\.xml$/],
         runtimeCaching: [
           {
             // lazy route chunks (hashed, immutable): cached on first use
@@ -42,6 +42,12 @@ export default defineConfig({
             options: { cacheName: 'kairos-dsa-catalog' },
           },
           {
+            // study notes: pages already opened stay readable offline
+            urlPattern: ({ url }) => url.pathname.startsWith('/notes-data/'),
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'kairos-notes', expiration: { maxEntries: 120 }, cacheableResponse: { statuses: [0, 200] } },
+          },
+          {
             urlPattern: ({ url }) => /^\/bank\/v[^/]+\//.test(url.pathname),
             handler: 'CacheFirst',
             options: {
@@ -64,9 +70,9 @@ export default defineConfig({
       manifest: {
         name: 'Kairos',
         short_name: 'Kairos',
-        description: 'A daily plan counted back from your exam date, with exam-style practice for JEE Main, NEET UG, IAT and GATE DA.',
-        theme_color: '#3A3FD9',
-        background_color: '#FAFAF7',
+        description: 'A daily plan counted back from your exam date, with exam-style practice for JEE Main, NEET UG, IAT, GATE DA, BHEL IT/CS and MPPSC.',
+        theme_color: '#EEEDE8',
+        background_color: '#F8F7F3',
         display: 'standalone',
         start_url: '/',
         scope: '/',

@@ -14,7 +14,7 @@ export function bandLine(p: PredictedScore): string {
 
 const pct = (v: number, max: number) => `${Math.max(0, Math.min(100, (v / max) * 100))}%`;
 
-/** Flat range bar: P25-P75 as a tint block, median as a marker, target as a saffron tick. */
+/** Flat range bar: P25-P75 as a tint block, median as a marker, target as a ochre tick. */
 export function RangeBar({ p25, p50, p75, max, target }: { p25: number; p50: number; p75: number; max: number; target?: number }) {
   const lo = Math.max(0, p25);
   return (

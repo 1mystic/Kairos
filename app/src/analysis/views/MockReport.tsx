@@ -131,8 +131,8 @@ export function MockReport(props: MockReportProps) {
       <Part n={1} title="Score and trend">
         <CardGrid cols={4} dense>
           <Stat label="Score" value={<span className="tabular">{marksText(wf.actual)} / {marksText(wf.max)}</span>} hint={curPct === null ? undefined : `${pct(curPct)} of the paper`} />
-          <Stat label="Percentile" value="—" hint="Available with all-India mocks" />
-          <Stat label="Rank band" value="—" hint="Available with all-India mocks" />
+          <Stat label="Percentile" value="n/a" hint="Available with all-India mocks" />
+          <Stat label="Rank band" value="n/a" hint="Available with all-India mocks" />
           <Stat label="Time used" value={clock(a.usedMs / 60_000)} hint={lostTime > 60_000 ? `${Math.round(lostTime / 60_000)} min left unused` : 'Nearly all of the 3 hours'} />
         </CardGrid>
         {attempts.length >= 2 ? (

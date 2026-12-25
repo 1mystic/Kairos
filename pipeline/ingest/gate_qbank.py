@@ -61,6 +61,22 @@ _ALT = json.loads((QB / "figures.json").read_text(encoding="utf-8"))
 _NOTES: list[str] = []
 
 
+# House style: no em dashes. Exact edits, because each one needs different punctuation.
+_DASH_EDITS = [
+    ("15 balls \u2014 impossible", "15 balls, impossible"), ("gap method \u2014 place", "gap method: place"), (" \u2014 same answer", ", same answer"),
+    ("in order \u2014 and 0", "in order, and 0"), ("coins \u2014 fair, or two-headed \u2014 is", "coins (fair or two-headed) is"),
+    (" \u2014 variances add", "; variances add"), ("two-sided \u2014 the", "two-sided; the"), (" \u2014 still reject", ", still reject"),
+]
+
+
+def no_em_dash(text: str) -> str:
+    for a, b in _DASH_EDITS:
+        text = text.replace(a, b)
+    if "\u2014" in text:
+        raise ValueError("em dash left in the GATE DA bank: add an edit to _DASH_EDITS")
+    return text
+
+
 def qid(src_id: str) -> str:
     return "q_" + hashlib.sha1(f"gate_da_qbank|{src_id}".encode()).hexdigest()[:12]
 
@@ -345,7 +361,7 @@ def main(argv=None) -> int:
         nat_fmt[info.get("nat_format") or "choice"] += 1
         chapter_how[info.get("chapter_how")] += 1
 
-    OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    OUT.write_text(no_em_dash(json.dumps(out, indent=1, ensure_ascii=False)) + "\n", encoding="utf-8")
     QUAR.write_text(json.dumps(quar, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     IDMAP.write_text(json.dumps(idmap, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print("records", len(recs), "converted", len(out), "quarantined", len(quar))

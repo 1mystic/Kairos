@@ -15,6 +15,8 @@ export const DIAG_PRIOR: ChapterTheta = { θ: 0, rd: 1.5 };
 export const DIAG_TIME_BUDGET_S = 40 * 60;
 export const DIAG_ITEMS_PER_CHAPTER = 2;
 const DEFAULT_TIME_S = 90;
+/** The diagnostic screen only has option and number inputs. */
+const DIAG_UNSUPPORTED = new Set<string>(['FILL', 'ORDER', 'PAIRS', 'WRITE']);
 
 const sigmoid = (x: number): number => 1 / (1 + Math.exp(-x));
 
@@ -75,7 +77,7 @@ export function nextDiagnosticItem(inp: DiagnosticInput): DiagnosticNext {
     const t = inp.theta[ch] ?? DIAG_PRIOR;
     let best: { q: Question; info: number } | null = null;
     for (const q of inp.bank) {
-      if (q.tax?.chapter !== ch || seen.has(q.id) || q.status === 'quarantined') continue;
+      if (q.tax?.chapter !== ch || seen.has(q.id) || q.status === 'quarantined' || DIAG_UNSUPPORTED.has(q.type)) continue;
       const p = sigmoid(t.θ - itemB(q));
       const info = p * (1 - p);
       if (!best || info > best.info + 1e-12) best = { q, info };

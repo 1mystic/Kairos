@@ -7,7 +7,7 @@ import { Chart, pct } from '../charts/primitives';
 
 const BAND_WORD: Record<MasteryBand, string> = { unknown: 'Not enough data', low: 'Needs work', mid: 'Steady', good: 'Good', strong: 'Strong' };
 const BAND_BG: Record<MasteryBand, string> = {
-  unknown: 'bg-surface text-ink', low: 'bg-accent-50 text-ink', mid: 'bg-surface-3 text-ink', good: 'bg-primary-50 text-ink', strong: 'bg-primary text-surface',
+  unknown: 'bg-soft text-ink', low: 'bg-accent-50 text-ink', mid: 'bg-surface-3 text-ink', good: 'bg-primary-50 text-ink', strong: 'bg-primary text-surface',
 };
 const CONFIDENCE_WORD = { none: 'No attempts yet', not_enough_data: 'Not enough data to say', rough: 'A rough estimate', confident: 'A confident estimate' } as const;
 

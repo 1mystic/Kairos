@@ -1,4 +1,5 @@
 import { initializeApp, type FirebaseApp } from 'firebase/app';
+import { initAppCheck } from './appCheck';
 import { connectAuthEmulator, getAuth, type Auth } from 'firebase/auth';
 import {
   connectFirestoreEmulator,
@@ -87,6 +88,7 @@ export function getServices(): Services {
     messagingSenderId: cfg('VITE_FIREBASE_MESSAGING_SENDER_ID'),
     appId: cfg('VITE_FIREBASE_APP_ID') || 'demo-app',
   });
+  initAppCheck(app, env.VITE_RECAPTCHA_SITE_KEY as string | undefined, useEmulators);
   const auth = getAuth(app);
   const db = initializeFirestore(app, {
     localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),

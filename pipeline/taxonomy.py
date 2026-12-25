@@ -10,8 +10,10 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .paths import TAXONOMY_PATH
 
-SubjectId = Literal["PHY", "CHE", "MAT", "BOT", "ZOO", "GA", "PRS", "LA", "CO", "PDS", "DBW", "ML", "AI", "ALG", "SD", "MSD"]
-EXAMS = ("JEE_MAIN", "NEET_UG", "IAT", "GATE_DA", "DSA_INTERVIEW", "SYS_DESIGN", "ML_SYS_DESIGN")
+SubjectId = Literal["PHY", "CHE", "MAT", "BOT", "ZOO", "GA", "PRS", "LA", "CO", "PDS", "DBW", "ML", "AI", "ALG", "SD", "MSD",
+                    "BHT", "BHA", "MPG", "MGA", "MPM", "STA", "MTH", "QNT", "SQL"]
+EXAMS = ("JEE_MAIN", "NEET_UG", "IAT", "GATE_DA", "DSA_INTERVIEW", "SYS_DESIGN", "ML_SYS_DESIGN",
+         "BHEL_IT", "MPPSC_PRE", "MPPSC_MAINS", "STATS", "MATH_CORE", "QUANT", "SQL")
 
 
 class Topic(BaseModel):
@@ -29,6 +31,13 @@ class ExamFlags(BaseModel):
     DSA_INTERVIEW: bool = False
     SYS_DESIGN: bool = False
     ML_SYS_DESIGN: bool = False
+    BHEL_IT: bool = False
+    MPPSC_PRE: bool = False
+    MPPSC_MAINS: bool = False
+    STATS: bool = False
+    MATH_CORE: bool = False
+    QUANT: bool = False
+    SQL: bool = False
 
 
 class Chapter(BaseModel):
