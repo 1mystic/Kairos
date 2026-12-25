@@ -9,6 +9,7 @@ import { BacklogDemo } from './BacklogDemo';
 import { useReveal } from './useReveal';
 import { Banner, Button, CardGrid, LinkButton, LogoMark, TwoPane } from '../components/ui';
 import { CalendarIcon, CheckIcon, ChevronDownIcon, LockIcon, SparkIcon, UserIcon } from '../components/icons';
+import { SISTER_SITES } from '../components/SisterSites';
 import './landing.css';
 
 // Patterns mirror content/blueprints/*.json (jee_main_2026_p1, neet_ug_2027, iat_2026, gate_da_2027, bhel_it_2027, mppsc_pre_gs1_2027).
@@ -182,6 +183,10 @@ export function Landing({ onStartGuest }: { onStartGuest: () => void }) {
           <nav aria-label="Exams">
             <h2 className="ld-foot-h">Exams</h2>
             {EXAMS.map((e) => <a key={e.name} href="#exams" className="ld-link">{e.name}</a>)}
+          </nav>
+          <nav aria-label="Our other sites">
+            <h2 className="ld-foot-h">Our other sites</h2>
+            {Object.values(SISTER_SITES).map((s) => <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" className="ld-link">{s.name}</a>)}
           </nav>
           <nav aria-label="Legal">
             <h2 className="ld-foot-h">Legal</h2>

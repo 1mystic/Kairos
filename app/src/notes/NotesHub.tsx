@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { CheckIcon } from '../components/icons';
 import { ContentHtml } from '../components/QuestionView';
+import { SisterSites } from '../components/SisterSites';
 import { Button, Card, CardGrid, Chip, EmptyState, Input, LinkButton, Page, PageHeader, PageSkeleton, ProgressBar, Section, Tabs } from '../components/ui';
 import { useActiveExam } from '../exams/useActiveExam';
 import { examLabel } from '../plan/syllabus';
@@ -86,6 +87,7 @@ export function NotesHubView({ index }: { index: NotesIndex }) {
               {pages.map((p) => <PageCard key={p.id} p={p} exam={index.tracks.find((t) => t.pages.includes(p))!.exam} read={read.has(p.id)} onRead={() => read.toggle(p.id)} />)}
             </CardGrid>
           )}
+          <SisterSites title="Beyond the exam" sites={['interview', 'diction']} />
         </>
       )}
     </Page>

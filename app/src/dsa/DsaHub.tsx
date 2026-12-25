@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { ArrowRightIcon } from '../components/icons';
+import { SisterSites } from '../components/SisterSites';
 import { Card, CardGrid, Chip, Inline, LinkButton, Page, PageHeader, ProgressBar, Section, Stack } from '../components/ui';
 import { useDocumentTitle } from '../shell/useDocumentTitle';
 import type { Catalog } from './catalog';
@@ -91,6 +92,8 @@ export function DsaHubView({ cat, last }: { cat: Catalog; last?: string | null }
           </div>
         </Card>
       </Section>
+
+      <SisterSites title="Get ready for the interview" sites={['interview']} />
     </Page>
   );
 }
