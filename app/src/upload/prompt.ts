@@ -7,7 +7,7 @@ export const PROMPT_TEMPLATE: string = template;
 /** The copy-paste prompt for `exam` with {{EXAM}} and {{CHAPTER_LIST}} filled in. */
 export function renderPrompt(exam: string): string {
   const list = chaptersForExam(exam)
-    .map((c) => `${c.id} — ${c.name}`)
+    .map((c) => `${c.id}: ${c.name}`)
     .join('\n');
   return template.replaceAll('{{EXAM}}', examLabel(exam)).replace('{{CHAPTER_LIST}}', () => list).trimEnd();
 }

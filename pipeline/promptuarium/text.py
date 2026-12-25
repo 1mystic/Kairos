@@ -15,6 +15,21 @@ STAR = "\u2217"  # ∗, a literal asterisk outside code
 _O, _C = "\ue010", "\ue011"
 
 
+def undash(x):
+    """House style: no em dashes. Applied to every string of the output, never to the seeds that make question ids."""
+    if isinstance(x, dict):
+        return {k: undash(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [undash(v) for v in x]
+    if not isinstance(x, str) or "\u2014" not in x:
+        return x
+    if x.strip() == "\u2014":  # an empty table cell
+        return "n/a"
+    x = re.sub(r"(^|, )\u2014 ", "\\1\u2013 ", x)  # the symbol itself, in a legend
+    x = re.sub(r" \u2014 (?=i\.e\.|a |what )", ", ", x)
+    return re.sub(r"\s*\u2014\s*", ": ", x)
+
+
 def md(s: str) -> str:
     keep: list[str] = []
 

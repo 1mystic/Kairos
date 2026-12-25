@@ -5,9 +5,9 @@ from collections import Counter
 import pytest
 
 from pipeline.promptuarium import build
-from pipeline.promptuarium.figure import tree
+from pipeline.promptuarium.figure import RETOUCH, retouch, tree
 from pipeline.promptuarium.source import SUBJECTS, load, pages
-from pipeline.promptuarium.text import md
+from pipeline.promptuarium.text import md, undash
 from pipeline.schema import Question, check_text
 
 
@@ -83,3 +83,18 @@ def test_every_page_and_subject_is_covered():
     tax = json.loads(build.TAXONOMY_PATH.read_text(encoding="utf-8"))
     ours = {s["id"]: s for s in tax["subjects"] if s["id"] in SUBJECTS}
     assert set(ours) == set(SUBJECTS) and sum(len(s["chapters"]) for s in ours.values()) == 80
+
+
+def test_no_em_dash_reaches_a_student():
+    assert undash({"a": ["\u2014", "west \u2014 Jhabua", "a\u2014b"]}) == {"a": ["n/a", "west: Jhabua", "a: b"]}
+    files = [*build.OUT_NOTES.glob("*.json"), *(build.TAXONOMY_PATH.parents[2] / "pipeline" / "bank_src").glob("*.json")]
+    assert len(files) > 85
+    assert [f.name for f in files if "\u2014" in (t := f.read_text(encoding="utf-8")) or "\\u2014" in t] == []
+
+
+def test_figure_fixes_fail_loudly_when_the_source_changes():
+    svg = ["svg", {"viewBox": "0 0 1 1"}, [["text", {"x": "1", "y": "2"}, ["O"]]]]
+    retouch(svg, "quant-geom")
+    assert svg[1]["viewBox"] == RETOUCH["quant-geom"]["view"] and svg[2][0][1] == {"x": "353", "y": "197"}
+    with pytest.raises(ValueError, match="not found"):
+        retouch(["svg", {}, []], "quant-geom")

@@ -145215,23 +145215,23 @@
   "options": [
    {
     "key": "A",
-    "text": "Rakhigarhi — Haryana"
+    "text": "Rakhigarhi: Haryana"
    },
    {
     "key": "B",
-    "text": "Daimabad — Maharashtra"
+    "text": "Daimabad: Maharashtra"
    },
    {
     "key": "C",
-    "text": "Manda — easternmost site"
+    "text": "Manda: easternmost site"
    },
    {
     "key": "D",
-    "text": "Ropar — Sutlej"
+    "text": "Ropar: Sutlej"
    },
    {
     "key": "E",
-    "text": "Alamgirpur — northernmost site"
+    "text": "Alamgirpur: northernmost site"
    }
   ],
   "answer": {
@@ -184159,7 +184159,7 @@
     "B"
    ]
   },
-  "stem": "In Java, `String a = \"hi\"; String b = new String(\"hi\");` — what does `System.out.println((a == b) + \" \" + a.equals(b));` print?",
+  "stem": "In Java, `String a = \"hi\"; String b = new String(\"hi\");`, what does `System.out.println((a == b) + \" \" + a.equals(b));` print?",
   "solution": "`new` creates a separate object, so `==` is false; contents are equal, so `equals` is true.",
   "solution_source": "in_house",
   "tax": {

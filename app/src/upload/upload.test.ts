@@ -29,7 +29,7 @@ describe('prompt', () => {
     expect(p).toContain('exam: NEET UG');
     expect(p).not.toMatch(/\{\{(EXAM|CHAPTER_LIST)\}\}/);
     expect(p).toContain('BOT.');
-    expect(p).toMatch(/PHY\.ROT — /);
+    expect(p).toMatch(/PHY\.ROT: /);
   });
 });
 

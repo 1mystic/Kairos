@@ -16,9 +16,9 @@ from collections import Counter
 
 from ..paths import BANK_SRC, ROOT, TAXONOMY_PATH
 from ..taxonomy import EXAMS
-from .figure import tree
+from .figure import retouch, tree
 from .source import EXAM_OF_TRACK, SUBJECTS, chapter_id, load, pages, subject_of, topic_id
-from .text import md
+from .text import md, undash
 
 OUT_Q = BANK_SRC / "promptuarium.json"
 OUT_NOTES = ROOT / "app" / "public" / "notes-data"
@@ -99,7 +99,7 @@ def questions() -> tuple[list[dict], Counter]:
             continue
         old = [{"t": "mcq", "d": 2, **m} for m in notes[p["id"]].get("practice", [])]
         for q, sec in [(q, q["s"]) for q in b["q"]] + list(zip(old, b["map"], strict=True)):
-            c = convert(p, q, sec)
+            c = undash(convert(p, q, sec))
             key = c["tax"]["chapter"].split(".")[0] + "".join((c["stem"] + json.dumps(c.get("options"))).lower().split())
             if key in seen:
                 stats["duplicate"] += 1
@@ -128,7 +128,7 @@ def taxonomy() -> None:
 
 
 def _dump(path, obj) -> None:
-    path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(undash(obj), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 def notes_pages(counts: Counter) -> None:
@@ -158,6 +158,7 @@ def notes_pages(counts: Counter) -> None:
                 "sources": [s for s in n.get("sources", []) if s[1].startswith("https://")]}
         if n.get("figure"):
             t, label = tree(n["figure"]["svg"], p["id"])
+            retouch(t, p["id"])
             page["figure"] = {"cap": md(n["figure"]["cap"]), "label": label, "svg": t}
         _dump(OUT_NOTES / f"{p['id']}.json", page)
         tracks[p["track"]]["pages"].append({"id": p["id"], "title": p["short"], "note": p["note"], "chapter": cid,
